@@ -1,10 +1,17 @@
 /* انا مين !! — service worker */
-const CACHE = 'ana-meen-d421e692';
+const CACHE = 'ana-meen-d421e692-r2';
 const ASSETS = ['./', './index.html', './manifest.webmanifest',
   './icon-192.png', './icon-512.png', './icon-maskable-512.png'];
 
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting()));
+  // fetch fresh copies so a new version never precaches a stale page from the HTTP cache
+  e.waitUntil(caches.open(CACHE)
+    .then((c) => Promise.all(ASSETS.map((u) =>
+      fetch(new Request(u, { cache: 'reload' }))
+        .then((res) => { if (res && res.ok) return c.put(u, res); })
+        .catch(() => {})
+    )))
+    .then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', (e) => {
