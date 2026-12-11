@@ -85,6 +85,57 @@ ul,ol{list-style:none;}
 .emoji-row{font-size:30px;letter-spacing:6px;filter:drop-shadow(0 3px 0 rgba(0,0,0,.25));}
 .hint{font-size:13px;color:rgba(255,248,232,.85);font-weight:700;}
 
+/* ---------- ألعاب أخرى ---------- */
+.covercta{width:100%;display:flex;flex-direction:column;gap:10px;}
+.gamesbtn{
+  display:inline-flex;align-items:center;gap:8px;margin-top:2px;
+  background:rgba(24,10,14,.30);color:var(--cream);
+  border:3px solid rgba(255,248,232,.55);border-radius:999px;
+  padding:9px 17px;font-family:inherit;font-weight:900;font-size:15px;
+  box-shadow:none;cursor:pointer;
+}
+.gamesbtn:active{transform:translateY(3px);background:rgba(24,10,14,.5);}
+.gamesbtn .ic{font-size:18px;line-height:1;}
+.cover > .sheetwrap{
+  position:fixed;inset:0;z-index:50;display:none;align-items:flex-end;
+  background:rgba(24,10,14,.62);
+}
+.cover > .sheetwrap.open{display:flex;animation:fadein .16s ease;}
+@keyframes fadein{from{opacity:0;}to{opacity:1;}}
+.sheet{
+  width:100%;max-width:520px;margin:0 auto;background:var(--cream);color:var(--ink);
+  border:4px solid var(--ink);border-bottom:0;border-radius:26px 26px 0 0;
+  padding:14px 16px calc(env(safe-area-inset-bottom) + 18px);
+  display:flex;flex-direction:column;gap:12px;text-align:right;
+  animation:slideup .22s cubic-bezier(.2,1.1,.4,1);
+}
+@keyframes slideup{from{transform:translateY(100%);}to{transform:translateY(0);}}
+.sheet .shead{display:flex;align-items:center;gap:10px;}
+.sheet .shead h2{font-size:21px;flex:1;text-align:center;}
+.sheet .shead .sp{width:42px;flex:0 0 42px;}
+.sheet .shead .x{
+  width:42px;height:42px;flex:0 0 42px;border-radius:14px;border:3px solid var(--ink);
+  background:var(--cream);color:var(--ink);font-family:inherit;font-weight:900;font-size:17px;
+  line-height:1;cursor:pointer;box-shadow:0 3px 0 var(--ink);
+}
+.sheet .shead .x:active{transform:translateY(3px);box-shadow:none;}
+.glist{display:flex;flex-direction:column;gap:10px;max-height:56vh;overflow:auto;}
+.gcard{
+  display:flex;align-items:center;gap:12px;text-decoration:none;
+  background:#fff;border:3px solid var(--ink);border-radius:18px;
+  padding:12px 14px;box-shadow:0 5px 0 var(--ink);color:var(--ink);
+}
+.gcard:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ink);}
+.gcard .gem{
+  width:46px;height:46px;flex:0 0 46px;border-radius:14px;border:3px solid var(--ink);
+  background:var(--yellow);display:grid;place-items:center;font-size:24px;line-height:1;
+}
+.gcard .gtx{flex:1;min-width:0;}
+.gcard .gnm{display:block;font-size:18px;}
+.gcard .gds{display:block;font-size:12px;font-weight:700;color:#6b5b3e;line-height:1.45;margin-top:3px;}
+.gcard .go{font-size:24px;line-height:1;flex:0 0 auto;color:var(--red-deep);}
+.sheet .snote{font-size:12px;font-weight:700;color:#6b5b3e;text-align:center;line-height:1.5;}
+
 /* ---------- buttons ---------- */
 .btn{
   appearance:none;border:3px solid var(--ink);border-radius:var(--radius);
@@ -344,6 +395,48 @@ window.GAME_CATS=[{"key":"food","name":"أكلات","emoji":"🍽️","mode":"wo
   }
 
   /* ---------------- views ---------------- */
+  var OTHER_GAMES = [
+    { em: '🏰', name: 'حرب الفلاحين',
+      desc: 'لعبة دفاع عن العزبة: أبراج وأبطال وموجات على طريق القرية.',
+      url: 'https://mahmoudelshaarawy004-sketch.github.io/harb-el-fallahin/' }
+  ];
+
+  function vGamesSheet() {
+    var cards = OTHER_GAMES.map(function (g) {
+      return '<a class="gcard" href="' + esc(g.url) + '" target="_blank" rel="noopener">' +
+        '<span class="gem">' + g.em + '</span>' +
+        '<span class="gtx"><span class="gnm">' + esc(g.name) + '</span>' +
+        '<span class="gds">' + esc(g.desc) + '</span></span>' +
+        '<span class="go">‹</span></a>';
+    }).join('');
+    return '<div class="sheetwrap" id="gamesSheet" aria-hidden="true">' +
+      '<div class="sheet" role="dialog" aria-modal="true" aria-label="ألعاب أخرى">' +
+      '<div class="shead"><span class="sp"></span><h2>ألعاب أخرى</h2>' +
+      '<button class="x" data-act="close-games" aria-label="إغلاق">✕</button></div>' +
+      '<div class="glist">' + cards + '</div>' +
+      '<p class="snote">اللعبة بتفتح في المتصفح، ومحتاجة نت</p>' +
+      '</div></div>';
+  }
+
+  function openGames() {
+    var el = document.getElementById('gamesSheet');
+    if (!el) return;
+    var note = el.querySelector('.snote');
+    if (note) note.textContent = (navigator.onLine === false)
+      ? 'مفيش نت دلوقتي — افتح اللعبة التانية لما النت يرجع'
+      : 'اللعبة بتفتح في المتصفح، ومحتاجة نت';
+    el.classList.add('open');
+    el.setAttribute('aria-hidden', 'false');
+    sfx('tick');
+  }
+
+  function closeGames() {
+    var el = document.getElementById('gamesSheet');
+    if (!el || !el.classList.contains('open')) return;
+    el.classList.remove('open');
+    el.setAttribute('aria-hidden', 'true');
+  }
+
   function vCover() {
     var cta = S.players.length
       ? '<button class="btn big" data-act="resume">كمل اللعب</button>' +
@@ -355,8 +448,10 @@ window.GAME_CATS=[{"key":"food","name":"أكلات","emoji":"🍽️","mode":"wo
       '<h1 class="logo">انا مين <span class="bang">!!</span></h1>' +
       '<p class="tag">الموبايل على جبهتك، وأصحابك يوصفولك بكلمة واحدة</p>' +
       '<div class="emoji-row">🍕 🦁 🎤 🚗</div>' +
-      cta +
+      '<div class="covercta">' + cta + '</div>' +
+      '<button class="gamesbtn" data-act="other-games"><span class="ic">🎲</span>ألعاب أخرى</button>' +
       '<p class="hint">من 2 لـ 8 لاعبين · دقيقتين لكل دور</p>' +
+      vGamesSheet() +
       '</section>';
   }
 
@@ -634,6 +729,7 @@ window.GAME_CATS=[{"key":"food","name":"أكلات","emoji":"🍽️","mode":"wo
 
   /* ---------------- events ---------------- */
   app.addEventListener('click', function (e) {
+    if (e.target && e.target.id === 'gamesSheet') { closeGames(); return; }
     var b = e.target.closest ? e.target.closest('[data-act]') : null;
     if (!b) return;
     ensureAudio();
@@ -664,12 +760,18 @@ window.GAME_CATS=[{"key":"food","name":"أكلات","emoji":"🍽️","mode":"wo
     else if (act === 'next-round') nextRound();
     else if (act === 'finish') { S.screen = 'final'; render(); }
     else if (act === 'restart') restart();
+    else if (act === 'other-games') openGames();
+    else if (act === 'close-games') closeGames();
   });
 
   app.addEventListener('input', function (e) {
     var inp = e.target.closest ? e.target.closest('input[data-idx]') : null;
     if (!inp) return;
     S.names[+inp.getAttribute('data-idx')] = inp.value;
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') closeGames();
   });
 
   /* ---------------- boot ---------------- */
@@ -685,4 +787,4 @@ window.GAME_CATS=[{"key":"food","name":"أكلات","emoji":"🍽️","mode":"wo
 
 </script>
 </body>
-</html>
+  </html>
