@@ -1,5 +1,5 @@
 /* انا مين !! — service worker */
-const CACHE = 'ana-meen-870c4939-r4';
+const CACHE = 'ana-meen-f5303779-r5';
 const ASSETS = ['./', './index.html', './manifest.webmanifest',
   './icon-192.png', './icon-512.png', './icon-maskable-512.png'];
 
