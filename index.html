@@ -394,7 +394,7 @@ body.updb{padding-bottom:58px}
 /* ---------- بلوك بلاست ---------- */
 .screen.blast{
   gap:0;overflow:hidden;touch-action:none;
-  padding:calc(env(safe-area-inset-top) + 10px) 10px calc(env(safe-area-inset-bottom) + 12px);
+  padding:calc(env(safe-area-inset-top) + 10px) 4px calc(env(safe-area-inset-bottom) + 12px);
   background:radial-gradient(125% 80% at 50% -8%,#c89463 0%,#b07c4e 42%,#96643c 100%);
 }
 .screen.blast::before{
@@ -420,7 +420,7 @@ body.updb{padding-bottom:58px}
 .bplus.go{animation:bplus .85s ease-out;}
 @keyframes bplus{0%{opacity:0;transform:translateY(6px) scale(.8);}25%{opacity:1;}100%{opacity:0;transform:translateY(-26px) scale(1.05);}}
 
-.bwrap{flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center;margin:4px 0 8px;}
+.bwrap{flex:0 0 auto;min-height:0;display:flex;align-items:center;justify-content:center;margin:2px 0 6px;}
 .bboard{
   position:relative;direction:ltr;display:grid;
   grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr);
@@ -484,7 +484,7 @@ body.updb{padding-bottom:58px}
 
 .btray{
   flex:0 0 auto;display:flex;align-items:center;justify-content:space-around;gap:4px;
-  direction:ltr;min-height:120px;padding:6px 2px 0;margin-top:auto;
+  direction:ltr;min-height:120px;padding:6px 2px 0;margin-top:0;
 }
 .bslot{flex:1 1 0;display:grid;place-items:center;min-height:112px;}
 .bpiece{display:grid;gap:2px;}
@@ -648,7 +648,7 @@ window.GAME_CATS=[{"key":"food","name":"أكلات","emoji":"🍽️","mode":"wo
   var CATS = window.GAME_CATS || [];
   var DUR = 120;
   var AR = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
-  var APP_VER = 'r18';
+  var APP_VER = 'r20';
 
   function ar(n) { return String(n); }
   function clock(s) { return ar(Math.floor(s / 60)) + ':' + ar(('0' + (s % 60)).slice(-2)); }
@@ -1951,8 +1951,12 @@ var Blast = (function () {
   }
   function sizeAll() {
     if (!el.wrap || !el.board || !el.cells.length) return;
-    var w = el.wrap.clientWidth, h = el.wrap.clientHeight;
-    var size = Math.max(140, Math.floor(Math.min(w, h)));
+    var w = el.wrap.clientWidth;
+    var sc = el.wrap.closest ? el.wrap.closest('.screen') : null;
+    var used = (el.top ? el.top.offsetHeight : 0) + (el.tray ? el.tray.offsetHeight : 0) +
+               (el.hint ? el.hint.offsetHeight : 0);
+    var availH = (sc ? sc.clientHeight : window.innerHeight) - used - 34;
+    var size = Math.max(140, Math.floor(Math.min(w, availH || w)));
     el.board.style.width = size + 'px';
     el.board.style.height = size + 'px';
     var c0 = el.cells[0].getBoundingClientRect();
@@ -2038,19 +2042,25 @@ var Blast = (function () {
   function moveFloat() {
     if (!drag) return;
     var n = drag.node, w = n.offsetWidth, h = n.offsetHeight;
-    var lift = h / 2 + Math.max(30, geo.cell * 0.85);
+    /* القطعة تترفع فوق الصباع بمسافة واضحة، والخانة اللي هتنزل فيها بتتحسب من مكان الصباع نفسه */
+    var gap = Math.max(74, geo.cell * 1.75);
     var left = drag.x - w / 2;
-    var top = drag.y - h / 2 - lift;
+    var top = drag.y - h - gap;
     var maxL = (window.innerWidth || 360) - w - 4;
     var maxT = (window.innerHeight || 640) - h - 4;
+    var headB = 4;
+    if (el.top && el.top.getBoundingClientRect) headB = Math.round(el.top.getBoundingClientRect().bottom) + 4;
     if (left < 4) left = 4;
     if (left > maxL) left = maxL;
-    if (top < 4) top = 4;
+    if (top < headB) top = headB;
     if (top > maxT) top = maxT;
+    if (top < headB) top = headB;
     n.style.left = Math.round(left) + 'px';
     n.style.top = Math.round(top) + 'px';
-    var col = Math.round((left - geo.left - geo.pad) / geo.pitch);
-    var row = Math.round((top - geo.top - geo.pad) / geo.pitch);
+    var fcol = (drag.x - geo.left - geo.pad) / geo.pitch;
+    var frow = (drag.y - geo.top - geo.pad) / geo.pitch;
+    var col = Math.round(fcol - (drag.shape.w - 1) / 2);
+    var row = Math.round(frow - (drag.shape.h - 1) / 2);
     var spot = spotFor(drag.shape, row, col);
     drag.spot = spot;
     var p = st.tray[drag.si];
@@ -2313,6 +2323,9 @@ var Blast = (function () {
     el.best = document.getElementById('bbest');
     el.plus = document.getElementById('bplus');
     el.over = document.getElementById('bover');
+    var scr = el.wrap ? el.wrap.closest('.screen') : null;
+    el.top = scr ? scr.querySelector('.btop') : null;
+    el.hint = scr ? scr.querySelector('.bhint') : null;
     el.cells = el.board ? el.board.querySelectorAll('.bcell') : [];
     el.slots = el.tray ? el.tray.querySelectorAll('.bslot') : [];
     if (!st) newState();
