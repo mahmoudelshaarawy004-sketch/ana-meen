@@ -275,6 +275,11 @@ ul,ol{list-style:none;}
 .final h2{font-size:26px;color:var(--cream);}
 .final h2 b{display:block;font-size:40px;color:var(--yellow);margin-top:4px;}
 
+.buildver{display:inline-block;margin-top:10px;font-size:11px;font-weight:800;letter-spacing:.08em;color:#fff6dd;background:rgba(38,14,6,.34);padding:4px 12px;border-radius:999px;text-align:center}
+.updbar{position:fixed;left:0;right:0;bottom:0;z-index:99;display:flex;align-items:center;justify-content:center;gap:10px;padding:10px 14px;background:#241a10;color:#fff;font-weight:900;font-size:14px;box-shadow:0 -6px 18px rgba(0,0,0,.25)}
+.updbar[hidden]{display:none}
+body.updb{padding-bottom:58px}
+.updbar button{appearance:none;border:0;border-radius:999px;background:#ffd23f;color:#241a10;font:inherit;font-weight:900;padding:7px 16px;cursor:pointer}
 
 /* ---------- لودو ---------- */
 .screen.ludo{
@@ -386,11 +391,6 @@ ul,ol{list-style:none;}
 .lwbtns .btn.ghost{color:var(--ink);border-color:rgba(24,10,14,.35);}
 
 button.gcard{width:100%;font-family:inherit;font-weight:900;text-align:right;cursor:pointer;appearance:none;}
-.buildver{display:inline-block;margin-top:10px;font-size:11px;font-weight:800;letter-spacing:.08em;color:#fff6dd;background:rgba(38,14,6,.34);padding:4px 12px;border-radius:999px;text-align:center}
-.updbar{position:fixed;left:0;right:0;bottom:0;z-index:99;display:flex;align-items:center;justify-content:center;gap:10px;padding:10px 14px;background:#241a10;color:#fff;font-weight:900;font-size:14px;box-shadow:0 -6px 18px rgba(0,0,0,.25)}
-.updbar[hidden]{display:none}
-body.updb{padding-bottom:58px}
-.updbar button{appearance:none;border:0;border-radius:999px;background:#ffd23f;color:#241a10;font:inherit;font-weight:900;padding:7px 16px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -406,7 +406,7 @@ window.GAME_CATS=[{"key":"food","name":"أكلات","emoji":"🍽️","mode":"wo
   var CATS = window.GAME_CATS || [];
   var DUR = 120;
   var AR = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
-  var APP_VER = 'r9';
+  var APP_VER = 'r10';
 
   function ar(n) { return String(n); }
   function clock(s) { return ar(Math.floor(s / 60)) + ':' + ar(('0' + (s % 60)).slice(-2)); }
@@ -932,14 +932,18 @@ var Ludo = (function () {
   var BASES = [[0,0],[9,0],[9,9],[0,9]];
   var COLS = ['#e10600','#1d4ed8','#00a63e','#ffc400'];
   var HOME = 56, LAST_RING = 50, HOME_START = 51;
-  var HOP = 320;            // ms per step
+  var HOP = 215;            // ms of travel per square
+  var SETTLE = 105;         // ms landed before the next hop (320ms per square)
   var BOARD_OF = { 2:[0,2], 3:[0,1,2], 4:[0,1,2,3] };
 
   function cellOf(b, p) {
     if (p < 0) return null;
-    if (p <= LAST_RING) return RING[(STARTS[b] + p) % 52];
-    if (p < HOME) return HOME_COL[b][p - HOME_START];
-    return [7.5, 7.5];
+    var rc;
+    if (p <= LAST_RING) rc = RING[(STARTS[b] + p) % 52];
+    else if (p < HOME) rc = HOME_COL[b][p - HOME_START];
+    else return [7.5, 7.5];
+    /* cell (r,c) is drawn as the square r..r+1, c..c+1 - a piece belongs in its middle */
+    return [rc[0] + 0.5, rc[1] + 0.5];
   }
   function loopIdx(b, p) {
     if (p < 0 || p > LAST_RING) return -1;
@@ -1140,16 +1144,44 @@ var Ludo = (function () {
   }
 
   /* -------- animation -------- */
+  function nodePos(node, fallback) {
+    var m = /translate\(([-0-9.]+) ([-0-9.]+)\)/.exec((node && node.getAttribute('transform')) || '');
+    return m ? [parseFloat(m[1]), parseFloat(m[2])] : fallback;
+  }
   function hop(node, a, b, ms, done) {
     var t0 = performance.now(), lx = a[0], ly = a[1], dx = b[0] - a[0], dy = b[1] - a[1];
+    var land = 'translate(' + b[0].toFixed(3) + ' ' + b[1].toFixed(3) + ')';
     function frame(now) {
       if (dead) return;
       var t = Math.min(1, (now - t0) / ms);
       var e = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
-      var lift = Math.sin(Math.PI * t) * 0.17;
-      var sc = 1 + Math.sin(Math.PI * t) * 0.13;
+      var lift = Math.sin(Math.PI * t) * 0.09;
+      var sc = 1 + Math.sin(Math.PI * t) * 0.06;
       var x = lx + dx * e, y = ly + dy * e - lift;
+      if (t < 1) {
+        node.setAttribute('transform', 'translate(' + x.toFixed(3) + ' ' + y.toFixed(3) + ') scale(' + sc.toFixed(3) + ')');
+        raf = requestAnimationFrame(frame);
+        return;
+      }
+      node.setAttribute('transform', land + ' scale(1.09 0.93)');
+      later(function () {
+        node.setAttribute('transform', land + ' scale(1.000)');
+        later(function () { if (done) done(); }, 45);
+      }, 60);
+    }
+    raf = requestAnimationFrame(frame);
+  }
+  function sendHome(node, from, to, ms, done) {
+    var t0 = performance.now();
+    function frame(now) {
+      if (dead) return;
+      var t = Math.min(1, (now - t0) / ms);
+      var e = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+      var lift = Math.sin(Math.PI * t) * 0.5;
+      var sc = 1 - 0.3 * t;
+      var x = from[0] + (to[0] - from[0]) * e, y = from[1] + (to[1] - from[1]) * e - lift;
       node.setAttribute('transform', 'translate(' + x.toFixed(3) + ' ' + y.toFixed(3) + ') scale(' + sc.toFixed(3) + ')');
+      node.style.opacity = (t > 0.7 ? (1 - (t - 0.7) / 0.3) : 1).toFixed(2);
       if (t < 1) raf = requestAnimationFrame(frame);
       else if (done) done();
     }
@@ -1162,7 +1194,7 @@ var Ludo = (function () {
       if (dead) return;
       if (idx >= seq.length) { cb(); return; }
       var prog = seq[idx];
-      var a = (idx === 0 && prog === 0) ? baseSlot(b, pi) : cellOf(b, seq[idx - 1]);
+      var a = idx === 0 ? nodePos(node, baseSlot(b, pi)) : cellOf(b, seq[idx - 1]);
       var c = cellOf(b, prog);
       idx++;
       hop(node, a, c, HOP, function () { try { sfx('tick'); } catch (e) {} step(); });
@@ -1291,9 +1323,11 @@ var Ludo = (function () {
         try { sfx('skip'); } catch (e) {}
         caps.forEach(function (c) {
           var n = pieceNode(c[0], c[1]);
-          if (n) n.classList.add('cap');
+          if (!n) return;
+          var sb = st.seats[c[0]].b;
+          sendHome(n, cellOf(sb, g.pieces[c[0]][c[1]]), baseSlot(sb, c[1]), 430, null);
         });
-        later(function () { caps.forEach(function (c) { g.pieces[c[0]][c[1]] = -1; }); commit(); }, 340);
+        later(function () { caps.forEach(function (c) { g.pieces[c[0]][c[1]] = -1; }); commit(); }, 470);
       } else commit();
     });
   }
@@ -1499,3 +1533,4 @@ var Ludo = (function () {
 </script>
 </body>
       </html>
+
