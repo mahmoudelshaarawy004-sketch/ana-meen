@@ -672,7 +672,7 @@ window.GAME_CATS=[{"key":"food","name":"أكلات","emoji":"🍽️","mode":"wo
   var CATS = window.GAME_CATS || [];
   var DUR = 120;
   var AR = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
-  var APP_VER = 'r12';
+  var APP_VER = 'r13';
 
   function ar(n) { return String(n); }
   function clock(s) { return ar(Math.floor(s / 60)) + ':' + ar(('0' + (s % 60)).slice(-2)); }
@@ -779,6 +779,12 @@ window.GAME_CATS=[{"key":"food","name":"أكلات","emoji":"🍽️","mode":"wo
 
   /* ---------------- views ---------------- */
   var OTHER_GAMES = [
+    { em: '🏦', name: 'البنك الزراعي',
+      desc: 'لعبة بورد مصرية: من لاعب لـ4 لاعبين، وبوتات تكمّل مكان الناقص.',
+      url: 'https://mahmoudelshaarawy004-sketch.github.io/elbank-elzera3y/' },
+    { em: '🎲', name: 'لودو',
+      desc: 'لعبة الطاولة: ٢ لـ٤ لاعبين على موبايل واحد، وأي مكان ينفع يبقى بوت.',
+      act: 'ludo' },
     { em: '🧱', name: 'بلوك بلاست',
       desc: 'شبكة 8×8: اسحب القطعة، املأ صف أو عمود يمسح، وكومبو لما تمسح أكتر من سطر.',
       act: 'blast' },
@@ -794,12 +800,6 @@ window.GAME_CATS=[{"key":"food","name":"أكلات","emoji":"🍽️","mode":"wo
     { em: '❌', name: 'إكس أو',
       desc: 'إكس أو ضد الكمبيوتر: إنت ✕ وهو ◯.',
       act: 'xo' },
-    { em: '🎲', name: 'لودو',
-      desc: 'لعبة الطاولة: ٢ لـ٤ لاعبين على موبايل واحد، وأي مكان ينفع يبقى بوت.',
-      act: 'ludo' },
-    { em: '🏦', name: 'البنك الزراعي',
-      desc: 'لعبة بورد مصرية: من لاعب لـ4 لاعبين، وبوتات تكمّل مكان الناقص.',
-      url: 'https://mahmoudelshaarawy004-sketch.github.io/elbank-elzera3y/' }
   ];
 
   function vGamesSheet() {
@@ -816,7 +816,7 @@ window.GAME_CATS=[{"key":"food","name":"أكلات","emoji":"🍽️","mode":"wo
       '<div class="shead"><span class="sp"></span><h2>ألعاب أخرى</h2>' +
       '<button class="x" data-act="close-games" aria-label="إغلاق">✕</button></div>' +
       '<div class="glist">' + cards + '</div>' +
-      '<p class="snote">الألعاب اللي فوق بيلعبوا هنا جوه التطبيق. البنك الزراعي بيفتح في المتصفح.</p>' +
+      '<p class="snote">كل الألعاب دي جوه التطبيق، والبنك الزراعي بيفتح في المتصفح.</p>' +
       '</div></div>';
   }
 
@@ -825,8 +825,8 @@ window.GAME_CATS=[{"key":"food","name":"أكلات","emoji":"🍽️","mode":"wo
     if (!el) return;
     var note = el.querySelector('.snote');
     if (note) note.textContent = (navigator.onLine === false)
-      ? 'الألعاب اللي فوق بيلعبوا هنا على طول. البنك الزراعي محتاج نت.'
-      : 'الألعاب اللي فوق بيلعبوا هنا جوه التطبيق. البنك الزراعي بيفتح في المتصفح.';
+      ? 'كل الألعاب دي جوه التطبيق على طول. البنك الزراعي محتاج نت.'
+      : 'كل الألعاب دي جوه التطبيق، والبنك الزراعي بيفتح في المتصفح.';
     el.classList.add('open');
     el.setAttribute('aria-hidden', 'false');
     sfx('tick');
