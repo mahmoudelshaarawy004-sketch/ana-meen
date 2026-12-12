@@ -386,6 +386,11 @@ ul,ol{list-style:none;}
 .lwbtns .btn.ghost{color:var(--ink);border-color:rgba(24,10,14,.35);}
 
 button.gcard{width:100%;font-family:inherit;font-weight:900;text-align:right;cursor:pointer;appearance:none;}
+.buildver{display:inline-block;margin-top:10px;font-size:11px;font-weight:800;letter-spacing:.08em;color:#fff6dd;background:rgba(38,14,6,.34);padding:4px 12px;border-radius:999px;text-align:center}
+.updbar{position:fixed;left:0;right:0;bottom:0;z-index:99;display:flex;align-items:center;justify-content:center;gap:10px;padding:10px 14px;background:#241a10;color:#fff;font-weight:900;font-size:14px;box-shadow:0 -6px 18px rgba(0,0,0,.25)}
+.updbar[hidden]{display:none}
+body.updb{padding-bottom:58px}
+.updbar button{appearance:none;border:0;border-radius:999px;background:#ffd23f;color:#241a10;font:inherit;font-weight:900;padding:7px 16px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -401,6 +406,7 @@ window.GAME_CATS=[{"key":"food","name":"أكلات","emoji":"🍽️","mode":"wo
   var CATS = window.GAME_CATS || [];
   var DUR = 120;
   var AR = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
+  var APP_VER = 'r9';
 
   function ar(n) { return String(n); }
   function clock(s) { return ar(Math.floor(s / 60)) + ':' + ar(('0' + (s % 60)).slice(-2)); }
@@ -566,6 +572,7 @@ window.GAME_CATS=[{"key":"food","name":"أكلات","emoji":"🍽️","mode":"wo
       '<div class="covercta">' + cta + '</div>' +
       '<button class="gamesbtn" data-act="other-games"><span class="ic">🎲</span>ألعاب أخرى</button>' +
       '<p class="hint">من 2 لـ 8 لاعبين · دقيقتين لكل دور</p>' +
+      '<p class="buildver">الإصدار ' + APP_VER + '</p>' +
       vGamesSheet() +
       '</section>';
   }
@@ -1437,10 +1444,55 @@ var Ludo = (function () {
   render();
   window.__game = S;
 
+  /* ---------------- keep the app on the newest build ---------------- */
   if ('serviceWorker' in navigator) {
-    window.addEventListener('load', function () {
-      navigator.serviceWorker.register('./sw.js').catch(function () {});
+    var swReg = null, swChecking = false, swTapped = false;
+
+    function showUpdateBar() {
+      if (document.getElementById('updbar')) return;
+      var bar = document.createElement('div');
+      bar.id = 'updbar';
+      bar.className = 'updbar';
+      document.body.classList.add('updb');
+      bar.innerHTML = '<span>في نسخة جديدة</span>' +
+        '<button type="button" id="updgo">تحديث</button>';
+      document.body.appendChild(bar);
+      bar.querySelector('#updgo').addEventListener('click', function () {
+        swTapped = true;
+        if (swReg && swReg.waiting) swReg.waiting.postMessage({ type: 'SKIP_WAITING' });
+        setTimeout(function () { location.reload(); }, 800);
+      });
+    }
+
+    function checkSw() {
+      if (!swReg || swChecking || document.hidden) return;
+      swChecking = true;
+      swReg.update().catch(function () {}).then(function () { swChecking = false; });
+    }
+
+    function watchWorker(w) {
+      if (!w) return;
+      w.addEventListener('statechange', function () {
+        if (w.state === 'installed' && navigator.serviceWorker.controller) showUpdateBar();
+      });
+    }
+
+    navigator.serviceWorker.addEventListener('controllerchange', function () {
+      if (swTapped) location.reload();
     });
+
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).then(function (r) {
+        swReg = r;
+        if (r.waiting && navigator.serviceWorker.controller) showUpdateBar();
+        watchWorker(r.installing);
+        r.addEventListener('updatefound', function () { watchWorker(r.installing); });
+        checkSw();
+        setInterval(checkSw, 900000);
+      }).catch(function () {});
+    });
+
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) checkSw(); });
   }
 })();
 
