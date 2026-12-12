@@ -672,7 +672,7 @@ window.GAME_CATS=[{"key":"food","name":"أكلات","emoji":"🍽️","mode":"wo
   var CATS = window.GAME_CATS || [];
   var DUR = 120;
   var AR = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
-  var APP_VER = 'r13';
+  var APP_VER = 'r14';
 
   function ar(n) { return String(n); }
   function clock(s) { return ar(Math.floor(s / 60)) + ':' + ar(('0' + (s % 60)).slice(-2)); }
@@ -3292,12 +3292,22 @@ var TicTac = (function () {
     el.over = document.getElementById('xover');
     if (!st) newState();
     paint();
+    sizeBoard();
+    if (el.board) el.board.addEventListener('click', onTap);
+    window.removeEventListener('resize', onResize);
+    window.removeEventListener('orientationchange', onResize);
+    window.addEventListener('resize', onResize);
+    window.addEventListener('orientationchange', onResize);
+  }
+  function sizeBoard() {
+    if (!el.board) return;
     var w = el.board.parentNode.clientWidth;
     var size = Math.min(w, el.board.parentNode.clientHeight || w);
+    if (size < 120) size = w;
     el.board.style.width = size + 'px';
     el.board.style.height = size + 'px';
-    if (el.board) el.board.addEventListener('click', onTap);
   }
+  function onResize() { if (dead) return; sizeBoard(); }
   function onTap(e) {
     var b = e.target && e.target.closest ? e.target.closest('.xcell') : null;
     if (!b) return;
@@ -3307,6 +3317,8 @@ var TicTac = (function () {
   function stop() {
     dead = true;
     killTimers();
+    window.removeEventListener('resize', onResize);
+    window.removeEventListener('orientationchange', onResize);
     if (el.board) el.board.removeEventListener('click', onTap);
     el = {};
   }
