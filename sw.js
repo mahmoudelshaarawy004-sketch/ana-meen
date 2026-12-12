@@ -1,5 +1,5 @@
 /* انا مين !! — service worker */
-const CACHE = 'ana-meen-f5303779-r8';
+const CACHE = 'ana-meen-3ba9f0b5-r9';
 const ASSETS = ['./', './index.html', './manifest.webmanifest',
   './icon-192.png', './icon-512.png', './icon-maskable-512.png'];
 
@@ -10,8 +10,8 @@ self.addEventListener('install', (e) => {
       fetch(new Request(u, { cache: 'reload' }))
         .then((res) => { if (res && res.ok) return c.put(u, res); })
         .catch(() => {})
-    )))
-    .then(() => self.skipWaiting()));
+    ))));
+  // deliberately no skipWaiting: a new version waits, so a game in progress is never cut off
 });
 
 self.addEventListener('activate', (e) => {
@@ -20,16 +20,25 @@ self.addEventListener('activate', (e) => {
     .then(() => self.clients.claim()));
 });
 
+self.addEventListener('message', (e) => {
+  if (e.data && e.data.type === 'SKIP_WAITING') self.skipWaiting();
+});
+
 self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET') return;
   if (req.mode === 'navigate') {
+    // network-first: a fresh page on every launch that has a connection; cache only when offline
     e.respondWith(
-      caches.match('./index.html').then((hit) => hit || fetch(req).then((res) => {
-        const copy = res.clone();
-        caches.open(CACHE).then((c) => c.put('./index.html', copy));
-        return res;
-      }).catch(() => caches.match('./index.html')))
+      fetch(new Request(req.url, { cache: 'reload' }))
+        .then((res) => {
+          if (res && res.ok) {
+            const copy = res.clone();
+            caches.open(CACHE).then((c) => c.put('./index.html', copy));
+          }
+          return res;
+        })
+        .catch(() => caches.match('./index.html').then((hit) => hit || caches.match('./')))
     );
     return;
   }
