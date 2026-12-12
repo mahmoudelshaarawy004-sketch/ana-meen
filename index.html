@@ -291,6 +291,7 @@ body.updb{padding-bottom:58px}
   background:repeating-linear-gradient(135deg,rgba(255,255,255,.035) 0 3px,rgba(0,0,0,.035) 3px 6px);
 }
 .screen.ludo > *{position:relative;z-index:1;}
+.screen.ludo > .lwin.lwin{position:absolute;inset:0;z-index:6;}
 .ltop{flex:0 0 auto;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top) + 12px) 10px 0;}
 .lbot{flex:1 1 auto;display:flex;flex-direction:column;padding:0 10px calc(env(safe-area-inset-bottom) + 12px);}
 .lbar{display:flex;align-items:center;gap:8px;}
@@ -390,6 +391,111 @@ body.updb{padding-bottom:58px}
 .lwbtns{display:flex;flex-direction:column;gap:9px;width:100%;margin-top:4px;}
 .lwbtns .btn.ghost{color:var(--ink);border-color:rgba(24,10,14,.35);}
 
+/* ---------- بلوك بلاست ---------- */
+.screen.blast{
+  gap:0;overflow:hidden;touch-action:none;
+  padding:calc(env(safe-area-inset-top) + 10px) 10px calc(env(safe-area-inset-bottom) + 12px);
+  background:radial-gradient(130% 85% at 50% -12%,#2b4a7d 0%,#1b2d4e 44%,#0f1930 100%);
+}
+.screen.blast::before{
+  content:'';position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:repeating-linear-gradient(115deg,rgba(255,255,255,.03) 0 2px,rgba(0,0,0,.035) 2px 5px);
+}
+.screen.blast > *{position:relative;z-index:1;}
+.screen.blast > .lwin.lwin{position:absolute;inset:0;z-index:6;}
+.btop{flex:0 0 auto;}
+.bscore{position:relative;display:grid;place-items:center;margin-top:2px;min-height:52px;}
+.bnum{font-size:42px;line-height:1;color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.35);transition:transform .09s ease;}
+.bnum.bump{transform:scale(1.18);}
+.bbest{
+  position:absolute;inset-inline-start:2px;top:50%;transform:translateY(-50%);
+  display:flex;align-items:center;gap:5px;font-size:12.5px;font-weight:900;color:#ffd75e;
+  background:rgba(0,0,0,.26);border-radius:999px;padding:5px 10px;
+}
+.bplus{
+  position:absolute;inset-inline-end:4px;top:14px;font-size:18px;font-weight:900;color:#8dffb0;
+  text-shadow:0 2px 0 rgba(0,0,0,.45);opacity:0;
+}
+.bplus.go{animation:bplus .85s ease-out;}
+@keyframes bplus{0%{opacity:0;transform:translateY(6px) scale(.8);}25%{opacity:1;}100%{opacity:0;transform:translateY(-26px) scale(1.05);}}
+
+.bwrap{flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center;margin:4px 0 8px;}
+.bboard{
+  position:relative;direction:ltr;display:grid;
+  grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr);
+  gap:3px;padding:6px;border-radius:18px;
+  background:rgba(6,12,24,.5);
+  box-shadow:inset 0 0 0 2px rgba(255,255,255,.07),0 12px 26px rgba(0,0,0,.4);
+}
+.bcell{position:relative;border-radius:5px;background:rgba(255,255,255,.075);}
+.bcell.ghost{background:rgba(255,255,255,.22);box-shadow:0 0 0 3px rgba(255,255,255,.6),inset 0 0 0 2px rgba(255,255,255,.5);}
+.bcell.bad{background:rgba(255,74,74,.3);box-shadow:inset 0 0 0 2px rgba(255,96,96,.65);}
+.bblk{
+  position:absolute;inset:0;border-radius:5px;
+  background:linear-gradient(180deg,rgba(255,255,255,.42),rgba(255,255,255,0) 46%),var(--c);
+  box-shadow:inset 0 -3px 0 rgba(0,0,0,.24),inset 0 2px 0 rgba(255,255,255,.34),0 2px 4px rgba(0,0,0,.22);
+}
+.bblk.in{animation:bin .19s cubic-bezier(.2,1.5,.45,1) both;}
+@keyframes bin{from{transform:scale(.5);opacity:.35;}to{transform:scale(1);opacity:1;}}
+.bblk.pop{animation:bpop .34s ease-in forwards;}
+@keyframes bpop{
+  0%{transform:scale(1);}
+  34%{transform:scale(1.18);filter:brightness(2.1) saturate(.4);}
+  100%{transform:scale(.08) rotate(20deg);opacity:0;}
+}
+.bflash{position:absolute;border-radius:8px;pointer-events:none;background:#fff;opacity:0;}
+.bflash.go{animation:bflash .3s ease-out;}
+@keyframes bflash{0%{opacity:.62;}100%{opacity:0;}}
+.bspark{
+  position:absolute;width:7px;height:7px;border-radius:2px;pointer-events:none;
+  background:var(--c);opacity:0;
+}
+.bspark.go{animation:bspark .5s ease-out forwards;}
+@keyframes bspark{
+  0%{opacity:1;transform:translate(0,0) scale(1);}
+  100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.3) rotate(120deg);}
+}
+.bcombo{
+  position:absolute;left:50%;top:40%;transform:translate(-50%,-50%) scale(.6);
+  z-index:5;pointer-events:none;font-size:31px;font-weight:900;color:#fff;white-space:nowrap;
+  text-shadow:3px 0 0 #8a0b16,-3px 0 0 #8a0b16,0 3px 0 #8a0b16,0 -3px 0 #8a0b16,
+    0 6px 0 rgba(0,0,0,.35),0 0 20px rgba(255,214,0,.75);
+  opacity:0;
+}
+.bcombo.go{animation:bcombo .9s cubic-bezier(.2,1.4,.4,1);}
+@keyframes bcombo{
+  0%{opacity:0;transform:translate(-50%,-50%) scale(.5);}
+  22%{opacity:1;transform:translate(-50%,-50%) scale(1.12);}
+  62%{opacity:1;transform:translate(-50%,-58%) scale(1);}
+  100%{opacity:0;transform:translate(-50%,-84%) scale(.94);}
+}
+
+.btray{
+  flex:0 0 auto;display:flex;align-items:center;justify-content:space-around;gap:4px;
+  direction:ltr;min-height:120px;padding:6px 2px 0;margin-top:auto;
+}
+.bslot{flex:1 1 0;display:grid;place-items:center;min-height:112px;}
+.bpiece{display:grid;gap:2px;}
+.bpiece .pblk{
+  border-radius:4px;
+  background:linear-gradient(180deg,rgba(255,255,255,.4),rgba(255,255,255,0) 46%),var(--c);
+  box-shadow:inset 0 -2px 0 rgba(0,0,0,.24),inset 0 2px 0 rgba(255,255,255,.3),0 2px 4px rgba(0,0,0,.25);
+}
+.bslot.off .bpiece{opacity:.25;}
+.bfloat{
+  position:fixed;z-index:45;pointer-events:none;display:grid;gap:3px;direction:ltr;
+  filter:drop-shadow(0 8px 12px rgba(0,0,0,.4));
+}
+.bfloat .pblk{
+  border-radius:5px;
+  background:linear-gradient(180deg,rgba(255,255,255,.42),rgba(255,255,255,0) 46%),var(--c);
+  box-shadow:inset 0 -3px 0 rgba(0,0,0,.24),inset 0 2px 0 rgba(255,255,255,.34);
+}
+.bhint{
+  flex:0 0 auto;margin:6px 0 0;padding-bottom:2px;text-align:center;
+  font-size:10.5px;font-weight:700;line-height:1.6;color:rgba(255,248,232,.62);
+}
+.bcrown{display:inline-block;vertical-align:-2px;margin-inline-end:4px;}
 button.gcard{width:100%;font-family:inherit;font-weight:900;text-align:right;cursor:pointer;appearance:none;}
 </style>
 </head>
@@ -406,7 +512,7 @@ window.GAME_CATS=[{"key":"food","name":"أكلات","emoji":"🍽️","mode":"wo
   var CATS = window.GAME_CATS || [];
   var DUR = 120;
   var AR = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
-  var APP_VER = 'r10';
+  var APP_VER = 'r11';
 
   function ar(n) { return String(n); }
   function clock(s) { return ar(Math.floor(s / 60)) + ':' + ar(('0' + (s % 60)).slice(-2)); }
@@ -513,6 +619,9 @@ window.GAME_CATS=[{"key":"food","name":"أكلات","emoji":"🍽️","mode":"wo
 
   /* ---------------- views ---------------- */
   var OTHER_GAMES = [
+    { em: '🧱', name: 'بلوك بلاست',
+      desc: 'شبكة 8×8: اسحب القطعة، املأ صف أو عمود يمسح، وكومبو لما تمسح أكتر من سطر.',
+      act: 'blast' },
     { em: '🎲', name: 'لودو',
       desc: 'لعبة الطاولة: ٢ لـ٤ لاعبين على موبايل واحد، وأي مكان ينفع يبقى بوت.',
       act: 'ludo' },
@@ -535,7 +644,7 @@ window.GAME_CATS=[{"key":"food","name":"أكلات","emoji":"🍽️","mode":"wo
       '<div class="shead"><span class="sp"></span><h2>ألعاب أخرى</h2>' +
       '<button class="x" data-act="close-games" aria-label="إغلاق">✕</button></div>' +
       '<div class="glist">' + cards + '</div>' +
-      '<p class="snote">لودو بيلعب هنا جوه التطبيق. البنك الزراعي بيفتح في المتصفح.</p>' +
+      '<p class="snote">لودو وبلوك بلاست بيلعبوا هنا جوه التطبيق. البنك الزراعي بيفتح في المتصفح.</p>' +
       '</div></div>';
   }
 
@@ -544,8 +653,8 @@ window.GAME_CATS=[{"key":"food","name":"أكلات","emoji":"🍽️","mode":"wo
     if (!el) return;
     var note = el.querySelector('.snote');
     if (note) note.textContent = (navigator.onLine === false)
-      ? 'لودو بيلعب هنا على طول. البنك الزراعي محتاج نت.'
-      : 'لودو بيلعب هنا جوه التطبيق. البنك الزراعي بيفتح في المتصفح.';
+      ? 'لودو وبلوك بلاست بيلعبوا هنا على طول. البنك الزراعي محتاج نت.'
+      : 'لودو وبلوك بلاست بيلعبوا هنا جوه التطبيق. البنك الزراعي بيفتح في المتصفح.';
     el.classList.add('open');
     el.setAttribute('aria-hidden', 'false');
     sfx('tick');
@@ -712,6 +821,7 @@ window.GAME_CATS=[{"key":"food","name":"أكلات","emoji":"🍽️","mode":"wo
     else if (S.screen === 'final') app.innerHTML = vFinal();
     else if (S.screen === 'ludo-setup') app.innerHTML = Ludo.vSetup();
     else if (S.screen === 'ludo') { app.innerHTML = Ludo.vPlay(); Ludo.mount(); }
+    else if (S.screen === 'blast') { app.innerHTML = Blast.vPlay(); Blast.mount(); }
   }
 
   /* ---------------- game flow ---------------- */
@@ -886,6 +996,9 @@ window.GAME_CATS=[{"key":"food","name":"أكلات","emoji":"🍽️","mode":"wo
     else if (act === 'restart') restart();
     else if (act === 'ludo') { S.screen = 'ludo-setup'; render(); }
     else if (act === 'ludo-exit') { Ludo.stop(); S.screen = 'cover'; render(); }
+    else if (act === 'blast') Blast.start();
+    else if (act === 'blast-exit') { Blast.stop(); S.screen = 'cover'; render(); }
+    else if (act === 'blast-new') Blast.restart();
     else if (act === 'ludo-plus') Ludo.setCount(1);
     else if (act === 'ludo-minus') Ludo.setCount(-1);
     else if (act === 'ludo-toggle') Ludo.toggleBot(+b.getAttribute('data-lsi'));
@@ -1474,9 +1587,511 @@ var Ludo = (function () {
   };
 })();
 
+/* ================= بلوك بلاست ================= */
+var Blast = (function () {
+  var N = 8, GAP = 3;
+  var COLS = ['#3f8cff', '#2fbf71', '#f5c33b', '#f98b3d', '#ef5a78', '#a06cf0', '#25c2c2'];
+  var BEST_KEY = 'anaMeenBlastBest';
+  var el = {}, st = null, drag = null, dead = false, timers = [];
+  var geo = { cell: 38, pitch: 41, pad: 6, left: 0, top: 0 };
+  var CROWN = '<svg class="bcrown" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">' +
+    '<path d="M2.5 7.4l4.2 3.1L12 4l5.3 6.5 4.2-3.1-1.9 11.1H4.4L2.5 7.4z" fill="#ffd75e" ' +
+    'stroke="rgba(0,0,0,.5)" stroke-width="1.5" stroke-linejoin="round"/></svg>';
+  function bestHTML(v) { return CROWN + '\u0623\u0641\u0636\u0644 ' + v; }
+
+  function T(fn, ms) {
+    var id = setTimeout(function () { if (!dead) fn(); }, ms);
+    timers.push(id);
+    return id;
+  }
+  function killTimers() { for (var i = 0; i < timers.length; i++) clearTimeout(timers[i]); timers = []; }
+
+  /* ---------- القطع ---------- */
+  function norm(rows) {
+    var h = rows.length, w = 0, i, j, cells = [];
+    for (i = 0; i < h; i++) if (rows[i].length > w) w = rows[i].length;
+    for (i = 0; i < h; i++) for (j = 0; j < rows[i].length; j++) if (rows[i].charAt(j) === 'X') cells.push([i, j]);
+    return { w: w, h: h, cells: cells };
+  }
+  function rot(s) {
+    var out = [], i, j, row, hit;
+    for (i = 0; i < s.w; i++) {
+      row = '';
+      for (j = s.h - 1; j >= 0; j--) {
+        hit = false;
+        for (var k = 0; k < s.cells.length; k++) if (s.cells[k][0] === j && s.cells[k][1] === i) { hit = true; break; }
+        row += hit ? 'X' : '.';
+      }
+      out.push(row);
+    }
+    return norm(out);
+  }
+  var BASES = [
+    ['X'],
+    ['XX'], ['XXX'], ['XXXX'], ['XXXXX'],
+    ['XX', 'XX'], ['XXX', 'XXX'], ['XXX', 'XXX', 'XXX'],
+    ['X.', 'XX'], ['X..', 'X..', 'XXX'], ['XXX', '.X.'],
+    ['XX.', '.XX'], ['.XX', 'XX.'], ['X.', 'X.', 'XX']
+  ];
+  var SHAPES = (function () {
+    var seen = {}, out = [];
+    for (var b = 0; b < BASES.length; b++) {
+      var s = norm(BASES[b]);
+      for (var k = 0; k < 4; k++) {
+        var key = s.w + 'x' + s.h + ':' + s.cells.map(function (c) { return c[0] + ',' + c[1]; }).join(';');
+        if (!seen[key]) { seen[key] = 1; out.push(s); }
+        s = rot(s);
+      }
+    }
+    return out;
+  })();
+  var POOL = [];
+  (function () {
+    for (var i = 0; i < SHAPES.length; i++) {
+      var n = SHAPES[i].cells.length;
+      var w = n <= 2 ? 2 : (n >= 7 ? 1 : 3);
+      for (var k = 0; k < w; k++) POOL.push(SHAPES[i]);
+    }
+  })();
+  function pick() { return POOL[Math.floor(Math.random() * POOL.length)]; }
+  function newPiece() { return { shape: pick(), color: Math.floor(Math.random() * COLS.length) }; }
+
+  function fits(board, s, r, c) {
+    if (r < 0 || c < 0 || r + s.h > N || c + s.w > N) return false;
+    for (var k = 0; k < s.cells.length; k++) {
+      if (board[(r + s.cells[k][0]) * N + (c + s.cells[k][1])] >= 0) return false;
+    }
+    return true;
+  }
+  function anyFit(board, s) {
+    for (var r = 0; r <= N - s.h; r++) for (var c = 0; c <= N - s.w; c++) if (fits(board, s, r, c)) return true;
+    return false;
+  }
+
+  /* ---------- الصوت ---------- */
+  function bsnd(kind) {
+    try {
+      ensureAudio();
+      if (kind === 'place') { tone(190, .07, 'square', .09); tone(300, .05, 'sine', .05, .02); }
+      else if (kind === 'clear') { tone(700, .09, 'sine', .12); tone(940, .09, 'sine', .11, .06); tone(1250, .13, 'sine', .1, .12); }
+      else if (kind === 'combo') { tone(900, .09, 'square', .09); tone(1250, .11, 'square', .08, .07); }
+      else if (kind === 'over') { tone(330, .16, 'square', .1); tone(240, .2, 'square', .1, .14); tone(160, .32, 'square', .09, .3); }
+    } catch (e) {}
+  }
+
+  /* ---------- الحالة ---------- */
+  function loadBest() { try { return (+localStorage.getItem(BEST_KEY)) || 0; } catch (e) { return 0; } }
+  function saveBest(v) { try { localStorage.setItem(BEST_KEY, String(v)); } catch (e) {} }
+
+  function newState() {
+    var b = [];
+    for (var i = 0; i < N * N; i++) b.push(-1);
+    st = { board: b, tray: [null, null, null], score: 0, best: loadBest(), streak: 0, over: false, busy: false };
+    fillTray();
+    return st;
+  }
+  function fillTray() {
+    for (var i = 0; i < 3; i++) if (!st.tray[i]) st.tray[i] = newPiece();
+  }
+
+  /* ---------- الرسم ---------- */
+  function setBlock(i, ci, anim) {
+    var c = el.cells[i];
+    if (!c) return;
+    c.innerHTML = '<i class="bblk' + (anim ? ' in' : '') + '" style="--c:' + COLS[ci] + '"></i>';
+  }
+  function dropBlock(i) { if (el.cells[i]) el.cells[i].innerHTML = ''; }
+  function paintBoard() {
+    for (var i = 0; i < N * N; i++) {
+      if (st.board[i] >= 0) setBlock(i, st.board[i], false); else dropBlock(i);
+    }
+  }
+  function pieceNode(p, cs, cls) {
+    var g = document.createElement('div');
+    g.className = cls || 'bpiece';
+    g.style.gridTemplateColumns = 'repeat(' + p.shape.w + ',' + cs + 'px)';
+    g.style.gridTemplateRows = 'repeat(' + p.shape.h + ',' + cs + 'px)';
+    var filled = {};
+    for (var k = 0; k < p.shape.cells.length; k++) filled[p.shape.cells[k][0] + ',' + p.shape.cells[k][1]] = 1;
+    for (var r = 0; r < p.shape.h; r++) {
+      for (var c = 0; c < p.shape.w; c++) {
+        var d = document.createElement('div');
+        if (filled[r + ',' + c]) {
+          d.className = 'pblk';
+          d.style.setProperty('--c', COLS[p.color]);
+        }
+        g.appendChild(d);
+      }
+    }
+    return g;
+  }
+  function paintTray() {
+    if (!el.slots || !el.slots.length) return;
+    var boxW = (el.tray.clientWidth / 3) - 12, boxH = 108;
+    for (var i = 0; i < 3; i++) {
+      var slot = el.slots[i], p = st.tray[i];
+      slot.innerHTML = '';
+      if (!p) { slot.classList.add('off'); continue; }
+      slot.classList.remove('off');
+      var full = geo.cell + 2;
+      var sc = Math.min(1, boxW / (p.shape.w * full), boxH / (p.shape.h * full));
+      var cs = Math.max(9, Math.round(geo.cell * sc));
+      slot.appendChild(pieceNode(p, cs));
+    }
+  }
+  function sizeAll() {
+    if (!el.wrap || !el.board || !el.cells.length) return;
+    var w = el.wrap.clientWidth, h = el.wrap.clientHeight;
+    var size = Math.max(140, Math.floor(Math.min(w, h)));
+    el.board.style.width = size + 'px';
+    el.board.style.height = size + 'px';
+    var c0 = el.cells[0].getBoundingClientRect();
+    var c1 = el.cells[1].getBoundingClientRect();
+    var br = el.board.getBoundingClientRect();
+    geo.cell = c0.width;
+    geo.pitch = c1.left - c0.left;
+    geo.pad = c0.left - br.left;
+    geo.left = br.left;
+    geo.top = br.top;
+  }
+  function onResize() { if (dead) return; sizeAll(); paintTray(); }
+
+  /* ---------- السحب ---------- */
+  function spotFor(shape, row, col) {
+    if (row < -1 || row > N || col < -1 || col > N) return null;
+    var best = null, bd = 1e9;
+    for (var r = 0; r <= N - shape.h; r++) {
+      for (var c = 0; c <= N - shape.w; c++) {
+        if (!fits(st.board, shape, r, c)) continue;
+        var d = (r - row) * (r - row) + (c - col) * (c - col);
+        if (d < bd) { bd = d; best = { r: r, c: c }; }
+      }
+    }
+    return (best && bd <= 16) ? best : null;
+  }
+  function clearGhost() {
+    for (var i = 0; i < N * N; i++) if (el.cells[i]) el.cells[i].classList.remove('ghost', 'bad');
+  }
+  function paintGhost(shape, spot) {
+    clearGhost();
+    if (!spot) return;
+    for (var k = 0; k < shape.cells.length; k++) {
+      var i = (spot.r + shape.cells[k][0]) * N + (spot.c + shape.cells[k][1]);
+      if (el.cells[i]) el.cells[i].classList.add('ghost');
+    }
+  }
+  function moveFloat() {
+    if (!drag) return;
+    var n = drag.node, w = n.offsetWidth, h = n.offsetHeight;
+    var left = drag.x - w / 2;
+    var top = drag.y - h / 2 - geo.cell * 0.95;
+    n.style.left = Math.round(left) + 'px';
+    n.style.top = Math.round(top) + 'px';
+    var col = Math.round((left - geo.left - geo.pad) / geo.pitch);
+    var row = Math.round((top - geo.top - geo.pad) / geo.pitch);
+    var spot = spotFor(drag.shape, row, col);
+    drag.spot = spot;
+    paintGhost(drag.shape, spot);
+  }
+  function onDown(e) {
+    if (!st || st.over || st.busy || dead || drag) return;
+    var slot = e.target && e.target.closest ? e.target.closest('.bslot') : null;
+    if (!slot) return;
+    var si = +slot.getAttribute('data-si');
+    var p = st.tray[si];
+    if (!p) return;
+    e.preventDefault();
+    ensureAudio();
+    var node = pieceNode(p, Math.round(geo.cell), 'bfloat');
+    document.body.appendChild(node);
+    drag = { si: si, shape: p.shape, node: node, x: e.clientX, y: e.clientY, spot: null };
+    slot.classList.add('off');
+    moveFloat();
+    window.addEventListener('pointermove', onMove, { passive: false });
+    window.addEventListener('pointerup', onUp);
+    window.addEventListener('pointercancel', onUp);
+  }
+  function onMove(e) {
+    if (!drag) return;
+    e.preventDefault();
+    drag.x = e.clientX;
+    drag.y = e.clientY;
+    moveFloat();
+  }
+  function onUp() { endDrag(true); }
+  function endDrag(drop) {
+    if (!drag) return;
+    var d = drag;
+    drag = null;
+    window.removeEventListener('pointermove', onMove);
+    window.removeEventListener('pointerup', onUp);
+    window.removeEventListener('pointercancel', onUp);
+    clearGhost();
+    if (d.node && d.node.parentNode) d.node.parentNode.removeChild(d.node);
+    if (el.slots && el.slots[d.si]) el.slots[d.si].classList.remove('off');
+    if (drop && d.spot) place(d.si, d.spot.r, d.spot.c);
+  }
+
+  /* ---------- اللعب ---------- */
+  function place(si, r, c) {
+    var p = st.tray[si];
+    if (!p || !fits(st.board, p.shape, r, c)) return;
+    st.busy = true;
+    var added = [];
+    for (var k = 0; k < p.shape.cells.length; k++) {
+      var i = (r + p.shape.cells[k][0]) * N + (c + p.shape.cells[k][1]);
+      st.board[i] = p.color;
+      added.push(i);
+    }
+    st.tray[si] = null;
+    for (var a = 0; a < added.length; a++) {
+      (function (idx, delay) {
+        T(function () { if (st) setBlock(idx, st.board[idx], true); }, delay);
+      })(added[a], a * 14);
+    }
+    bsnd('place');
+    vib(10);
+    paintTray();
+    T(resolve, 130 + added.length * 14);
+  }
+
+  function resolve() {
+    if (!st || dead) return;
+    var rows = [], cols = [], r, c, full;
+    for (r = 0; r < N; r++) {
+      full = true;
+      for (c = 0; c < N; c++) if (st.board[r * N + c] < 0) { full = false; break; }
+      if (full) rows.push(r);
+    }
+    for (c = 0; c < N; c++) {
+      full = true;
+      for (r = 0; r < N; r++) if (st.board[r * N + c] < 0) { full = false; break; }
+      if (full) cols.push(c);
+    }
+    var n = rows.length + cols.length;
+    if (n) {
+      st.streak++;
+      var mult = Math.min(st.streak, 5);
+      var pts = 10 * n * n * mult;
+      st.score += pts;
+      setScore(pts);
+      flash(rows, cols);
+      popCells(rows, cols);
+      comboLabel(n, st.streak);
+      bsnd('clear');
+      vib([14, 40, 20]);
+      T(afterClear, 340);
+    } else {
+      st.streak = 0;
+      afterClear();
+    }
+  }
+
+  function popCells(rows, cols) {
+    var seen = {}, r, c, k;
+    for (k = 0; k < rows.length; k++) for (c = 0; c < N; c++) seen[rows[k] * N + c] = 1;
+    for (k = 0; k < cols.length; k++) for (r = 0; r < N; r++) seen[r * N + cols[k]] = 1;
+    var list = [];
+    for (var key in seen) if (seen.hasOwnProperty(key)) list.push(+key);
+    for (k = 0; k < list.length; k++) {
+      var i = list[k], cell = el.cells[i];
+      if (cell) {
+        var b = cell.firstChild;
+        if (b && b.classList) b.classList.add('pop');
+      }
+      spawnSpark(i, st.board[i]);
+      st.board[i] = -1;
+    }
+    T(function () { for (var q = 0; q < list.length; q++) dropBlock(list[q]); }, 360);
+  }
+  function spawnSpark(i, ci) {
+    var cell = el.cells[i];
+    if (!cell || !el.board) return;
+    var br = el.board.getBoundingClientRect(), cr = cell.getBoundingClientRect();
+    for (var k = 0; k < 4; k++) {
+      var s = document.createElement('i');
+      s.className = 'bspark go';
+      var ang = Math.random() * Math.PI * 2, dist = 16 + Math.random() * 26;
+      s.style.setProperty('--dx', Math.round(Math.cos(ang) * dist) + 'px');
+      s.style.setProperty('--dy', Math.round(Math.sin(ang) * dist) + 'px');
+      s.style.setProperty('--c', COLS[ci >= 0 ? ci : 0]);
+      s.style.left = (cr.left - br.left + cr.width / 2 - 3.5) + 'px';
+      s.style.top = (cr.top - br.top + cr.height / 2 - 3.5) + 'px';
+      el.board.appendChild(s);
+      (function (node) {
+        T(function () { if (node.parentNode) node.parentNode.removeChild(node); }, 560);
+      })(s);
+    }
+  }
+  function flash(rows, cols) {
+    var k, d;
+    function add(left, top, w, h) {
+      var n = document.createElement('i');
+      n.className = 'bflash go';
+      n.style.left = left + 'px';
+      n.style.top = top + 'px';
+      n.style.width = w + 'px';
+      n.style.height = h + 'px';
+      el.board.appendChild(n);
+      T(function () { if (n.parentNode) n.parentNode.removeChild(n); }, 330);
+    }
+    var span = N * geo.pitch - GAP;
+    for (k = 0; k < rows.length; k++) add(geo.pad, geo.pad + rows[k] * geo.pitch, span, geo.cell);
+    for (k = 0; k < cols.length; k++) add(geo.pad + cols[k] * geo.pitch, geo.pad, geo.cell, span);
+  }
+  function comboLabel(n, streak) {
+    var label = streak >= 2 ? ('كومبو ×' + streak) : (n >= 2 ? ('مسح ×' + n) : '');
+    if (!label) return;
+    if (streak >= 2) bsnd('combo');
+    var d = document.createElement('div');
+    d.className = 'bcombo go';
+    d.textContent = label;
+    el.board.appendChild(d);
+    T(function () { if (d.parentNode) d.parentNode.removeChild(d); }, 960);
+  }
+  function setScore(pts) {
+    if (el.score) {
+      el.score.textContent = String(st.score);
+      el.score.classList.add('bump');
+      T(function () { if (el.score) el.score.classList.remove('bump'); }, 130);
+    }
+    if (el.plus) {
+      el.plus.textContent = '+' + pts;
+      el.plus.classList.remove('go');
+      void el.plus.offsetWidth;
+      el.plus.classList.add('go');
+    }
+  }
+  function hasMove() {
+    for (var i = 0; i < 3; i++) if (st.tray[i] && anyFit(st.board, st.tray[i].shape)) return true;
+    return false;
+  }
+  function afterClear() {
+    if (!st || dead) return;
+    fillTray();
+    paintTray();
+    st.busy = false;
+    if (!hasMove()) gameOver();
+  }
+  function gameOver() {
+    st.over = true;
+    if (st.score > st.best) { st.best = st.score; saveBest(st.best); }
+    if (el.best) el.best.innerHTML = bestHTML(st.best);
+    bsnd('over');
+    vib([20, 60, 30]);
+    if (!el.over) return;
+    el.over.hidden = false;
+    el.over.innerHTML = '<div class="lwcard"><h3>انتهت اللعبة</h3>' +
+      '<p>نتيجتك <b style="font-size:24px;color:#b0121f">' + st.score + '</b><br>أفضل نتيجة: ' + st.best + '</p>' +
+      '<div class="lwbtns"><button class="btn big" data-act="blast-new">العب تاني</button>' +
+      '<button class="btn ghost" data-act="blast-exit">رجوع</button></div></div>';
+  }
+
+  /* ---------- الشاشة ---------- */
+  function vPlay() {
+    var cells = '', slots = '', i;
+    for (i = 0; i < N * N; i++) cells += '<div class="bcell" data-i="' + i + '"></div>';
+    for (i = 0; i < 3; i++) slots += '<div class="bslot" data-si="' + i + '"></div>';
+    return '<section class="screen blast">' +
+      '<div class="btop">' +
+        '<div class="lbar"><button class="lback" data-act="blast-exit">رجوع</button><h2>بلوك بلاست</h2><span class="sp"></span></div>' +
+        '<div class="bscore"><span class="bbest" id="bbest">' + bestHTML(0) + '</span>' +
+        '<span class="bnum" id="bscore">0</span><span class="bplus" id="bplus">+0</span></div>' +
+      '</div>' +
+      '<div class="bwrap" id="bwrap"><div class="bboard" id="bboard">' + cells + '</div></div>' +
+      '<div class="btray" id="btray">' + slots + '</div>' +
+      '<p class="bhint">اسحب القطعة على الشبكة · املأ صف أو عمود يمسح</p>' +
+      '<div class="lwin" id="bover" hidden></div>' +
+      '</section>';
+  }
+
+  function mount() {
+    dead = false;
+    window.removeEventListener('resize', onResize);
+    window.removeEventListener('orientationchange', onResize);
+    el.board = document.getElementById('bboard');
+    el.wrap = document.getElementById('bwrap');
+    el.tray = document.getElementById('btray');
+    el.score = document.getElementById('bscore');
+    el.best = document.getElementById('bbest');
+    el.plus = document.getElementById('bplus');
+    el.over = document.getElementById('bover');
+    el.cells = el.board ? el.board.querySelectorAll('.bcell') : [];
+    el.slots = el.tray ? el.tray.querySelectorAll('.bslot') : [];
+    if (!st) newState();
+    sizeAll();
+    paintBoard();
+    paintTray();
+    if (el.best) el.best.innerHTML = bestHTML(st.best);
+    if (el.score) el.score.textContent = String(st.score);
+    if (el.over && st.over) {
+      el.over.hidden = false;
+      el.over.innerHTML = '<div class="lwcard"><h3>انتهت اللعبة</h3>' +
+        '<p>نتيجتك <b style="font-size:24px;color:#b0121f">' + st.score + '</b><br>أفضل نتيجة: ' + st.best + '</p>' +
+        '<div class="lwbtns"><button class="btn big" data-act="blast-new">العب تاني</button>' +
+        '<button class="btn ghost" data-act="blast-exit">رجوع</button></div></div>';
+    }
+    if (el.tray) el.tray.addEventListener('pointerdown', onDown, { passive: false });
+    window.addEventListener('resize', onResize);
+    window.addEventListener('orientationchange', onResize);
+  }
+
+  function stop() {
+    if (drag) endDrag(false);
+    dead = true;
+    killTimers();
+    window.removeEventListener('resize', onResize);
+    window.removeEventListener('orientationchange', onResize);
+    if (el.tray) el.tray.removeEventListener('pointerdown', onDown);
+    el = {};
+  }
+
+  function start() {
+    if (!st || st.over) { st = null; newState(); }
+    S.screen = 'blast';
+    render();
+  }
+  function restart() {
+    stop();
+    st = null;
+    newState();
+    S.screen = 'blast';
+    render();
+  }
+
+  return {
+    vPlay: vPlay, mount: mount, start: start, stop: stop, restart: restart,
+    state: function () { return st; },
+    /* أدوات اختبار: تثبيت الشبكة أو القطع، ولعب نقلة برمجياً */
+    test: function (cells, shapes) {
+      if (!st) newState();
+      if (cells) {
+        for (var i = 0; i < N * N; i++) st.board[i] = (cells[i] === undefined || cells[i] === null) ? -1 : cells[i];
+        paintBoard();
+      }
+      if (shapes) {
+        st.tray = [0, 1, 2].map(function (k) {
+          return shapes[k] ? { shape: norm(shapes[k]), color: k } : null;
+        });
+        paintTray();
+      }
+      return st;
+    },
+    recheck: function () {
+      fillTray();
+      paintTray();
+      st.busy = false;
+      if (!hasMove()) gameOver();
+      return st.over;
+    },
+    put: function (si, r, c) { place(si, r, c); }
+  };
+})();
+
   /* ---------------- boot ---------------- */
   render();
   window.__game = S;
+  window.__blast = Blast;
 
   /* ---------------- keep the app on the newest build ---------------- */
   if ('serviceWorker' in navigator) {
