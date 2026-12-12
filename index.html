@@ -499,54 +499,44 @@ body.updb{padding-bottom:58px}
 /* ---------- ساند كراش ---------- */
 .screen.sand{
   gap:0;overflow:hidden;touch-action:none;
-  padding:calc(env(safe-area-inset-top) + 10px) 10px calc(env(safe-area-inset-bottom) + 12px);
-  background:radial-gradient(130% 85% at 50% -12%,#1d5560 0%,#164049 46%,#0b2027 100%);
+  padding:calc(env(safe-area-inset-top) + 10px) 10px calc(env(safe-area-inset-bottom) + 10px);
+  background:radial-gradient(130% 85% at 50% -12%,#2b3070 0%,#1a1e4c 48%,#0c0f2b 100%);
 }
 .screen.sand::before{
   content:'';position:absolute;inset:0;z-index:0;pointer-events:none;
-  background:repeating-linear-gradient(115deg,rgba(255,255,255,.03) 0 2px,rgba(0,0,0,.035) 2px 5px);
+  background:repeating-linear-gradient(115deg,rgba(255,255,255,.025) 0 2px,rgba(0,0,0,.04) 2px 5px);
 }
 .screen.sand > *{position:relative;z-index:1;}
 .screen.sand > .lwin.lwin{position:absolute;inset:0;z-index:6;}
-.swrap{flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center;margin:6px 0 4px;}
+.swrap{flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center;margin:6px 0 2px;}
 .sjar{
-  position:relative;border-radius:20px;
-  background:rgba(6,20,26,.45);
-  box-shadow:inset 0 0 0 2px rgba(255,255,255,.09),inset 0 14px 22px rgba(0,0,0,.35),0 12px 26px rgba(0,0,0,.4);
+  position:relative;border:3px solid #c9d3ff;border-radius:2px;background:#0b0f24;
+  box-shadow:0 10px 26px rgba(0,0,0,.55),inset 0 0 0 1px rgba(0,0,0,.5);
+  overflow:hidden;touch-action:none;
 }
-.sboard{position:absolute;inset:0;direction:ltr;}
-.sballwrap{position:absolute;left:0;top:0;transition:transform .26s cubic-bezier(.32,1.08,.48,1);will-change:transform;}
-.sball{
-  display:block;width:100%;height:100%;border-radius:50%;
-  background:radial-gradient(circle at 34% 26%,rgba(255,255,255,.8),rgba(255,255,255,0) 44%),var(--c);
-  box-shadow:inset 0 -4px 7px rgba(0,0,0,.3),inset 0 3px 5px rgba(255,255,255,.3),0 2px 4px rgba(0,0,0,.32);
+#ssandcv{display:block;width:100%;height:100%;image-rendering:pixelated;image-rendering:crisp-edges;}
+.spops{position:absolute;inset:0;pointer-events:none;overflow:hidden;}
+.spop{
+  position:absolute;transform:translate(-50%,-50%);
+  font-family:'Courier New',monospace;font-weight:900;font-size:19px;letter-spacing:1px;
+  color:#ffe14d;text-shadow:2px 2px 0 #7a3d00,3px 3px 0 rgba(0,0,0,.45);
+  animation:spopup 900ms ease-out forwards;
 }
-.sball.pop{animation:spop .26s ease-in forwards;}
-@keyframes spop{
-  0%{transform:scale(1);}
-  40%{transform:scale(1.16);filter:brightness(1.7);}
-  100%{transform:scale(.15);opacity:0;}
+@keyframes spopup{
+  0%{opacity:0;transform:translate(-50%,-50%) scale(.6);}
+  18%{opacity:1;transform:translate(-50%,-62%) scale(1.12);}
+  100%{opacity:0;transform:translate(-50%,-135%) scale(1);}
 }
-.sball.wig{animation:swig .22s ease;}
-@keyframes swig{0%,100%{transform:translateX(0);}30%{transform:translateX(3px) scale(.95);}70%{transform:translateX(-3px) scale(.95);}}
-.sball.drop{animation:sdrop .3s cubic-bezier(.3,1.4,.5,1) both;}
-@keyframes sdrop{from{transform:scale(.5);opacity:.2;}to{transform:scale(1);opacity:1;}}
-.sfloat{
-  position:absolute;z-index:5;pointer-events:none;font-size:20px;font-weight:900;color:#fff;
-  text-shadow:0 2px 0 rgba(0,0,0,.5),0 0 14px rgba(255,220,120,.8);opacity:0;
+.stray{flex:0 0 auto;display:flex;align-items:center;justify-content:center;gap:10px;padding:6px 0 2px;}
+.ssl{
+  width:60px;height:60px;border-radius:3px;display:flex;align-items:center;justify-content:center;
+  background:rgba(255,248,232,.05);box-shadow:inset 0 0 0 2px rgba(201,211,255,.22);
+  touch-action:none;cursor:pointer;
 }
-.sfloat.go{animation:sfloat .8s ease-out;}
-@keyframes sfloat{
-  0%{opacity:0;transform:translate(-50%,0) scale(.7);}
-  25%{opacity:1;}
-  100%{opacity:0;transform:translate(-50%,-42px) scale(1.05);}
-}
-.scb{
-  position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);z-index:5;pointer-events:none;
-  font-size:28px;font-weight:900;color:#fff;white-space:nowrap;opacity:0;
-  text-shadow:3px 0 0 #0d3b3f,-3px 0 0 #0d3b3f,0 3px 0 #0d3b3f,0 -3px 0 #0d3b3f,0 0 18px rgba(120,255,220,.8);
-}
-.scb.go{animation:bcombo .9s cubic-bezier(.2,1.4,.4,1);}
+.ssl.act{box-shadow:inset 0 0 0 2px #ffe14d;background:rgba(255,225,77,.10);}
+.ssl.none{opacity:.35;}
+.spc{display:grid;gap:1px;}
+.spc i{display:block;background:var(--c);box-shadow:inset 0 -1px 0 rgba(0,0,0,.28);}
 /* ---------- ترتيب الألوان ---------- */
 .screen.water{
   gap:0;overflow:hidden;touch-action:none;
@@ -622,6 +612,12 @@ body.updb{padding-bottom:58px}
 .ocell.head{background:#fff8e8;box-shadow:0 0 0 5px rgba(255,212,0,.45);}
 .ocount{font-size:13px;font-weight:900;color:#ffe9a8;}
 
+.ocell.ost{background:rgba(120,255,180,.20);box-shadow:inset 0 0 0 2px rgba(120,255,180,.75);}
+.ocell.ost::after{content:'';position:absolute;inset:30%;border-radius:50%;background:rgba(120,255,180,.9);}
+.ocell.ost.on::after{background:rgba(255,248,232,.9);}
+.ostuckhint{flex:0 0 auto;margin:4px 0 0;text-align:center;font-size:12px;font-weight:900;color:#ffb1b1;}
+.ogrid.stuck{box-shadow:inset 0 0 0 2px rgba(255,120,120,.55),0 12px 26px rgba(0,0,0,.4);}
+
 /* ---------- إكس أو ---------- */
 .screen.xo{
   gap:0;overflow:hidden;touch-action:manipulation;
@@ -678,7 +674,7 @@ window.GAME_CATS=[{"key":"food","name":"أكلات","emoji":"🍽️","mode":"wo
   var CATS = window.GAME_CATS || [];
   var DUR = 120;
   var AR = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
-  var APP_VER = 'r15';
+  var APP_VER = 'r16';
 
   function ar(n) { return String(n); }
   function clock(s) { return ar(Math.floor(s / 60)) + ':' + ar(('0' + (s % 60)).slice(-2)); }
@@ -801,7 +797,7 @@ window.GAME_CATS=[{"key":"food","name":"أكلات","emoji":"🍽️","mode":"wo
       desc: 'ووتر سورت: اسكب الألوان بين الأنابيب لحد ما كل أنبوبة تبقى لون واحد.',
       act: 'water' },
     { em: '✏️', name: 'خط واحد',
-      desc: 'خط واحد يغطي كل الخانات من غير ما ترفع صباعك.',
+      desc: '١٥٠ مستوى: خط واحد يغطي كل خانة مرة واحدة من غير ما ترفع صباعك.',
       act: 'oneline' },
     { em: '❌', name: 'إكس أو',
       desc: 'إكس أو ضد الكمبيوتر: إنت ✕ وهو ◯.',
@@ -1198,6 +1194,7 @@ window.GAME_CATS=[{"key":"food","name":"أكلات","emoji":"🍽️","mode":"wo
     else if (act === 'xo-exit') { TicTac.stop(); S.screen = 'cover'; render(); }
     else if (act === 'xo-new') TicTac.restart();
     else if (act === 'xo-level') TicTac.setLevel(b.getAttribute('data-lv'));
+    else if (act === 'xo-mode') TicTac.setMode(b.getAttribute('data-mode'));
     else if (act === 'ludo-plus') Ludo.setCount(1);
     else if (act === 'ludo-minus') Ludo.setCount(-1);
     else if (act === 'ludo-toggle') Ludo.toggleBot(+b.getAttribute('data-lsi'));
@@ -1969,28 +1966,54 @@ var Blast = (function () {
     return (best && bd <= 16) ? best : null;
   }
   function clearGhost() {
-    for (var i = 0; i < N * N; i++) if (el.cells[i]) el.cells[i].classList.remove('ghost', 'bad');
+    for (var i = 0; i < N * N; i++) {
+      var c = el.cells[i];
+      if (!c) continue;
+      c.classList.remove('ghost', 'bad');
+      c.style.background = '';
+      c.style.boxShadow = '';
+    }
   }
-  function paintGhost(shape, spot) {
+  function rgbOf(hex) {
+    var v = String(hex).replace('#', '');
+    if (v.length === 3) v = v[0] + v[0] + v[1] + v[1] + v[2] + v[2];
+    return [parseInt(v.substr(0, 2), 16), parseInt(v.substr(2, 2), 16), parseInt(v.substr(4, 2), 16)];
+  }
+  function paintGhost(shape, spot, color) {
     clearGhost();
     if (!spot) return;
+    var rgb = rgbOf(COLS[color] || '#ffffff');
+    var bg = 'rgba(' + rgb[0] + ',' + rgb[1] + ',' + rgb[2] + ',.42)';
+    var ring = 'inset 0 0 0 2px rgba(' + rgb[0] + ',' + rgb[1] + ',' + rgb[2] + ',.95)';
     for (var k = 0; k < shape.cells.length; k++) {
       var i = (spot.r + shape.cells[k][0]) * N + (spot.c + shape.cells[k][1]);
-      if (el.cells[i]) el.cells[i].classList.add('ghost');
+      var cell = el.cells[i];
+      if (!cell) continue;
+      cell.classList.add('ghost');
+      cell.style.background = bg;
+      cell.style.boxShadow = ring;
     }
   }
   function moveFloat() {
     if (!drag) return;
     var n = drag.node, w = n.offsetWidth, h = n.offsetHeight;
+    var lift = Math.max(geo.cell * 1.75, 56);
     var left = drag.x - w / 2;
-    var top = drag.y - h / 2 - geo.cell * 0.95;
+    var top = drag.y - h / 2 - lift;
+    var maxL = (window.innerWidth || 360) - w - 4;
+    var maxT = (window.innerHeight || 640) - h - 4;
+    if (left < 4) left = 4;
+    if (left > maxL) left = maxL;
+    if (top < 4) top = 4;
+    if (top > maxT) top = maxT;
     n.style.left = Math.round(left) + 'px';
     n.style.top = Math.round(top) + 'px';
     var col = Math.round((left - geo.left - geo.pad) / geo.pitch);
     var row = Math.round((top - geo.top - geo.pad) / geo.pitch);
     var spot = spotFor(drag.shape, row, col);
     drag.spot = spot;
-    paintGhost(drag.shape, spot);
+    var p = st.tray[drag.si];
+    paintGhost(drag.shape, spot, p ? p.color : 0);
   }
   function onDown(e) {
     if (!st || st.over || st.busy || dead || drag) return;
@@ -2289,293 +2312,408 @@ var Blast = (function () {
 
 /* ================= ساند كراش ================= */
 var Sand = (function () {
-  var COLS = 8, ROWS = 12, START_ROWS = 11;
-  var COLORS = ['#ef4b6b', '#3f8cff', '#2fbf71', '#f5c33b', '#a06cf0'];
+  var COLS = 66, ROWS = 88, DEAD = 7;
+  var BASE = ['#ef4b6b', '#2fbf71', '#3f8cff', '#f5c33b'];
   var BEST_KEY = 'anaMeenSandBest';
   var CROWN = '<svg class="bcrown" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">' +
     '<path d="M2.5 7.4l4.2 3.1L12 4l5.3 6.5 4.2-3.1-1.9 11.1H4.4L2.5 7.4z" fill="#ffd75e" ' +
     'stroke="rgba(0,0,0,.5)" stroke-width="1.5" stroke-linejoin="round"/></svg>';
-  function bestHTML(v) { return CROWN + '\u0623\u0641\u0636\u0644 ' + v; }
+  function bestHTML(v) { return CROWN + 'أفضل ' + v; }
 
-  var el = {}, st = null, dead = false, timers = [], seq = 0;
-  var geo = { cell: 40, d: 38, left: 0, top: 0 };
+  var el = {}, st = null, dead = false, raf = 0, geo = { cw: 6, ch: 6 };
+  var TBL = [];   /* 4 ألوان × 3 درجات × rgb */
+  var SHAPES = [[2, 2], [3, 2], [2, 3], [3, 3], [1, 2], [1, 3], [4, 2], [2, 4], [3, 1], [1, 4]];
 
-  function T(fn, ms) { var id = setTimeout(function () { if (!dead) fn(); }, ms); timers.push(id); return id; }
-  function killTimers() { for (var i = 0; i < timers.length; i++) clearTimeout(timers[i]); timers = []; }
-  function loadBest() { try { return (+localStorage.getItem(BEST_KEY)) || 0; } catch (e) { return 0; } }
-  function saveBest(v) { try { localStorage.setItem(BEST_KEY, String(v)); } catch (e) {} }
-  function randColor() { return Math.floor(Math.random() * COLORS.length); }
+  function hex2rgb(h) {
+    var v = h.replace('#', '');
+    return [parseInt(v.substr(0, 2), 16), parseInt(v.substr(2, 2), 16), parseInt(v.substr(4, 2), 16)];
+  }
+  function buildTable() {
+    TBL = [];
+    for (var c = 0; c < BASE.length; c++) {
+      var r = hex2rgb(BASE[c]);
+      var shades = [[1, 1, 1], [0.82, 0.82, 0.82], [1.16, 1.16, 1.16]];
+      for (var s = 0; s < 3; s++) {
+        TBL.push(Math.min(255, Math.round(r[0] * shades[s][0])),
+                 Math.min(255, Math.round(r[1] * shades[s][1])),
+                 Math.min(255, Math.round(r[2] * shades[s][2])));
+      }
+    }
+  }
 
   function bsnd(kind) {
     try {
       ensureAudio();
-      if (kind === 'pop') { tone(520, .07, 'triangle', .1); tone(760, .06, 'sine', .06, .03); }
-      else if (kind === 'big') { tone(420, .09, 'sine', .12); tone(620, .09, 'sine', .11, .05); tone(880, .12, 'sine', .1, .1); }
-      else if (kind === 'wave') { tone(240, .12, 'square', .08); }
-      else if (kind === 'no') { tone(180, .07, 'sawtooth', .06); }
-      else if (kind === 'over') { tone(320, .16, 'square', .1); tone(230, .2, 'square', .1, .14); tone(150, .32, 'square', .09, .3); }
+      if (typeof tone !== 'function') return;
+      if (kind === 'drop') tone(190, .07, 'triangle', .09);
+      else if (kind === 'clear') { tone(520, .08, 'square', .10); tone(780, .09, 'square', .09, .07); tone(1040, .13, 'square', .08, .14); }
+      else if (kind === 'over') { tone(320, .16, 'sawtooth', .10); tone(200, .24, 'sawtooth', .10, .14); }
     } catch (e) {}
   }
+  function vib(p) { try { if (navigator.vibrate) navigator.vibrate(p); } catch (e) {} }
+  function loadBest() { try { return (+localStorage.getItem(BEST_KEY)) || 0; } catch (e) { return 0; } }
+  function saveBest(v) { try { localStorage.setItem(BEST_KEY, String(v)); } catch (e) {} }
 
-  /* ---------- الحالة ---------- */
-  function newState() {
-    st = { cols: [], score: 0, best: loadBest(), wave: 0, over: false, busy: false };
-    for (var c = 0; c < COLS; c++) {
-      var arr = [];
-      for (var i = 0; i < START_ROWS; i++) arr.push({ id: ++seq, color: randColor() });
-      st.cols.push(arr);
+  function idx(x, y) { return y * COLS + x; }
+  function newPiece() {
+    var s = SHAPES[(Math.random() * SHAPES.length) | 0];
+    var c;
+    if (st && st.g) {
+      var seen = [];
+      for (var i = 0; i < st.g.length; i++) if (st.g[i] && seen.indexOf(st.g[i] - 1) < 0) seen.push(st.g[i] - 1);
+      c = (seen.length && Math.random() < 0.75) ? seen[(Math.random() * seen.length) | 0] : (Math.random() * BASE.length) | 0;
+    } else c = (Math.random() * BASE.length) | 0;
+    return { w: s[0], h: s[1], c: c };
+  }
+
+  function seed() {
+    var g = st.g;
+    for (var d = 0; d < 9; d++) {
+      var y = ROWS - 1 - d;
+      var half = Math.min(COLS / 2, 5 + d * 2.6);
+      var band = d < 2 ? 0 : d < 4 ? 1 : d < 6 ? 2 : 3;
+      for (var x = Math.floor(COLS / 2 - half); x < COLS / 2 + half; x++) {
+        if (x < 0 || x >= COLS) continue;
+        var c = band;
+        if (Math.random() < 0.12) c = (band + 1 + ((Math.random() * 3) | 0)) % BASE.length;
+        g[idx(x, y)] = c + 1;
+      }
     }
+  }
+
+  function newState() {
+    st = { g: new Uint8Array(COLS * ROWS), score: 0, best: loadBest(), over: false,
+           tray: [], held: null, fx: [], settle: 0, vv: new Uint8Array(COLS * ROWS), img: null, pops: 0 };
+    for (var i = 0; i < st.vv.length; i++) {
+      var h = (i * 2654435761) >>> 0;
+      st.vv[i] = h % 11 === 0 ? 1 : (h % 13 === 0 ? 2 : 0);
+    }
+    seed();
+    st.tray = [newPiece(), newPiece(), newPiece()];
     return st;
   }
 
-  /* ---------- الرسم ---------- */
-  function sizeAll() {
-    if (!el.wrap || !el.jar || !el.board) return;
-    var w = el.wrap.clientWidth, h = el.wrap.clientHeight;
-    var jw = Math.min(w, Math.floor(h * COLS / ROWS));
-    var jh = Math.round(jw * ROWS / COLS);
-    el.jar.style.width = jw + 'px';
-    el.jar.style.height = jh + 'px';
-    geo.cell = jw / COLS;
-    geo.d = Math.max(12, geo.cell - 2);
-    var r = el.board.getBoundingClientRect();
-    geo.left = r.left;
-    geo.top = r.top;
-    var nodes = el.board.querySelectorAll('.sballwrap');
-    for (var i = 0; i < nodes.length; i++) {
-      var n = nodes[i];
-      placeNode(n, +n.getAttribute('data-col'), +n.getAttribute('data-idx'));
+  /* ---------- فيزياء الرمل ---------- */
+  function step() {
+    var g = st.g, moved = false;
+    for (var y = ROWS - 1; y >= 0; y--) {
+      var flip = Math.random() < 0.5;
+      for (var k = 0; k < COLS; k++) {
+        var x = flip ? k : COLS - 1 - k;
+        var p = y * COLS + x, v = g[p];
+        if (!v) continue;
+        if (y + 1 < ROWS && !g[p + COLS]) { g[p + COLS] = v; g[p] = 0; moved = true; continue; }
+        if (y + 1 < ROWS) {
+          var canL = x > 0 && !g[p + COLS - 1];
+          var canR = x < COLS - 1 && !g[p + COLS + 1];
+          if (canL && canR) { g[p + (flip ? COLS - 1 : COLS + 1)] = v; g[p] = 0; moved = true; }
+          else if (canL) { g[p + COLS - 1] = v; g[p] = 0; moved = true; }
+          else if (canR) { g[p + COLS + 1] = v; g[p] = 0; moved = true; }
+        }
+      }
     }
-  }
-  function placeNode(node, col, idx) {
-    var off = (geo.cell - geo.d) / 2;
-    var x = col * geo.cell + off;
-    var y = (ROWS - 1 - idx) * geo.cell + off;
-    node.style.width = geo.d + 'px';
-    node.style.height = geo.d + 'px';
-    node.style.transform = 'translate3d(' + Math.round(x) + 'px,' + Math.round(y) + 'px,0)';
-    node.setAttribute('data-col', col);
-    node.setAttribute('data-idx', idx);
-  }
-  function addNode(b, col, idx) {
-    var wrap = document.createElement('div');
-    wrap.className = 'sballwrap';
-    wrap.setAttribute('data-id', b.id);
-    var ball = document.createElement('i');
-    ball.className = 'sball';
-    ball.style.setProperty('--c', COLORS[b.color]);
-    wrap.appendChild(ball);
-    el.board.appendChild(wrap);
-    placeNode(wrap, col, idx);
-    return wrap;
-  }
-  function nodeOf(id) { return el.board ? el.board.querySelector('[data-id="' + id + '"]') : null; }
-  function paintBoard() {
-    if (!el.board) return;
-    el.board.innerHTML = '';
-    for (var c = 0; c < COLS; c++) {
-      for (var i = 0; i < st.cols[c].length; i++) addNode(st.cols[c][i], c, i);
-    }
+    return moved;
   }
 
-  /* ---------- المجموعات ---------- */
-  function group(c0, i0) {
-    var arr = st.cols[c0];
-    if (!arr || !arr[i0]) return [];
-    var color = arr[i0].color, seen = {}, out = [], stack = [[c0, i0]];
-    while (stack.length) {
-      var p = stack.pop(), c = p[0], i = p[1];
-      var key = c + ':' + i;
-      if (seen[key]) continue;
-      if (c < 0 || c >= COLS || i < 0) continue;
-      var b = st.cols[c] && st.cols[c][i];
-      if (!b || b.color !== color) continue;
-      seen[key] = 1;
-      out.push([c, i]);
-      stack.push([c + 1, i], [c - 1, i], [c, i + 1], [c, i - 1]);
+  function spans() {
+    var g = st.g, seen = new Uint8Array(g.length), out = [];
+    for (var i = 0; i < g.length; i++) {
+      if (!g[i] || seen[i]) continue;
+      var col = g[i], stack = [i], cells = [], L = false, R = false;
+      seen[i] = 1;
+      while (stack.length) {
+        var p = stack.pop();
+        cells.push(p);
+        var x = p % COLS;
+        if (x === 0) L = true;
+        if (x === COLS - 1) R = true;
+        if (x > 0 && !seen[p - 1] && g[p - 1] === col) { seen[p - 1] = 1; stack.push(p - 1); }
+        if (x < COLS - 1 && !seen[p + 1] && g[p + 1] === col) { seen[p + 1] = 1; stack.push(p + 1); }
+        if (p >= COLS && !seen[p - COLS] && g[p - COLS] === col) { seen[p - COLS] = 1; stack.push(p - COLS); }
+        if (p + COLS < g.length && !seen[p + COLS] && g[p + COLS] === col) { seen[p + COLS] = 1; stack.push(p + COLS); }
+      }
+      if (L && R) out.push({ cells: cells, col: col });
     }
     return out;
   }
-  function hasGroups() {
-    for (var c = 0; c < COLS; c++) {
-      for (var i = 0; i < st.cols[c].length; i++) if (group(c, i).length >= 2) return true;
-    }
-    return false;
-  }
-  function compact() {
-    for (var c = 0; c < COLS; c++) {
-      var arr = st.cols[c], keep = [];
-      for (var i = 0; i < arr.length; i++) if (!arr[i].gone) keep.push(arr[i]);
-      st.cols[c] = keep;
-      for (var k = 0; k < keep.length; k++) {
-        var n = nodeOf(keep[k].id);
-        if (n) placeNode(n, c, k);
-      }
-    }
-  }
 
-  /* ---------- اللعب ---------- */
-  function tapAt(x, y) {
-    if (!st || st.over || st.busy || dead) return;
-    var col = Math.floor((x - geo.left) / geo.cell);
-    var row = Math.floor((y - geo.top) / geo.cell);
-    if (col < 0 || col >= COLS || row < 0 || row >= ROWS) return;
-    var idx = ROWS - 1 - row;
-    var arr = st.cols[col];
-    if (!arr || !arr[idx] || arr[idx].gone) return;
-    var cells = group(col, idx);
-    if (cells.length < 2) {
-      var one = nodeOf(arr[idx].id);
-      if (one) {
-        var b1 = one.firstChild;
-        b1.classList.remove('wig');
-        void b1.offsetWidth;
-        b1.classList.add('wig');
-      }
-      bsnd('no');
-      return;
-    }
-    popGroup(cells, x, y);
-  }
-
-  function popGroup(cells, x, y) {
-    st.busy = true;
-    var n = cells.length;
-    var pts = n * (n - 1);
-    st.score += pts;
-    setScore(pts);
-    for (var k = 0; k < cells.length; k++) {
-      var c = cells[k][0], i = cells[k][1];
-      var b = st.cols[c][i];
-      b.gone = true;
-      var node = nodeOf(b.id);
-      if (node) {
-        var ball = node.firstChild;
-        ball.classList.add('pop');
-        (function (nd) { T(function () { if (nd.parentNode) nd.parentNode.removeChild(nd); }, 320); })(node);
-      }
-    }
-    floatText('+' + pts, x, y);
-    if (n >= 6) comboText('كومبو ×' + n);
-    bsnd(n >= 6 ? 'big' : 'pop');
-    vib(n >= 6 ? [12, 30, 14] : 8);
-    compact();
-    T(function () {
-      if (!st || dead) return;
-      if (hasGroups()) { st.busy = false; return; }
-      noMoves();
-    }, 330);
-  }
-
-  function noMoves() {
-    if (!st || dead || st.over) return;
-    st.busy = true;
-    gameOver();
-  }
-
-  function floatText(txt, x, y) {
-    if (!el.jar) return;
-    var r = el.jar.getBoundingClientRect();
+  function popup(txt, gx, gy) {
+    if (!el.pops) return;
     var d = document.createElement('div');
-    d.className = 'sfloat go';
+    d.className = 'spop';
     d.textContent = txt;
-    d.style.left = (x - r.left) + 'px';
-    d.style.top = (y - r.top - 14) + 'px';
-    el.jar.appendChild(d);
-    T(function () { if (d.parentNode) d.parentNode.removeChild(d); }, 820);
+    d.style.left = (gx / COLS * 100).toFixed(1) + '%';
+    d.style.top = (gy / ROWS * 100).toFixed(1) + '%';
+    el.pops.appendChild(d);
+    setTimeout(function () { if (d.parentNode) d.parentNode.removeChild(d); }, 950);
   }
-  function comboText(txt) {
-    if (!el.jar) return;
-    var d = document.createElement('div');
-    d.className = 'scb go';
-    d.textContent = txt;
-    el.jar.appendChild(d);
-    T(function () { if (d.parentNode) d.parentNode.removeChild(d); }, 940);
-  }
-  function setScore(pts) {
+
+  function applyClears() {
+    var list = spans();
+    if (!list.length) return 0;
+    var total = 0, now = performance.now();
+    for (var i = 0; i < list.length; i++) {
+      var cells = list[i].cells, sx = 0, sy = 0;
+      for (var k = 0; k < cells.length; k++) {
+        var p = cells[k];
+        st.g[p] = 0;
+        st.fx.push({ p: p, t: now });
+        sx += p % COLS; sy += Math.floor(p / COLS);
+      }
+      total += cells.length;
+      popup('+' + (cells.length * 10), sx / cells.length, sy / cells.length);
+    }
+    st.score += total * 10;
+    if (st.score > st.best) { st.best = st.score; saveBest(st.best); }
+    if (el.score) el.score.textContent = String(st.score);
+    if (el.best) el.best.innerHTML = bestHTML(st.best);
     if (el.score) {
-      el.score.textContent = String(st.score);
+      el.score.classList.remove('bump');
+      void el.score.offsetWidth;
       el.score.classList.add('bump');
-      T(function () { if (el.score) el.score.classList.remove('bump'); }, 130);
     }
-    if (el.plus) {
-      el.plus.textContent = '+' + pts;
-      el.plus.classList.remove('go');
-      void el.plus.offsetWidth;
-      el.plus.classList.add('go');
-    }
+    bsnd('clear');
+    vib([10, 30, 14]);
+    return total;
+  }
+
+  function topRow() {
+    for (var y = 0; y < ROWS; y++) for (var x = 0; x < COLS; x++) if (st.g[y * COLS + x]) return y;
+    return ROWS;
   }
 
   function gameOver() {
-    if (!st) return;
+    if (st.over) return;
     st.over = true;
-    st.busy = true;
-    if (st.score > st.best) { st.best = st.score; saveBest(st.best); }
-    if (el.best) el.best.innerHTML = bestHTML(st.best);
     bsnd('over');
     vib([20, 60, 30]);
-    overHTML();
+    if (el.over) {
+      el.over.hidden = false;
+      el.over.innerHTML = '<div class="lwcard"><h3>الرمل وصل للخط</h3>' +
+        '<p>نتيجتك <b style="font-size:24px;color:#b0121f">' + st.score + '</b><br>أفضل نتيجة: ' + st.best + '</p>' +
+        '<div class="lwbtns"><button class="btn big" data-act="sand-new">العب تاني</button>' +
+        '<button class="btn ghost" data-act="sand-exit">رجوع</button></div></div>';
+    }
   }
-  function overHTML() {
-    if (!el.over) return;
-    el.over.hidden = false;
-    el.over.innerHTML = '<div class="lwcard"><h3>خلصت الحركات</h3>' +
-      '<p>مفيش كور جنب بعض تتفرقع.<br>نتيجتك <b style="font-size:24px;color:#b0121f">' + st.score + '</b><br>' +
-      'أفضل نتيجة: ' + st.best + '</p>' +
-      '<div class="lwbtns"><button class="btn big" data-act="sand-new">العب تاني</button>' +
-      '<button class="btn ghost" data-act="sand-exit">رجوع</button></div></div>';
+
+  /* ---------- الرسم ---------- */
+  function draw() {
+    if (!el.ctx || !st) return;
+    var d = st.img.data, g = st.g;
+    for (var i = 0; i < g.length; i++) {
+      var o = i << 2, v = g[i];
+      if (!v) { d[o + 3] = 0; continue; }
+      var t = ((v - 1) * 3 + st.vv[i]) * 3;
+      d[o] = TBL[t]; d[o + 1] = TBL[t + 1]; d[o + 2] = TBL[t + 2]; d[o + 3] = 255;
+    }
+    el.ctx.putImageData(st.img, 0, 0);
+    /* منطقة الخط الأحمر */
+    el.ctx.fillStyle = 'rgba(255,75,92,.12)';
+    el.ctx.fillRect(0, 0, COLS, DEAD);
+    el.ctx.fillStyle = '#ff4b5c';
+    el.ctx.fillRect(0, DEAD - 0.7, COLS, 0.7);
+    /* وميض المسح */
+    var now = performance.now();
+    for (var f = st.fx.length - 1; f >= 0; f--) {
+      var fx = st.fx[f];
+      var age = now - fx.t;
+      if (age > 220) { st.fx.splice(f, 1); continue; }
+      el.ctx.fillStyle = 'rgba(255,255,255,' + (0.9 * (1 - age / 220)).toFixed(2) + ')';
+      el.ctx.fillRect(fx.p % COLS, Math.floor(fx.p / COLS), 1, 1);
+    }
+    /* معاينة القطعة */
+    if (st.held && st.held.ok) {
+      var p = st.held.piece, rgb = hex2rgb(BASE[p.c]);
+      el.ctx.fillStyle = 'rgba(' + rgb[0] + ',' + rgb[1] + ',' + rgb[2] + ',.55)';
+      el.ctx.strokeStyle = 'rgba(255,255,255,.9)';
+      el.ctx.lineWidth = 0.5;
+      el.ctx.fillRect(st.held.gx, st.held.gy, p.w, p.h);
+      el.ctx.strokeRect(st.held.gx + 0.25, st.held.gy + 0.25, p.w - 0.5, p.h - 0.5);
+    }
+  }
+
+  function tick() {
+    if (dead || !st) return;
+    raf = requestAnimationFrame(tick);
+    if (st.over) { draw(); return; }
+    var moved = false;
+    for (var i = 0; i < 2; i++) if (step()) moved = true;
+    if (!moved) {
+      st.settle++;
+      if (st.settle === 3) {
+        if (applyClears()) st.settle = 0;
+        else { st.settle = 0; if (topRow() < DEAD) gameOver(); }
+      }
+    } else st.settle = 0;
+    draw();
+  }
+
+  /* ---------- السحب ---------- */
+  function gridFromEvent(e) {
+    var r = el.cv.getBoundingClientRect();
+    var x = (e.clientX - r.left) / r.width * COLS;
+    var y = (e.clientY - r.top) / r.height * ROWS;
+    return { x: x, y: y };
+  }
+  function updateHeld(e) {
+    if (!st.held) return;
+    var p = gridFromEvent(e);
+    var pc = st.held.piece;
+    var gx = Math.round(p.x - pc.w / 2);
+    var gy = Math.round(p.y - pc.h / 2);
+    gx = Math.max(0, Math.min(COLS - pc.w, gx));
+    gy = Math.max(0, Math.min(ROWS - pc.h, gy));
+    st.held.gx = gx; st.held.gy = gy;
+    st.held.ok = insideBoard(e);
+  }
+  function insideBoard(e) {
+    var r = el.cv.getBoundingClientRect();
+    return e.clientX >= r.left - 30 && e.clientX <= r.right + 30 &&
+           e.clientY >= r.top - 40 && e.clientY <= r.bottom + 40;
+  }
+  function startDrag(e, si) {
+    if (!st || st.over || !st.tray[si]) return;
+    e.preventDefault();
+    ensureAudio();
+    st.held = { si: si, piece: st.tray[si], gx: 0, gy: 0, ok: false };
+    updateHeld(e);
+    if (el.tray) {
+      var slots = el.tray.querySelectorAll('.ssl');
+      for (var i = 0; i < slots.length; i++) slots[i].classList.toggle('act', i === si);
+    }
+    window.addEventListener('pointermove', onMove, { passive: false });
+    window.addEventListener('pointerup', onUp);
+    window.addEventListener('pointercancel', onUp);
+  }
+  function onMove(e) {
+    if (!st || !st.held) return;
+    e.preventDefault();
+    updateHeld(e);
+  }
+  function onUp(e) {
+    window.removeEventListener('pointermove', onMove);
+    window.removeEventListener('pointerup', onUp);
+    window.removeEventListener('pointercancel', onUp);
+    if (!st || !st.held) return;
+    var h = st.held;
+    st.held = null;
+    if (el.tray) {
+      var slots = el.tray.querySelectorAll('.ssl');
+      for (var i = 0; i < slots.length; i++) slots[i].classList.remove('act');
+    }
+    if (h.ok) pour(h.si, h.gx, h.gy);
+  }
+
+  function pour(si, gx, gy) {
+    var p = st.tray[si];
+    if (!p) return false;
+    gx = Math.max(0, Math.min(COLS - p.w, gx));
+    gy = Math.max(0, Math.min(ROWS - p.h, gy));
+    for (var guard = 0; guard < ROWS; guard++) {
+      var clash = false;
+      for (var j = 0; j < p.h && !clash; j++)
+        for (var i = 0; i < p.w; i++)
+          if (st.g[idx(gx + i, gy + j)]) { clash = true; break; }
+      if (!clash) break;
+      gy--;
+      if (gy < 0) { gy = 0; break; }
+    }
+    for (var jj = 0; jj < p.h; jj++)
+      for (var ii = 0; ii < p.w; ii++)
+        st.g[idx(gx + ii, gy + jj)] = p.c + 1;
+    st.tray[si] = newPiece();
+    bsnd('drop');
+    vib(8);
+    paintTray();
+    return true;
   }
 
   /* ---------- الشاشة ---------- */
+  function pieceHTML(p) {
+    var cells = '';
+    for (var j = 0; j < p.h; j++) for (var i = 0; i < p.w; i++) cells += '<i></i>';
+    return '<div class="spc" style="--c:' + BASE[p.c] + ';width:' + (p.w * 12 + (p.w - 1)) +
+      'px;height:' + (p.h * 12 + (p.h - 1)) + 'px;grid-template-columns:repeat(' + p.w + ',1fr);grid-template-rows:repeat(' + p.h + ',1fr)">' + cells + '</div>';
+  }
+  function paintTray() {
+    if (!el.tray) return;
+    var html = '';
+    for (var i = 0; i < 3; i++) {
+      var p = st.tray[i];
+      html += '<div class="ssl" data-si="' + i + '">' + (p ? pieceHTML(p) : '') + '</div>';
+    }
+    el.tray.innerHTML = html;
+  }
   function vPlay() {
     return '<section class="screen sand">' +
       '<div class="btop">' +
         '<div class="lbar"><button class="lback" data-act="sand-exit">رجوع</button><h2>ساند كراش</h2><span class="sp"></span></div>' +
         '<div class="bscore"><span class="bbest" id="sbest">' + bestHTML(0) + '</span>' +
-        '<span class="bnum" id="sscore">0</span><span class="bplus" id="splus">+0</span></div>' +
+        '<span class="bnum" id="sscore">0</span></div>' +
       '</div>' +
       '<div class="swrap" id="swrap"><div class="sjar" id="sjar">' +
-        '<div class="sboard" id="sboard"></div></div></div>' +
-      '<p class="bhint">اضغط على مجموعة كور بنفس اللون تفرقع</p>' +
+        '<canvas id="ssandcv"></canvas><div class="spops" id="spops"></div>' +
+      '</div></div>' +
+      '<div class="stray" id="stray"></div>' +
+      '<p class="bhint">اسحب قطعة من تحت ونزّلها في الصندوق · لما لون يوصل من الحيطة الشمال لليمين يتفرقع كله</p>' +
       '<div class="lwin" id="sover" hidden></div>' +
       '</section>';
   }
-
+  function sizeAll() {
+    if (!el.wrap || !el.jar) return;
+    var w = el.wrap.clientWidth, h = el.wrap.clientHeight;
+    if (!w || !h) return;
+    var jw = Math.min(w, Math.floor(h * COLS / ROWS));
+    var jh = Math.round(jw * ROWS / COLS);
+    el.jar.style.width = jw + 'px';
+    el.jar.style.height = jh + 'px';
+    geo.cw = el.jar.clientWidth / COLS;
+    geo.ch = el.jar.clientHeight / ROWS;
+  }
   function mount() {
     dead = false;
     window.removeEventListener('resize', onResize);
     window.removeEventListener('orientationchange', onResize);
     el.wrap = document.getElementById('swrap');
     el.jar = document.getElementById('sjar');
-    el.board = document.getElementById('sboard');
+    el.cv = document.getElementById('ssandcv');
+    el.pops = document.getElementById('spops');
+    el.tray = document.getElementById('stray');
     el.score = document.getElementById('sscore');
     el.best = document.getElementById('sbest');
-    el.plus = document.getElementById('splus');
     el.over = document.getElementById('sover');
     if (!st) newState();
+    buildTable();
+    el.cv.width = COLS; el.cv.height = ROWS;
+    el.ctx = el.cv.getContext('2d');
+    st.img = el.ctx.createImageData(COLS, ROWS);
     sizeAll();
-    paintBoard();
+    paintTray();
     if (el.best) el.best.innerHTML = bestHTML(st.best);
     if (el.score) el.score.textContent = String(st.score);
-    if (st.over) overHTML();
-    if (el.board) el.board.addEventListener('pointerdown', onDown, { passive: false });
+    if (st.over) gameOver();
+    if (el.tray) el.tray.addEventListener('pointerdown', onTrayDown, { passive: false });
     window.addEventListener('resize', onResize);
     window.addEventListener('orientationchange', onResize);
+    cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(tick);
   }
-  function onDown(e) {
-    if (!st || st.over || st.busy) return;
-    e.preventDefault();
-    ensureAudio();
-    tapAt(e.clientX, e.clientY);
+  function onTrayDown(e) {
+    var s = e.target && e.target.closest ? e.target.closest('.ssl') : null;
+    if (!s) return;
+    startDrag(e, +s.getAttribute('data-si'));
   }
   function onResize() { if (dead) return; sizeAll(); }
 
   function stop() {
     dead = true;
-    killTimers();
+    cancelAnimationFrame(raf);
     window.removeEventListener('resize', onResize);
     window.removeEventListener('orientationchange', onResize);
-    if (el.board) el.board.removeEventListener('pointerdown', onDown);
+    window.removeEventListener('pointermove', onMove);
+    window.removeEventListener('pointerup', onUp);
+    window.removeEventListener('pointercancel', onUp);
+    if (el.tray) el.tray.removeEventListener('pointerdown', onTrayDown);
     el = {};
   }
   function start() {
@@ -2594,29 +2732,25 @@ var Sand = (function () {
   return {
     vPlay: vPlay, mount: mount, start: start, stop: stop, restart: restart,
     state: function () { return st; },
-    moves: function () { return !!st && hasGroups(); },
-    pop: function (c, i) {
-      if (!st || st.over || st.busy) return 0;
-      var g = group(c, i);
-      if (g.length < 2) return 0;
-      var off = (geo.cell - geo.d) / 2;
-      popGroup(g, geo.left + c * geo.cell + off + geo.d / 2, geo.top + (ROWS - 1 - i) * geo.cell + off + geo.d / 2);
-      return g.length;
-    },
-    test: function (cols) {
-      if (!st) newState();
-      if (cols) {
-        st.cols = [];
-        for (var c = 0; c < COLS; c++) {
-          var arr = [];
-          var src = cols[c] || [];
-          for (var i = 0; i < src.length; i++) arr.push({ id: ++seq, color: src[i] });
-          st.cols.push(arr);
-        }
-        paintBoard();
+    cells: function () { return COLS * ROWS; },
+    /* ---- أدوات اختبار ---- */
+    pour: function (si, gx, gy) { return pour(si, gx, gy); },
+    settleAll: function () {
+      for (var i = 0; i < 4000; i++) if (!step()) break;
+      var cleared = 0;
+      for (var r = 0; r < 6; r++) {
+        var n = applyClears();
+        if (!n) break;
+        cleared += n;
+        for (var k = 0; k < 4000; k++) if (!step()) break;
       }
-      return st;
-    }
+      draw();
+      return cleared;
+    },
+    setPiece: function (si, w, h, c) { st.tray[si] = { w: w, h: h, c: c }; paintTray(); },
+    fill: function (arr) { for (var i = 0; i < st.g.length; i++) st.g[i] = arr[i] || 0; draw(); },
+    clearAll: function () { st.g = new Uint8Array(COLS * ROWS); st.fx = []; draw(); },
+    topRow: topRow
   };
 })();
 
@@ -2916,56 +3050,86 @@ var Water = (function () {
     }
   };
 })();
+var ONELINE_LEVELS="3,4,-1,07070706;4,3,-1,0f0d07;4,4,-1,0d0f0f03;4,4,-1,0c0c0f0f;4,4,-1,0f0f0f0d;5,4,-1,0f1f1707;4,4,-1,0f0f0f07;4,4,-1,070f0f07;4,4,-1,0f0d0d0f;4,4,-1,0f0b0f0f;4,5,-1,060e0f0f0f;4,5,-1,0e0e0e0f07;4,5,-1,03070d0f0f;5,4,-1,1f1f1f17;4,5,-1,0e0f0f0f0f;4,5,-1,070f0f0d0f;4,5,-1,0f0d070f0f;5,5,-1,0c0f1f1f1f;4,5,-1,0f0f0e0f0f;5,5,-1,1f151d1f1f;5,6,25,1f1f1e1e0c1e;6,5,5,3f3e1e373d;6,5,1,3e3e363f1f;6,5,5,3f3e3e3f33;6,5,4,1e3f0f3f3f;5,6,0,1f0e1b1f1f1f;6,5,0,3f3f3f333b;5,6,0,1f1f1d1f1e1f;6,5,0,3e3f3f3f3f;5,6,0,1f1f1d1f1f1f;5,6,0,1f1f1f1f1d1f;5,6,0,1f1f1f1f1f1f;6,6,0,3f3b2f373f39;6,6,0,2f3f3d1f3f3c;6,6,0,3b3b2f2f3f1f;6,6,18,3e3f1b3b3f2f;6,6,0,3b3f3f3e3d37;6,6,0,3f363f3b3f1f;6,6,1,1f3f3f0f2f3f;6,6,1,1f373b3f3f3b;6,6,1,373f3f3f3f3d;6,6,1,3f3b3f3f3f3d;6,6,0,3f3f3f3f3b2f;6,6,0,3f3f3f1f1f3f;6,7,0,3f3f3b3f0d0f0f;6,7,5,1b3e0f3f3f393f;6,6,0,3f3f3f373f3f;6,7,1,1e3e3f3e3b2f3b;6,6,0,3f3f3f3f3f1f;6,6,0,3f373f3f3f3f;6,6,0,3f3f3f1f3f3f;7,6,0,7f7b367f7b6f;6,6,0,3f3f3f3f3f3f;7,6,0,7f7f5f7b6f7c;7,6,0,737f7f73777f;6,7,1,1f3f3f3f0b3e3f;7,6,0,5e7f7f7b7e7f;7,6,0,7e7f7f6b7f7f;6,7,1,1f3f3f3f393f3f;7,6,0,7f6f7f7f6f7e;7,6,0,5f7f7f7f7e7f;6,7,0,3d3f3f3f3f373f;6,7,0,3f3f3f3f3f373d;6,7,0,3f3f3f3e3f3d3f;6,7,0,3f3d3f3f373f3f;6,7,0,3f3f373f3f3f3b;7,6,0,7f7b7f7f7f7f;7,6,0,7f7e7f7f7f7f;7,6,0,777f7f7f7f7f;7,6,0,7f7f7f7f5f7f;7,7,4,775b7e7f7e5f77;7,7,0,6f3f7f7d5f7f36;6,7,0,3f3f3f3f3f3f3f;7,7,28,7f7f6f7f5b3e7e;7,7,0,771f7f7f7f777b;7,7,0,6f2f7f7f6f7f7b;7,7,6,7f7e7f7d3f7e7f;7,7,34,7f7f7f5c7f7e7f;7,7,0,7f7b7e7f7f7f3d;7,7,21,7f7f3f5f7f3f7f;7,7,0,7f5f7f797f7f7f;7,7,0,7f7f3f7b7f7f7b;7,8,48,7f7f1f7f696d7d7e;7,8,0,7e6f7f1b7f4f7f67;7,7,0,7f7f5f7f7f7f6f;7,7,0,7f7f7e3f7f7f7f;7,7,0,7f7f7f7f7f767f;7,7,0,6f7f7f7f7f7f5f;8,7,8,7bff7fdbff7fde;8,7,0,f7fffff3affbde;7,7,0,7f5f7f7f7f7f7f;7,7,0,7f7f7b7f7f7f7f;7,8,0,7f3d776f3e7f7f7b;7,7,0,7f7f7f7f7f7f7f;8,7,7,fddfffffffbebe;7,8,3,6e7f6f6f7f7f776f;8,7,0,ffdffefed7fdff;8,7,0,cffffbff7ffdff;7,8,0,7f7f5f7f6f3f737f;8,7,2,efdfdffffffffd;7,8,1,3f7f7d7f6f3f7f7f;8,7,0,fbffffffffff67;7,8,0,767f7f7f7f7f677f;8,7,0,effbffdfffffff;7,8,0,7f7d7f7f7d7f777f;7,8,0,7f7f7f7f6f3f7d7f;7,8,1,6f777f7f7f6f7f7f;7,8,0,7f7f7f7f7d777f7e;8,7,0,fffffbffffdff7;7,8,0,7f7f777f7f5f777f;8,7,48,ffffffffff7ffd;7,8,0,7f7f7f7f7f3f7f7d;7,8,0,7f7f7f7f7f7b7f7d;8,7,0,efffffffdfffff;8,7,0,fffff9ffffffff;8,7,0,fefff7ffffffff;8,7,0,ffffffffffdf7f;7,8,0,7f7f7f7f7f7f7f7b;7,8,0,7f7f7d7f7f7f7f7f;8,8,0,fff7bdbdfdf3bfff;8,7,0,ffffff7fffffff;7,8,0,7f7e7f7f7f7f7f7f;8,8,0,ff7fffef3fcefbff;8,8,1,ffbfdf7ffbfedfd7;8,8,0,bfffdff7ff9ee7ff;7,8,0,7f7f7f7f7f7f7f7f;8,8,1,ffbff9ffefeffeff;8,8,0,fffbffffbf73ffff;8,8,61,ffff7f7ffffff3fd;8,8,7,ffbcfffefff7ffff;8,8,0,fffffc7fbdffffff;8,8,0,ffffefffffff87ff;8,8,0,ffdffffbfefefbff;8,8,7,7ffefff7fffffeff;8,8,0,edfffff7ffffffef;8,8,0,fdfffffffefff7df;8,8,0,fffeff7ff3ffffff;8,8,0,fffeff7f7ff7ffff;8,8,0,ffbffbfffefeffff;8,8,1,7fffdfffffffffdf;8,8,0,fff7ffffffbffeff;8,8,0,ffffdfdfffffffdf;8,8,0,ffffffffefffffbf;8,8,0,fffffdfffeffffff;8,8,0,fffffffff7f7ffff;8,8,0,ffffffff7f7fffff;8,8,0,ffffffffdfffffdf;8,8,0,feffffffffffffff;8,8,0,ffffefffffffffff;8,8,0,ffffffffffffffff";
+
 /* ================= خط واحد ================= */
+var ONELINE_MAX = 150;
 var OneLine = (function () {
   var LVL_KEY = 'anaMeenLineLevel';
-  var el = {}, st = null, dead = false, timers = [], geo = { cell: 60, pad: 12 };
+  var el = {}, st = null, dead = false, timers = [], geo = { cell: 40, pad: 10 };
+  var DEFS = null;
 
   function T(fn, ms) { var id = setTimeout(function () { if (!dead) fn(); }, ms); timers.push(id); return id; }
   function killTimers() { for (var i = 0; i < timers.length; i++) clearTimeout(timers[i]); timers = []; }
-  function loadLevel() { try { return Math.max(1, (+localStorage.getItem(LVL_KEY)) || 1); } catch (e) { return 1; } }
-  function saveLevel(v) { try { localStorage.setItem(LVL_KEY, String(v)); } catch (e) {} }
-  function sizeFor(level) { return Math.min(7, 4 + level); }
+  function loadLevel() { try { return Math.max(1, Math.min(ONELINE_MAX, (+localStorage.getItem(LVL_KEY)) || 1)); } catch (e) { return 1; } }
+  function saveLevel(v) { try { localStorage.setItem(LVL_KEY, String(Math.max(1, Math.min(ONELINE_MAX, v)))); } catch (e) {} }
+
+  /* كل مستوى: عرض,طول,خانة البداية (أو -1),خريطة الخانات بالهيكس */
+  function defs() {
+    if (DEFS) return DEFS;
+    DEFS = [];
+    var src = (typeof ONELINE_LEVELS === 'string' && ONELINE_LEVELS.length) ? ONELINE_LEVELS.split(';') : [];
+    for (var i = 0; i < src.length; i++) {
+      var p = src[i].split(',');
+      var w = +p[0], h = +p[1], s = +p[2], hex = p[3] || '';
+      var alive = new Uint8Array(w * h), total = 0;
+      for (var r = 0; r < h; r++) {
+        var v = parseInt(hex.substr(r * 2, 2), 16) || 0;
+        for (var c = 0; c < w; c++) {
+          if (v & (1 << (w - 1 - c))) { alive[r * w + c] = 1; total++; }
+        }
+      }
+      DEFS.push({ w: w, h: h, start: s, alive: alive, total: total });
+    }
+    return DEFS;
+  }
+  function defOf(lv) { var d = defs(); return d[Math.max(0, Math.min(d.length - 1, lv - 1))]; }
 
   function bsnd(kind) {
     try {
       ensureAudio();
+      if (typeof tone !== 'function') return;
       if (kind === 'step') tone(620, .05, 'sine', .06);
       else if (kind === 'back') tone(300, .06, 'sine', .06);
       else if (kind === 'win') { tone(700, .09, 'sine', .12); tone(980, .1, 'sine', .11, .08); tone(1300, .16, 'sine', .1, .17); }
     } catch (e) {}
   }
+  function vib(p) { try { if (navigator.vibrate) navigator.vibrate(p); } catch (e) {} }
 
   function newState(level) {
     var lv = level || loadLevel();
-    var n = sizeFor(lv);
-    st = { level: lv, n: n, path: [], over: false };
+    var d = defOf(lv);
+    st = { level: lv, w: d.w, h: d.h, alive: d.alive, total: d.total, start: d.start,
+           path: [], over: false, stuck: false };
     return st;
   }
-  function idxOf(r, c) { return r * st.n + c; }
-  function cellOf(i) { return [Math.floor(i / st.n), i % st.n]; }
+
   function adjacent(a, b) {
-    var A = cellOf(a), B = cellOf(b);
-    return Math.abs(A[0] - B[0]) + Math.abs(A[1] - B[1]) === 1;
+    var w = st.w;
+    if (a < 0 || b < 0) return false;
+    var ra = Math.floor(a / w), ca = a % w, rb = Math.floor(b / w), cb = b % w;
+    return Math.abs(ra - rb) + Math.abs(ca - cb) === 1;
   }
 
   function sizeAll() {
     if (!el.wrap || !el.grid) return;
-    var w = el.wrap.clientWidth, h = el.wrap.clientHeight;
-    var size = Math.floor(Math.min(w, h));
-    if (size > 420) size = 420;
-    el.grid.style.width = size + 'px';
-    el.grid.style.height = size + 'px';
-    geo.pad = Math.round(size * 0.06);
-    geo.cell = (size - geo.pad * 2) / st.n;
-    var d = Math.max(10, geo.cell * 0.44);
+    var availW = el.wrap.clientWidth, availH = el.wrap.clientHeight;
+    if (!availW || !availH) return;
+    var pad = Math.max(8, Math.round(Math.min(availW, availH) * 0.045));
+    var cell = Math.min((availW - pad * 2) / st.w, (availH - pad * 2) / st.h);
+    cell = Math.max(16, Math.min(cell, 62));
+    geo.cell = cell; geo.pad = pad;
+    el.grid.style.width = Math.round(st.w * cell + pad * 2) + 'px';
+    el.grid.style.height = Math.round(st.h * cell + pad * 2) + 'px';
+    var d = Math.max(10, cell * 0.42);
     var cells = el.grid.querySelectorAll('.ocell');
     for (var k = 0; k < cells.length; k++) {
-      var p = cellOf(+cells[k].getAttribute('data-i'));
+      var i = +cells[k].getAttribute('data-i');
+      var r = Math.floor(i / st.w), c = i % st.w;
       cells[k].style.width = d + 'px';
       cells[k].style.height = d + 'px';
-      cells[k].style.left = (geo.pad + p[1] * geo.cell + (geo.cell - d) / 2) + 'px';
-      cells[k].style.top = (geo.pad + p[0] * geo.cell + (geo.cell - d) / 2) + 'px';
+      cells[k].style.left = (pad + c * cell + (cell - d) / 2) + 'px';
+      cells[k].style.top = (pad + r * cell + (cell - d) / 2) + 'px';
     }
     drawPath();
   }
@@ -2973,35 +3137,56 @@ var OneLine = (function () {
   function paint() {
     if (!el.grid) return;
     var html = '<svg class="oline" id="osvg" viewBox="0 0 100 100" preserveAspectRatio="none"></svg>';
-    for (var r = 0; r < st.n; r++) for (var c = 0; c < st.n; c++) {
-      html += '<div class="ocell" data-i="' + idxOf(r, c) + '"></div>';
+    for (var r = 0; r < st.h; r++) {
+      for (var c = 0; c < st.w; c++) {
+        var i = r * st.w + c;
+        if (!st.alive[i]) continue;
+        html += '<div class="ocell' + (i === st.start ? ' ost' : '') + '" data-i="' + i + '"></div>';
+      }
     }
     el.grid.innerHTML = html;
     el.svg = document.getElementById('osvg');
     sizeAll();
     markCells();
   }
+
   function centerOf(i) {
-    var p = cellOf(i);
-    return [geo.pad + p[1] * geo.cell + geo.cell / 2, geo.pad + p[0] * geo.cell + geo.cell / 2];
+    var r = Math.floor(i / st.w), c = i % st.w;
+    return [geo.pad + c * geo.cell + geo.cell / 2, geo.pad + r * geo.cell + geo.cell / 2];
   }
+
   function drawPath() {
-    if (!el.svg || !el.grid) return;
-    var size = el.grid.clientWidth || 1;
+    if (!el.svg || !el.grid || !st) return;
+    var bw = el.grid.clientWidth || 1, bh = el.grid.clientHeight || 1;
     var pts = [];
     for (var k = 0; k < st.path.length; k++) {
-      var c = centerOf(st.path[k]);
-      pts.push((c[0] / size * 100).toFixed(2) + ',' + (c[1] / size * 100).toFixed(2));
+      var p = centerOf(st.path[k]);
+      pts.push((p[0] / bw * 100).toFixed(2) + ',' + (p[1] / bh * 100).toFixed(2));
     }
-    var w = (geo.cell * 0.3 / size * 100).toFixed(2);
     el.svg.innerHTML = pts.length > 1
-      ? '<polyline points="' + pts.join(' ') + '" fill="none" stroke="rgba(255,212,0,.95)" stroke-width="' + w +
-        '" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" ' +
+      ? '<polyline points="' + pts.join(' ') + '" fill="none" stroke="rgba(255,212,0,.95)" ' +
+        'stroke-linecap="round" stroke-linejoin="round" ' +
         'style="stroke-width:' + Math.round(geo.cell * 0.3) + 'px"/>'
       : '';
   }
+
+  function openNeighbour(i) {
+    var w = st.w, r = Math.floor(i / w), c = i % w;
+    var out = [];
+    if (r > 0) out.push(i - w);
+    if (r < st.h - 1) out.push(i + w);
+    if (c > 0) out.push(i - 1);
+    if (c < w - 1) out.push(i + 1);
+    var free = [];
+    for (var k = 0; k < out.length; k++) {
+      var j = out[k];
+      if (st.alive[j] && st.path.indexOf(j) < 0) free.push(j);
+    }
+    return free;
+  }
+
   function markCells() {
-    if (!el.grid) return;
+    if (!el.grid || !st) return;
     var cells = el.grid.querySelectorAll('.ocell');
     var head = st.path.length ? st.path[st.path.length - 1] : -1;
     for (var k = 0; k < cells.length; k++) {
@@ -3009,21 +3194,29 @@ var OneLine = (function () {
       cells[k].classList.toggle('on', st.path.indexOf(i) >= 0);
       cells[k].classList.toggle('head', i === head);
     }
-    if (el.count) el.count.textContent = st.path.length + '/' + (st.n * st.n);
+    if (el.count) el.count.textContent = st.path.length + '/' + st.total;
+    var stuck = st.path.length > 0 && st.path.length < st.total && openNeighbour(head).length === 0;
+    if (stuck !== st.stuck) {
+      st.stuck = stuck;
+      if (el.stuck) el.stuck.hidden = !stuck;
+      if (el.grid) el.grid.classList.toggle('stuck', stuck);
+    }
   }
 
   function at(x, y) {
     var r = el.grid.getBoundingClientRect();
     var c = Math.floor((x - r.left - geo.pad) / geo.cell);
     var row = Math.floor((y - r.top - geo.pad) / geo.cell);
-    if (c < 0 || c >= st.n || row < 0 || row >= st.n) return -1;
-    return idxOf(row, c);
+    if (c < 0 || c >= st.w || row < 0 || row >= st.h) return -1;
+    var i = row * st.w + c;
+    return st.alive[i] ? i : -1;
   }
+
   function push(i) {
-    var last = st.path[st.path.length - 1];
+    if (!st || st.over || i < 0 || !st.alive[i]) return;
+    var last = st.path.length ? st.path[st.path.length - 1] : -1;
     if (i === last) return;
     if (st.path.indexOf(i) >= 0) {
-      // الرجوع خطوة لورا لو رجعت على الخانة اللي قبل الأخيرة
       if (st.path.length > 1 && i === st.path[st.path.length - 2]) {
         st.path.pop();
         bsnd('back');
@@ -3031,22 +3224,31 @@ var OneLine = (function () {
       }
       return;
     }
-    if (last !== undefined && !adjacent(last, i)) return;
+    if (last < 0) {
+      if (st.start >= 0 && i !== st.start) { bsnd('back'); return; }
+    } else if (!adjacent(last, i)) return;
     st.path.push(i);
     bsnd('step');
     drawPath(); markCells();
-    if (st.path.length === st.n * st.n) win();
+    if (st.path.length === st.total) win();
   }
+
   function win() {
     st.over = true;
-    saveLevel(st.level + 1);
+    if (st.level < ONELINE_MAX) saveLevel(st.level + 1);
     bsnd('win');
     vib([14, 40, 20]);
     if (!el.over) return;
+    var last = st.level >= ONELINE_MAX;
     el.over.hidden = false;
-    el.over.innerHTML = '<div class="lwcard"><h3>خط واحد كامل!</h3>' +
-      '<p>غطيت الـ' + (st.n * st.n) + ' خانة من غير ما ترفع إيدك.</p>' +
-      '<div class="lwbtns"><button class="btn big" data-act="line-next">اللي بعده</button>' +
+    el.over.innerHTML = '<div class="lwcard"><h3>' + (last ? 'خلصت الـ150 مستوى!' : 'خط واحد كامل!') + '</h3>' +
+      '<p>' + (last
+        ? 'ده آخر مستوى في اللعبة · ' + st.total + ' خانة بخط واحد.'
+        : 'المستوى ' + st.level + ' خلص · ' + st.total + ' خانة بخط واحد.') + '</p>' +
+      '<div class="lwbtns">' +
+      (last
+        ? '<button class="btn big" data-act="line-restart">العب تاني</button>'
+        : '<button class="btn big" data-act="line-next">المستوى ' + (st.level + 1) + '</button>') +
       '<button class="btn ghost" data-act="line-exit">رجوع</button></div></div>';
   }
 
@@ -3057,13 +3259,20 @@ var OneLine = (function () {
         '<span class="wlevel" id="olvl">المستوى 1 · <b class="ocount" id="ocount">0/0</b></span>' +
       '</div>' +
       '<div class="owrap" id="owrap"><div class="ogrid" id="ogrid"></div></div>' +
+      '<p class="ostuckhint" id="ostuck" hidden>واقف! مفيش خانة فاضية جنبك · دوس تراجع</p>' +
       '<div class="wacts">' +
         '<button class="btn cream" data-act="line-undo">تراجع</button>' +
         '<button class="btn cream" data-act="line-restart">من جديد</button>' +
       '</div>' +
-      '<p class="bhint">مرّر صباعك على الخانات · خط واحد يغطي الكل من غير ما ترفع إيدك</p>' +
+      '<p class="bhint" id="ohint"></p>' +
       '<div class="lwin" id="oover" hidden></div>' +
       '</section>';
+  }
+
+  function hintText() {
+    return st.start >= 0
+      ? 'ابدأ من الخانة المعلّمة · خط واحد يغطي كل الخانات من غير ما ترفع إيدك'
+      : 'مرّر صباعك على الخانات · خط واحد يغطي الكل من غير ما ترفع إيدك';
   }
 
   function mount() {
@@ -3075,15 +3284,19 @@ var OneLine = (function () {
     el.count = document.getElementById('ocount');
     el.lvl = document.getElementById('olvl');
     el.over = document.getElementById('oover');
+    el.stuck = document.getElementById('ostuck');
+    el.hint = document.getElementById('ohint');
     if (!st) newState();
     if (el.lvl) el.lvl.innerHTML = 'المستوى ' + st.level + ' · <b class="ocount" id="ocount">0/0</b>';
     el.count = document.getElementById('ocount');
+    if (el.hint) el.hint.textContent = hintText();
     paint();
     if (st.over) { el.over.hidden = false; win(); }
     if (el.grid) el.grid.addEventListener('pointerdown', onDown, { passive: false });
     window.addEventListener('resize', onResize);
     window.addEventListener('orientationchange', onResize);
   }
+
   function onDown(e) {
     if (!st || st.over) return;
     e.preventDefault();
@@ -3092,13 +3305,14 @@ var OneLine = (function () {
     if (i < 0) return;
     var head = st.path.length ? st.path[st.path.length - 1] : -1;
     if (st.path.length && i !== head) {
-      // لو بدأ من مكان جديد، نبدأ من الأول
       if (st.path.indexOf(i) >= 0) return;
-      st.path = [];
-      markCells();
+      if (!adjacent(head, i)) { st.path = []; markCells(); }
     }
-    if (!st.path.length) { st.path.push(i); bsnd('step'); drawPath(); markCells(); }
-    el.grid.setPointerCapture && el.grid.setPointerCapture(e.pointerId);
+    if (!st.path.length) {
+      if (st.start >= 0 && i !== st.start) return;
+      st.path.push(i); bsnd('step'); drawPath(); markCells();
+    }
+    if (el.grid.setPointerCapture) { try { el.grid.setPointerCapture(e.pointerId); } catch (err) {} }
     el.dragging = true;
     el.grid.addEventListener('pointermove', onMove, { passive: false });
     window.addEventListener('pointerup', onUp);
@@ -3114,14 +3328,18 @@ var OneLine = (function () {
     if (el.grid) el.grid.removeEventListener('pointermove', onMove);
     window.removeEventListener('pointerup', onUp);
   }
-  function onResize() { if (dead) return; sizeAll(); markCells(); }
+  function onResize() { if (dead || !st) return; sizeAll(); markCells(); }
 
   function stop() {
     dead = true;
     killTimers();
     window.removeEventListener('resize', onResize);
     window.removeEventListener('orientationchange', onResize);
-    if (el.grid) el.grid.removeEventListener('pointerdown', onDown);
+    if (el.grid) {
+      el.grid.removeEventListener('pointerdown', onDown);
+      el.grid.removeEventListener('pointermove', onMove);
+    }
+    window.removeEventListener('pointerup', onUp);
     el = {};
   }
   function start() {
@@ -3139,7 +3357,7 @@ var OneLine = (function () {
   }
   function nextLevel() {
     stop();
-    var lv = (st ? st.level : loadLevel()) + 1;
+    var lv = Math.min(ONELINE_MAX, (st ? st.level : loadLevel()) + 1);
     st = null;
     newState(lv);
     saveLevel(lv);
@@ -3153,14 +3371,63 @@ var OneLine = (function () {
     drawPath(); markCells();
   }
 
+  /* حل المستوى الحالي — بيستخدمه الاختبار وزرار الغش */
+  function solveNow() {
+    if (!st) return null;
+    var w = st.w, h = st.h, alive = st.alive, total = st.total;
+    var vis = new Uint8Array(w * h), path = [], found = null, nodes = 0;
+    function nb(i) {
+      var r = Math.floor(i / w), c = i % w, out = [];
+      if (r > 0 && alive[i - w]) out.push(i - w);
+      if (r < h - 1 && alive[i + w]) out.push(i + w);
+      if (c > 0 && alive[i - 1]) out.push(i - 1);
+      if (c < w - 1 && alive[i + 1]) out.push(i + 1);
+      return out;
+    }
+    function okNext(v) {
+      var nbv = nb(v), ones = 0, onesAdj = 0, zeros = 0;
+      for (var i = 0; i < alive.length; i++) {
+        if (!alive[i] || vis[i]) continue;
+        var list = nb(i), d = 0;
+        for (var k = 0; k < list.length; k++) if (!vis[list[k]]) d++;
+        if (d === 0) { if (nbv.indexOf(i) < 0) return false; if (++zeros > 1) return false; }
+        else if (d === 1) { ones++; if (nbv.indexOf(i) >= 0) onesAdj++; }
+      }
+      if (ones > 2) return false;
+      if (ones === 2 && onesAdj === 0) return false;
+      return true;
+    }
+    function rec(v) {
+      if (++nodes > 900000) return false;
+      vis[v] = 1; path.push(v);
+      if (path.length === total) { found = path.slice(); vis[v] = 0; path.pop(); return true; }
+      if (!okNext(v)) { vis[v] = 0; path.pop(); return false; }
+      var cands = nb(v).filter(function (u) { return !vis[u]; });
+      cands.sort(function (a, b) {
+        var da = 0, db = 0, na = nb(a), nbb = nb(b);
+        for (var k = 0; k < na.length; k++) if (!vis[na[k]]) da++;
+        for (k = 0; k < nbb.length; k++) if (!vis[nbb[k]]) db++;
+        return da - db;
+      });
+      for (var k = 0; k < cands.length; k++) {
+        if (rec(cands[k])) { vis[v] = 0; path.pop(); return true; }
+      }
+      vis[v] = 0; path.pop();
+      return false;
+    }
+    if (st.start >= 0) return rec(st.start) ? found : null;
+    for (var i = 0; i < alive.length; i++) if (alive[i] && rec(i)) return found;
+    return null;
+  }
+
   return {
     vPlay: vPlay, mount: mount, start: start, stop: stop, restart: restart, next: nextLevel,
-    undo: undo, state: function () { return st; },
+    undo: undo, state: function () { return st; }, solve: solveNow,
+    level: function () { return st ? st.level : 0; },
     tap: function (i) { push(i); },
     test: function (level) { st = null; newState(level); return st; }
   };
 })();
-
 /* ================= إكس أو ================= */
 var TicTac = (function () {
   var el = {}, st = null, dead = false, timers = [];
@@ -3189,10 +3456,39 @@ var TicTac = (function () {
     try { return localStorage.getItem('anaMeenXoLevel') === 'hard' ? 'hard' : 'easy'; } catch (e) { return 'easy'; }
   }
   function saveLvl(v) { try { localStorage.setItem('anaMeenXoLevel', v); } catch (e) {} }
+  function loadFStats() {
+    try {
+      var v = JSON.parse(localStorage.getItem('anaMeenXoFriend') || '{}');
+      return { x: v.x || 0, o: v.o || 0, d: v.d || 0 };
+    } catch (e) { return { x: 0, o: 0, d: 0 }; }
+  }
+  function saveFStats(v) { try { localStorage.setItem('anaMeenXoFriend', JSON.stringify(v)); } catch (e) {} }
+  function loadMode() { try { var m = localStorage.getItem('anaMeenXoMode'); return m === 'friend' ? 'friend' : 'bot'; } catch (e) { return 'bot'; } }
+  function saveMode(v) { try { localStorage.setItem('anaMeenXoMode', v); } catch (e) {} }
 
   function newState() {
-    st = { board: ['', '', '', '', '', '', '', '', ''], turn: 'x', over: false, busy: false, winner: '', line: null, stats: loadStats(), level: loadLvl() };
+    st = { board: ['', '', '', '', '', '', '', '', ''], turn: 'x', over: false, busy: false, winner: '', line: null,
+           stats: loadStats(), fstats: loadFStats(), level: loadLvl(), mode: null, pick: loadMode() };
     return st;
+  }
+  function chooserHTML() {
+    var last = st && st.pick === 'friend';
+    return '<div class="lwcard"><h3>هتلعب مع مين؟</h3>' +
+      '<p>ضد الكمبيوتر، ولا إنت وصاحبك على نفس الموبايل واحد ورا التاني.</p>' +
+      '<div class="lwbtns">' +
+      '<button class="' + (last ? 'btn ghost' : 'btn big') + '" data-act="xo-mode" data-mode="bot">ضد الكمبيوتر</button>' +
+      '<button class="' + (last ? 'btn big' : 'btn ghost') + '" data-act="xo-mode" data-mode="friend">أنا وصاحبي</button>' +
+      '</div></div>';
+  }
+  function setMode(mode) {
+    if (!st || (mode !== 'bot' && mode !== 'friend')) return;
+    st.mode = mode;
+    st.pick = mode;
+    saveMode(mode);
+    st.board = ['', '', '', '', '', '', '', '', ''];
+    st.turn = 'x'; st.over = false; st.busy = false; st.winner = ''; st.line = null;
+    if (el.over) el.over.hidden = true;
+    paint();
   }
   function winnerOf(b) {
     for (var i = 0; i < WINS.length; i++) {
@@ -3229,27 +3525,60 @@ var TicTac = (function () {
       html += '<button class="' + cls + '" data-xi="' + i + '">' + (v === 'x' ? '✕' : v === 'o' ? '◯' : '') + '</button>';
     }
     el.board.innerHTML = html;
-    if (el.stats) el.stats.innerHTML = 'كسبت <b>' + st.stats.w + '</b> · خسرت <b>' + st.stats.l + '</b> · تعادل <b>' + st.stats.d + '</b>';
+    var fs = st.fstats || { x: 0, o: 0, d: 0 };
+    if (el.stats) {
+      el.stats.innerHTML = st.mode === 'friend'
+        ? '✕ كسب <b>' + fs.x + '</b> · ◯ كسب <b>' + fs.o + '</b> · تعادل <b>' + fs.d + '</b>'
+        : 'كسبت <b>' + st.stats.w + '</b> · خسرت <b>' + st.stats.l + '</b> · تعادل <b>' + st.stats.d + '</b>';
+    }
+    if (el.modes) {
+      var mb = el.modes.querySelectorAll('button');
+      for (var mi = 0; mi < mb.length; mi++) mb[mi].classList.toggle('on', mb[mi].getAttribute('data-mode') === st.mode);
+    }
+    if (el.levels) el.levels.style.display = st.mode === 'friend' ? 'none' : '';
+    if (el.hint) el.hint.textContent = st.mode === 'friend'
+      ? '✕ و◯ على نفس الموبايل · أول واحد يجمع ٣ في صف يكسب'
+      : 'إنت ✕ والكمبيوتر ◯ · أول واحد يجمع ٣ في صف يكسب';
     if (el.turn) {
-      el.turn.textContent = st.over ? (st.winner === 'x' ? 'كسبت!' : st.winner === 'o' ? 'الكمبيوتر كسب' : 'تعادل')
-        : (st.turn === 'x' ? 'دورك — إنت ✕' : 'الكمبيوتر بيفكر…');
+      var tt;
+      if (st.over) tt = st.winner === 'draw' ? 'تعادل'
+        : st.mode === 'friend' ? (st.winner === 'x' ? '✕ كسب!' : '◯ كسب!')
+        : (st.winner === 'x' ? 'كسبت!' : 'الكمبيوتر كسب');
+      else if (st.mode === 'friend') tt = st.turn === 'x' ? 'دور ✕' : 'دور ◯';
+      else tt = st.turn === 'x' ? 'دورك — إنت ✕' : 'الكمبيوتر بيفكر…';
+      el.turn.textContent = tt;
     }
   }
   function finish(res) {
     st.over = true;
     st.winner = res.who;
     st.line = res.line;
-    if (res.who === 'x') { st.stats.w++; bsnd('win'); vib([14, 40, 20]); }
-    else if (res.who === 'o') { st.stats.l++; bsnd('lose'); vib(30); }
-    else { st.stats.d++; bsnd('draw'); }
-    saveStats(st.stats);
+    if (st.mode === 'friend') {
+      if (!st.fstats) st.fstats = { x: 0, o: 0, d: 0 };
+      if (res.who === 'x') { st.fstats.x++; bsnd('win'); vib([14, 40, 20]); }
+      else if (res.who === 'o') { st.fstats.o++; bsnd('win'); vib([14, 40, 20]); }
+      else { st.fstats.d++; bsnd('draw'); }
+      saveFStats(st.fstats);
+    } else {
+      if (res.who === 'x') { st.stats.w++; bsnd('win'); vib([14, 40, 20]); }
+      else if (res.who === 'o') { st.stats.l++; bsnd('lose'); vib(30); }
+      else { st.stats.d++; bsnd('draw'); }
+      saveStats(st.stats);
+    }
     paint();
     T(function () {
       if (!el.over) return;
       el.over.hidden = false;
-      var t = res.who === 'x' ? 'كسبت! 🎉' : res.who === 'o' ? 'الكمبيوتر كسب' : 'تعادل';
+      var t, p;
+      if (st.mode === 'friend') {
+        t = res.who === 'x' ? 'كسب اللاعب ✕!' : res.who === 'o' ? 'كسب اللاعب ◯!' : 'تعادل';
+        p = '✕ كسب ' + st.fstats.x + ' · ◯ كسب ' + st.fstats.o + ' · تعادل ' + st.fstats.d;
+      } else {
+        t = res.who === 'x' ? 'كسبت!' : res.who === 'o' ? 'الكمبيوتر كسب' : 'تعادل';
+        p = 'كسبت ' + st.stats.w + ' · خسرت ' + st.stats.l + ' · تعادل ' + st.stats.d;
+      }
       el.over.innerHTML = '<div class="lwcard"><h3>' + t + '</h3>' +
-        '<p>كسبت ' + st.stats.w + ' · خسرت ' + st.stats.l + ' · تعادل ' + st.stats.d + '</p>' +
+        '<p>' + p + '</p>' +
         '<div class="lwbtns"><button class="btn big" data-act="xo-new">العب تاني</button>' +
         '<button class="btn ghost" data-act="xo-exit">رجوع</button></div></div>';
     }, 620);
@@ -3300,13 +3629,16 @@ var TicTac = (function () {
   }
 
   function move(i) {
-    if (!st || st.over || st.busy || st.board[i] || st.turn !== 'x') return;
-    st.board[i] = 'x';
-    bsnd('x');
+    if (!st || !st.mode || st.over || st.busy || st.board[i]) return;
+    if (st.mode === 'bot' && st.turn !== 'x') return;
+    var me = st.turn;
+    st.board[i] = me;
+    bsnd(me === 'x' ? 'x' : 'o');
     vib(8);
     paint();
     var res = winnerOf(st.board);
     if (res) { finish(res); return; }
+    if (st.mode === 'friend') { st.turn = me === 'x' ? 'o' : 'x'; paint(); return; }
     st.turn = 'o';
     st.busy = true;
     paint();
@@ -3332,7 +3664,11 @@ var TicTac = (function () {
     return '<section class="screen xo">' +
       '<div class="btop">' +
         '<div class="lbar"><button class="lback" data-act="xo-exit">رجوع</button><h2>إكس أو</h2><span class="sp"></span></div>' +
-        '<div class="xturn"><span id="xturn">دورك — إنت ✕</span></div>' +
+        '<div class="xturn"><span id="xturn">اختار الأول</span></div>' +
+        '<div class="xlevel xmode" id="xmode">' +
+          '<button data-act="xo-mode" data-mode="bot">ضد الكمبيوتر</button>' +
+          '<button data-act="xo-mode" data-mode="friend">أنا وصاحبي</button>' +
+        '</div>' +
         '<div class="xlevel" id="xlevel">' +
           '<button data-act="xo-level" data-lv="easy">سهل</button>' +
           '<button data-act="xo-level" data-lv="hard">صعب</button>' +
@@ -3341,7 +3677,7 @@ var TicTac = (function () {
       '<div class="xwrap"><div class="xboard" id="xboard">' + cells + '</div></div>' +
       '<div class="xstats" id="xstats"></div>' +
       '<div class="wacts"><button class="btn cream" data-act="xo-new">من جديد</button></div>' +
-      '<p class="bhint">إنت ✕ والكمبيوتر ◯ · أول واحد يجمع ٣ في صف يكسب</p>' +
+      '<p class="bhint" id="xohint">إنت ✕ والكمبيوتر ◯ · أول واحد يجمع ٣ في صف يكسب</p>' +
       '<div class="lwin" id="xover" hidden></div>' +
       '</section>';
   }
@@ -3352,9 +3688,12 @@ var TicTac = (function () {
     el.stats = document.getElementById('xstats');
     el.over = document.getElementById('xover');
     el.levels = document.getElementById('xlevel');
+    el.modes = document.getElementById('xmode');
+    el.hint = document.getElementById('xohint');
     if (!st) newState();
     paint();
     paintLevel();
+    if (!st.mode && el.over) { el.over.hidden = false; el.over.innerHTML = chooserHTML(); }
     sizeBoard();
     if (el.board) el.board.addEventListener('click', onTap);
     window.removeEventListener('resize', onResize);
@@ -3391,9 +3730,11 @@ var TicTac = (function () {
     render();
   }
   function restart() {
+    var m = st ? st.mode : null;
     stop();
     st = null;
     newState();
+    st.mode = m;
     S.screen = 'xo';
     render();
   }
@@ -3402,7 +3743,8 @@ var TicTac = (function () {
     vPlay: vPlay, mount: mount, start: start, stop: stop, restart: restart,
     state: function () { return st; },
     move: function (i) { move(i); },
-    setLevel: function (lv) { setLevel(lv); }
+    setLevel: function (lv) { setLevel(lv); },
+    setMode: function (m) { setMode(m); }
   };
 })();
   /* ---------------- boot ---------------- */
