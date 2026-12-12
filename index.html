@@ -648,7 +648,7 @@ window.GAME_CATS=[{"key":"food","name":"أكلات","emoji":"🍽️","mode":"wo
   var CATS = window.GAME_CATS || [];
   var DUR = 120;
   var AR = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
-  var APP_VER = 'r20';
+  var APP_VER = 'r21';
 
   function ar(n) { return String(n); }
   function clock(s) { return ar(Math.floor(s / 60)) + ':' + ar(('0' + (s % 60)).slice(-2)); }
@@ -1817,7 +1817,7 @@ var Blast = (function () {
       for (var k = 0; k < w; k++) POOL.push(SHAPES[i]);
     }
   })();
-  var TRAY_SET_RULE = false;
+  var TRAY_SET_RULE = true;
   var rnd = Math.random;
   function seedRng(n) {
     var s = (n >>> 0) || 1;
@@ -1853,6 +1853,7 @@ var Blast = (function () {
   function loadBest() { try { return (+localStorage.getItem(BEST_KEY)) || 0; } catch (e) { return 0; } }
   function saveBest(v) { try { localStorage.setItem(BEST_KEY, String(v)); } catch (e) {} }
 
+  function commitBest() { if (st && st.score > st.best) { st.best = st.score; saveBest(st.best); } }
   function newState() {
     var b = [];
     for (var i = 0; i < N * N; i++) b.push(-1);
@@ -1877,6 +1878,12 @@ var Blast = (function () {
       var fit = countFits(cand);
       if (fit > bestFit) { bestFit = fit; best = cand; }
       if (fit === count) break;
+    }
+    /* المجموعة الجديدة لازم يكون فيها قطعة بتنزل، زي اللعبة الأصلية */
+    if (best && bestFit <= 0) {
+      var one = null;
+      for (var z = 0; z < SHAPES.length; z++) if (SHAPES[z].cells.length === 1) { one = SHAPES[z]; break; }
+      if (one) best[0] = { shape: one, color: best[0].color };
     }
     return best;
   }
@@ -1974,15 +1981,10 @@ var Blast = (function () {
   /* ---------- السحب ---------- */
   function spotFor(shape, row, col) {
     if (row < -1 || row > N || col < -1 || col > N) return null;
-    var best = null, bd = 1e9;
-    for (var r = 0; r <= N - shape.h; r++) {
-      for (var c = 0; c <= N - shape.w; c++) {
-        if (!fits(st.board, shape, r, c)) continue;
-        var d = (r - row) * (r - row) + (c - col) * (c - col);
-        if (d < bd) { bd = d; best = { r: r, c: c }; }
-      }
-    }
-    return (best && bd <= 16) ? best : null;
+    var r = Math.max(0, Math.min(N - shape.h, row));
+    var c = Math.max(0, Math.min(N - shape.w, col));
+    /* مكان الصباع بالظبط، ولو مش فاضي القطعة تترفض - مش تتنقل لمكان فاضي جنبه */
+    return fits(st.board, shape, r, c) ? { r: r, c: c } : null;
   }
   function clearGhost() {
     for (var i = 0; i < N * N; i++) {
@@ -2151,7 +2153,8 @@ var Blast = (function () {
       st.streak++;
       st.miss = 0;
       var mult = Math.min(st.streak, 8);
-      var pts = 10 * n * n * mult;
+      var base = n === 1 ? 10 : 10 * n * (n - 1);
+      var pts = base * mult;
       popCells(rows, cols);
       var left = 0, q;
       for (q = 0; q < N * N; q++) if (st.board[q] >= 0) { left = 1; break; }
@@ -2362,6 +2365,7 @@ var Blast = (function () {
     render();
   }
   function restart() {
+    commitBest();
     stop();
     st = null;
     newState();
@@ -2376,7 +2380,7 @@ var Blast = (function () {
     setRule: function (v) { TRAY_SET_RULE = !!v; },
     getRule: function () { return TRAY_SET_RULE; },
     seed: function (n) { seedRng(n); },
-    newGame: function () { st = null; newState(); paintBoard(); paintTray(); return st; },
+    newGame: function () { commitBest(); st = null; newState(); paintBoard(); paintTray(); return st; },
     play: function (si, r, c) { place(si, r, c); },
     hasMove: function () { return hasMove(); },
     /* أدوات اختبار: تثبيت الشبكة أو القطع، ولعب نقلة برمجياً */
