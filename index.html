@@ -496,6 +496,166 @@ body.updb{padding-bottom:58px}
   font-size:10.5px;font-weight:700;line-height:1.6;color:rgba(255,248,232,.62);
 }
 .bcrown{display:inline-block;vertical-align:-2px;margin-inline-end:4px;}
+/* ---------- ساند كراش ---------- */
+.screen.sand{
+  gap:0;overflow:hidden;touch-action:none;
+  padding:calc(env(safe-area-inset-top) + 10px) 10px calc(env(safe-area-inset-bottom) + 12px);
+  background:radial-gradient(130% 85% at 50% -12%,#1d5560 0%,#164049 46%,#0b2027 100%);
+}
+.screen.sand::before{
+  content:'';position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:repeating-linear-gradient(115deg,rgba(255,255,255,.03) 0 2px,rgba(0,0,0,.035) 2px 5px);
+}
+.screen.sand > *{position:relative;z-index:1;}
+.screen.sand > .lwin.lwin{position:absolute;inset:0;z-index:6;}
+.swrap{flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center;margin:6px 0 4px;}
+.sjar{
+  position:relative;border-radius:20px;
+  background:rgba(6,20,26,.45);
+  box-shadow:inset 0 0 0 2px rgba(255,255,255,.09),inset 0 14px 22px rgba(0,0,0,.35),0 12px 26px rgba(0,0,0,.4);
+}
+.sboard{position:absolute;inset:0;direction:ltr;}
+.sballwrap{position:absolute;left:0;top:0;transition:transform .26s cubic-bezier(.32,1.08,.48,1);will-change:transform;}
+.sball{
+  display:block;width:100%;height:100%;border-radius:50%;
+  background:radial-gradient(circle at 34% 26%,rgba(255,255,255,.8),rgba(255,255,255,0) 44%),var(--c);
+  box-shadow:inset 0 -4px 7px rgba(0,0,0,.3),inset 0 3px 5px rgba(255,255,255,.3),0 2px 4px rgba(0,0,0,.32);
+}
+.sball.pop{animation:spop .26s ease-in forwards;}
+@keyframes spop{
+  0%{transform:scale(1);}
+  40%{transform:scale(1.16);filter:brightness(1.7);}
+  100%{transform:scale(.15);opacity:0;}
+}
+.sball.wig{animation:swig .22s ease;}
+@keyframes swig{0%,100%{transform:translateX(0);}30%{transform:translateX(3px) scale(.95);}70%{transform:translateX(-3px) scale(.95);}}
+.sball.drop{animation:sdrop .3s cubic-bezier(.3,1.4,.5,1) both;}
+@keyframes sdrop{from{transform:scale(.5);opacity:.2;}to{transform:scale(1);opacity:1;}}
+.sfloat{
+  position:absolute;z-index:5;pointer-events:none;font-size:20px;font-weight:900;color:#fff;
+  text-shadow:0 2px 0 rgba(0,0,0,.5),0 0 14px rgba(255,220,120,.8);opacity:0;
+}
+.sfloat.go{animation:sfloat .8s ease-out;}
+@keyframes sfloat{
+  0%{opacity:0;transform:translate(-50%,0) scale(.7);}
+  25%{opacity:1;}
+  100%{opacity:0;transform:translate(-50%,-42px) scale(1.05);}
+}
+.scb{
+  position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);z-index:5;pointer-events:none;
+  font-size:28px;font-weight:900;color:#fff;white-space:nowrap;opacity:0;
+  text-shadow:3px 0 0 #0d3b3f,-3px 0 0 #0d3b3f,0 3px 0 #0d3b3f,0 -3px 0 #0d3b3f,0 0 18px rgba(120,255,220,.8);
+}
+.scb.go{animation:bcombo .9s cubic-bezier(.2,1.4,.4,1);}
+/* ---------- ترتيب الألوان ---------- */
+.screen.water{
+  gap:0;overflow:hidden;touch-action:none;
+  padding:calc(env(safe-area-inset-top) + 10px) 10px calc(env(safe-area-inset-bottom) + 12px);
+  background:radial-gradient(130% 85% at 50% -12%,#3a2a63 0%,#2a1f4a 46%,#150f28 100%);
+}
+.screen.water::before{
+  content:'';position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:repeating-linear-gradient(115deg,rgba(255,255,255,.03) 0 2px,rgba(0,0,0,.035) 2px 5px);
+}
+.screen.water > *{position:relative;z-index:1;}
+.screen.water > .lwin.lwin{position:absolute;inset:0;z-index:6;}
+.wlevel{
+  align-self:center;margin-top:4px;background:rgba(0,0,0,.3);border:2px solid rgba(255,248,232,.22);
+  border-radius:999px;padding:6px 16px;font-size:13px;font-weight:900;color:#e9d7ff;
+}
+.wwrap{flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center;margin:4px 0;}
+.wgrid{
+  display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:center;
+  gap:12px 10px;direction:ltr;
+}
+.wtube{
+  position:relative;display:flex;flex-direction:column;align-items:center;
+  background:transparent;border:0;padding:0;font-family:inherit;cursor:pointer;
+}
+.wglass{
+  position:relative;display:flex;flex-direction:column-reverse;justify-content:flex-start;
+  overflow:hidden;border-radius:7px 7px 20px 20px;
+  background:rgba(255,255,255,.07);
+  border:3px solid rgba(255,255,255,.3);
+  box-shadow:inset 0 0 12px rgba(0,0,0,.35),0 6px 14px rgba(0,0,0,.35);
+  transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease;
+}
+.wtube.sel .wglass{
+  transform:translateY(-10px);
+  border-color:rgba(255,235,140,.95);
+  box-shadow:inset 0 0 12px rgba(0,0,0,.35),0 0 0 3px rgba(255,214,0,.35),0 12px 18px rgba(0,0,0,.4);
+}
+.wtube.done .wglass{border-color:rgba(120,255,180,.75);}
+.wseg{
+  width:100%;height:25%;flex:0 0 25%;background:var(--c);
+  box-shadow:inset 0 -2px 0 rgba(0,0,0,.16),inset 0 2px 0 rgba(255,255,255,.22);
+}
+.wseg:first-child{border-radius:0 0 16px 16px;}
+.wseg.in{animation:win .22s cubic-bezier(.3,1.4,.5,1);}
+@keyframes win{from{transform:translateY(-16px);opacity:.2;}to{transform:translateY(0);opacity:1;}}
+.wtube.sel .wseg:last-child{animation:wlift .5s ease infinite alternate;}
+@keyframes wlift{from{transform:translateY(-2px);}to{transform:translateY(-7px);}}
+.wacts{flex:0 0 auto;display:flex;gap:10px;justify-content:center;margin-top:6px;}
+.wacts .btn{font-size:16px;padding:12px 22px;border-radius:16px;box-shadow:0 4px 0 var(--ink);}
+.wacts .btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink);}
+.wacts .btn.cream{background:var(--cream);color:var(--ink);}
+.wacts .btn:disabled{opacity:.45;}
+/* ---------- خط واحد ---------- */
+.screen.oneline{
+  gap:0;overflow:hidden;touch-action:none;
+  padding:calc(env(safe-area-inset-top) + 10px) 10px calc(env(safe-area-inset-bottom) + 12px);
+  background:radial-gradient(130% 85% at 50% -12%,#33507f 0%,#22375a 46%,#101c31 100%);
+}
+.screen.oneline::before{
+  content:'';position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:repeating-linear-gradient(115deg,rgba(255,255,255,.03) 0 2px,rgba(0,0,0,.035) 2px 5px);
+}
+.screen.oneline > *{position:relative;z-index:1;}
+.screen.oneline > .lwin.lwin{position:absolute;inset:0;z-index:6;}
+.owrap{flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center;margin:6px 0;}
+.ogrid{position:relative;direction:ltr;border-radius:18px;background:rgba(6,14,26,.42);
+  box-shadow:inset 0 0 0 2px rgba(255,255,255,.07),0 12px 26px rgba(0,0,0,.4);}
+.oline{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3;}
+.ocell{position:absolute;border-radius:50%;background:rgba(255,255,255,.1);
+  box-shadow:inset 0 0 0 2px rgba(255,255,255,.16);transition:background .12s,box-shadow .12s;}
+.ocell.on{background:rgba(255,212,0,.9);box-shadow:0 0 0 3px rgba(255,212,0,.28),inset 0 0 0 2px rgba(255,255,255,.4);}
+.ocell.head{background:#fff8e8;box-shadow:0 0 0 5px rgba(255,212,0,.45);}
+.ocount{font-size:13px;font-weight:900;color:#ffe9a8;}
+
+/* ---------- إكس أو ---------- */
+.screen.xo{
+  gap:0;overflow:hidden;touch-action:manipulation;
+  padding:calc(env(safe-area-inset-top) + 10px) 12px calc(env(safe-area-inset-bottom) + 12px);
+  background:radial-gradient(130% 85% at 50% -12%,#3a3550 0%,#262238 46%,#12111c 100%);
+}
+.screen.xo::before{
+  content:'';position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:repeating-linear-gradient(115deg,rgba(255,255,255,.03) 0 2px,rgba(0,0,0,.04) 2px 5px);
+}
+.screen.xo > *{position:relative;z-index:1;}
+.screen.xo > .lwin.lwin{position:absolute;inset:0;z-index:6;}
+.xturn{display:flex;justify-content:center;margin-top:6px;}
+.xturn span{
+  background:rgba(0,0,0,.3);border:2px solid rgba(255,248,232,.24);border-radius:999px;
+  padding:7px 16px;font-size:13px;font-weight:900;color:var(--cream);
+}
+.xwrap{flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center;}
+.xboard{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:8px;direction:ltr;}
+.xcell{
+  display:grid;place-items:center;border-radius:18px;cursor:pointer;
+  background:rgba(255,255,255,.08);border:3px solid rgba(255,255,255,.16);
+  font-family:inherit;font-weight:900;color:var(--cream);padding:0;
+  font-size:clamp(30px,11vw,58px);line-height:1;
+  transition:background .15s,transform .1s,border-color .15s;
+}
+.xcell:active{transform:scale(.97);}
+.xcell.x{color:var(--yellow);border-color:rgba(255,212,0,.55);background:rgba(255,212,0,.12);}
+.xcell.o{color:#8fd8ff;border-color:rgba(120,200,255,.5);background:rgba(120,200,255,.12);}
+.xcell.win{background:rgba(47,191,113,.3);border-color:rgba(90,255,160,.8);}
+.xcell.pop{animation:xpop .2s cubic-bezier(.2,1.5,.4,1);}
+@keyframes xpop{from{transform:scale(.6);opacity:.4;}to{transform:scale(1);opacity:1;}}
+.xstats{display:flex;justify-content:center;gap:14px;margin-top:8px;font-size:12px;font-weight:900;color:rgba(255,248,232,.75);}
+.xstats b{color:var(--cream);}
 button.gcard{width:100%;font-family:inherit;font-weight:900;text-align:right;cursor:pointer;appearance:none;}
 </style>
 </head>
@@ -512,7 +672,7 @@ window.GAME_CATS=[{"key":"food","name":"أكلات","emoji":"🍽️","mode":"wo
   var CATS = window.GAME_CATS || [];
   var DUR = 120;
   var AR = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
-  var APP_VER = 'r11';
+  var APP_VER = 'r12';
 
   function ar(n) { return String(n); }
   function clock(s) { return ar(Math.floor(s / 60)) + ':' + ar(('0' + (s % 60)).slice(-2)); }
@@ -622,6 +782,18 @@ window.GAME_CATS=[{"key":"food","name":"أكلات","emoji":"🍽️","mode":"wo
     { em: '🧱', name: 'بلوك بلاست',
       desc: 'شبكة 8×8: اسحب القطعة، املأ صف أو عمود يمسح، وكومبو لما تمسح أكتر من سطر.',
       act: 'blast' },
+    { em: '🔵', name: 'ساند كراش',
+      desc: 'كور ملوّنة: اضغط على مجموعة من نفس اللون تفرقع، واللي فوقها ينزل مكانها.',
+      act: 'sand' },
+    { em: '🧪', name: 'ترتيب الألوان',
+      desc: 'ووتر سورت: اسكب الألوان بين الأنابيب لحد ما كل أنبوبة تبقى لون واحد.',
+      act: 'water' },
+    { em: '✏️', name: 'خط واحد',
+      desc: 'خط واحد يغطي كل الخانات من غير ما ترفع صباعك.',
+      act: 'oneline' },
+    { em: '❌', name: 'إكس أو',
+      desc: 'إكس أو ضد الكمبيوتر: إنت ✕ وهو ◯.',
+      act: 'xo' },
     { em: '🎲', name: 'لودو',
       desc: 'لعبة الطاولة: ٢ لـ٤ لاعبين على موبايل واحد، وأي مكان ينفع يبقى بوت.',
       act: 'ludo' },
@@ -644,7 +816,7 @@ window.GAME_CATS=[{"key":"food","name":"أكلات","emoji":"🍽️","mode":"wo
       '<div class="shead"><span class="sp"></span><h2>ألعاب أخرى</h2>' +
       '<button class="x" data-act="close-games" aria-label="إغلاق">✕</button></div>' +
       '<div class="glist">' + cards + '</div>' +
-      '<p class="snote">لودو وبلوك بلاست بيلعبوا هنا جوه التطبيق. البنك الزراعي بيفتح في المتصفح.</p>' +
+      '<p class="snote">الألعاب اللي فوق بيلعبوا هنا جوه التطبيق. البنك الزراعي بيفتح في المتصفح.</p>' +
       '</div></div>';
   }
 
@@ -653,8 +825,8 @@ window.GAME_CATS=[{"key":"food","name":"أكلات","emoji":"🍽️","mode":"wo
     if (!el) return;
     var note = el.querySelector('.snote');
     if (note) note.textContent = (navigator.onLine === false)
-      ? 'لودو وبلوك بلاست بيلعبوا هنا على طول. البنك الزراعي محتاج نت.'
-      : 'لودو وبلوك بلاست بيلعبوا هنا جوه التطبيق. البنك الزراعي بيفتح في المتصفح.';
+      ? 'الألعاب اللي فوق بيلعبوا هنا على طول. البنك الزراعي محتاج نت.'
+      : 'الألعاب اللي فوق بيلعبوا هنا جوه التطبيق. البنك الزراعي بيفتح في المتصفح.';
     el.classList.add('open');
     el.setAttribute('aria-hidden', 'false');
     sfx('tick');
@@ -822,6 +994,10 @@ window.GAME_CATS=[{"key":"food","name":"أكلات","emoji":"🍽️","mode":"wo
     else if (S.screen === 'ludo-setup') app.innerHTML = Ludo.vSetup();
     else if (S.screen === 'ludo') { app.innerHTML = Ludo.vPlay(); Ludo.mount(); }
     else if (S.screen === 'blast') { app.innerHTML = Blast.vPlay(); Blast.mount(); }
+    else if (S.screen === 'sand') { app.innerHTML = Sand.vPlay(); Sand.mount(); }
+    else if (S.screen === 'water') { app.innerHTML = Water.vPlay(); Water.mount(); }
+    else if (S.screen === 'oneline') { app.innerHTML = OneLine.vPlay(); OneLine.mount(); }
+    else if (S.screen === 'xo') { app.innerHTML = TicTac.vPlay(); TicTac.mount(); }
   }
 
   /* ---------------- game flow ---------------- */
@@ -999,6 +1175,22 @@ window.GAME_CATS=[{"key":"food","name":"أكلات","emoji":"🍽️","mode":"wo
     else if (act === 'blast') Blast.start();
     else if (act === 'blast-exit') { Blast.stop(); S.screen = 'cover'; render(); }
     else if (act === 'blast-new') Blast.restart();
+    else if (act === 'sand') Sand.start();
+    else if (act === 'sand-exit') { Sand.stop(); S.screen = 'cover'; render(); }
+    else if (act === 'sand-new') Sand.restart();
+    else if (act === 'water') Water.start();
+    else if (act === 'water-exit') { Water.stop(); S.screen = 'cover'; render(); }
+    else if (act === 'water-undo') Water.undo();
+    else if (act === 'water-restart') Water.restart();
+    else if (act === 'water-next') Water.next();
+    else if (act === 'oneline') OneLine.start();
+    else if (act === 'line-exit') { OneLine.stop(); S.screen = 'cover'; render(); }
+    else if (act === 'line-undo') OneLine.undo();
+    else if (act === 'line-restart') OneLine.restart();
+    else if (act === 'line-next') OneLine.next();
+    else if (act === 'xo') TicTac.start();
+    else if (act === 'xo-exit') { TicTac.stop(); S.screen = 'cover'; render(); }
+    else if (act === 'xo-new') TicTac.restart();
     else if (act === 'ludo-plus') Ludo.setCount(1);
     else if (act === 'ludo-minus') Ludo.setCount(-1);
     else if (act === 'ludo-toggle') Ludo.toggleBot(+b.getAttribute('data-lsi'));
@@ -2088,10 +2280,1063 @@ var Blast = (function () {
   };
 })();
 
+/* ================= ساند كراش ================= */
+var Sand = (function () {
+  var COLS = 8, ROWS = 12, START_ROWS = 11;
+  var COLORS = ['#ef4b6b', '#3f8cff', '#2fbf71', '#f5c33b', '#a06cf0'];
+  var BEST_KEY = 'anaMeenSandBest';
+  var CROWN = '<svg class="bcrown" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">' +
+    '<path d="M2.5 7.4l4.2 3.1L12 4l5.3 6.5 4.2-3.1-1.9 11.1H4.4L2.5 7.4z" fill="#ffd75e" ' +
+    'stroke="rgba(0,0,0,.5)" stroke-width="1.5" stroke-linejoin="round"/></svg>';
+  function bestHTML(v) { return CROWN + '\u0623\u0641\u0636\u0644 ' + v; }
+
+  var el = {}, st = null, dead = false, timers = [], seq = 0;
+  var geo = { cell: 40, d: 38, left: 0, top: 0 };
+
+  function T(fn, ms) { var id = setTimeout(function () { if (!dead) fn(); }, ms); timers.push(id); return id; }
+  function killTimers() { for (var i = 0; i < timers.length; i++) clearTimeout(timers[i]); timers = []; }
+  function loadBest() { try { return (+localStorage.getItem(BEST_KEY)) || 0; } catch (e) { return 0; } }
+  function saveBest(v) { try { localStorage.setItem(BEST_KEY, String(v)); } catch (e) {} }
+  function randColor() { return Math.floor(Math.random() * COLORS.length); }
+
+  function bsnd(kind) {
+    try {
+      ensureAudio();
+      if (kind === 'pop') { tone(520, .07, 'triangle', .1); tone(760, .06, 'sine', .06, .03); }
+      else if (kind === 'big') { tone(420, .09, 'sine', .12); tone(620, .09, 'sine', .11, .05); tone(880, .12, 'sine', .1, .1); }
+      else if (kind === 'wave') { tone(240, .12, 'square', .08); }
+      else if (kind === 'no') { tone(180, .07, 'sawtooth', .06); }
+      else if (kind === 'over') { tone(320, .16, 'square', .1); tone(230, .2, 'square', .1, .14); tone(150, .32, 'square', .09, .3); }
+    } catch (e) {}
+  }
+
+  /* ---------- الحالة ---------- */
+  function newState() {
+    st = { cols: [], score: 0, best: loadBest(), wave: 0, over: false, busy: false };
+    for (var c = 0; c < COLS; c++) {
+      var arr = [];
+      for (var i = 0; i < START_ROWS; i++) arr.push({ id: ++seq, color: randColor() });
+      st.cols.push(arr);
+    }
+    return st;
+  }
+
+  /* ---------- الرسم ---------- */
+  function sizeAll() {
+    if (!el.wrap || !el.jar || !el.board) return;
+    var w = el.wrap.clientWidth, h = el.wrap.clientHeight;
+    var jw = Math.min(w, Math.floor(h * COLS / ROWS));
+    var jh = Math.round(jw * ROWS / COLS);
+    el.jar.style.width = jw + 'px';
+    el.jar.style.height = jh + 'px';
+    geo.cell = jw / COLS;
+    geo.d = Math.max(12, geo.cell - 2);
+    var r = el.board.getBoundingClientRect();
+    geo.left = r.left;
+    geo.top = r.top;
+    var nodes = el.board.querySelectorAll('.sballwrap');
+    for (var i = 0; i < nodes.length; i++) {
+      var n = nodes[i];
+      placeNode(n, +n.getAttribute('data-col'), +n.getAttribute('data-idx'));
+    }
+  }
+  function placeNode(node, col, idx) {
+    var off = (geo.cell - geo.d) / 2;
+    var x = col * geo.cell + off;
+    var y = (ROWS - 1 - idx) * geo.cell + off;
+    node.style.width = geo.d + 'px';
+    node.style.height = geo.d + 'px';
+    node.style.transform = 'translate3d(' + Math.round(x) + 'px,' + Math.round(y) + 'px,0)';
+    node.setAttribute('data-col', col);
+    node.setAttribute('data-idx', idx);
+  }
+  function addNode(b, col, idx) {
+    var wrap = document.createElement('div');
+    wrap.className = 'sballwrap';
+    wrap.setAttribute('data-id', b.id);
+    var ball = document.createElement('i');
+    ball.className = 'sball';
+    ball.style.setProperty('--c', COLORS[b.color]);
+    wrap.appendChild(ball);
+    el.board.appendChild(wrap);
+    placeNode(wrap, col, idx);
+    return wrap;
+  }
+  function nodeOf(id) { return el.board ? el.board.querySelector('[data-id="' + id + '"]') : null; }
+  function paintBoard() {
+    if (!el.board) return;
+    el.board.innerHTML = '';
+    for (var c = 0; c < COLS; c++) {
+      for (var i = 0; i < st.cols[c].length; i++) addNode(st.cols[c][i], c, i);
+    }
+  }
+
+  /* ---------- المجموعات ---------- */
+  function group(c0, i0) {
+    var arr = st.cols[c0];
+    if (!arr || !arr[i0]) return [];
+    var color = arr[i0].color, seen = {}, out = [], stack = [[c0, i0]];
+    while (stack.length) {
+      var p = stack.pop(), c = p[0], i = p[1];
+      var key = c + ':' + i;
+      if (seen[key]) continue;
+      if (c < 0 || c >= COLS || i < 0) continue;
+      var b = st.cols[c] && st.cols[c][i];
+      if (!b || b.color !== color) continue;
+      seen[key] = 1;
+      out.push([c, i]);
+      stack.push([c + 1, i], [c - 1, i], [c, i + 1], [c, i - 1]);
+    }
+    return out;
+  }
+  function hasGroups() {
+    for (var c = 0; c < COLS; c++) {
+      for (var i = 0; i < st.cols[c].length; i++) if (group(c, i).length >= 2) return true;
+    }
+    return false;
+  }
+  function compact() {
+    for (var c = 0; c < COLS; c++) {
+      var arr = st.cols[c], keep = [];
+      for (var i = 0; i < arr.length; i++) if (!arr[i].gone) keep.push(arr[i]);
+      st.cols[c] = keep;
+      for (var k = 0; k < keep.length; k++) {
+        var n = nodeOf(keep[k].id);
+        if (n) placeNode(n, c, k);
+      }
+    }
+  }
+
+  /* ---------- اللعب ---------- */
+  function tapAt(x, y) {
+    if (!st || st.over || st.busy || dead) return;
+    var col = Math.floor((x - geo.left) / geo.cell);
+    var row = Math.floor((y - geo.top) / geo.cell);
+    if (col < 0 || col >= COLS || row < 0 || row >= ROWS) return;
+    var idx = ROWS - 1 - row;
+    var arr = st.cols[col];
+    if (!arr || !arr[idx] || arr[idx].gone) return;
+    var cells = group(col, idx);
+    if (cells.length < 2) {
+      var one = nodeOf(arr[idx].id);
+      if (one) {
+        var b1 = one.firstChild;
+        b1.classList.remove('wig');
+        void b1.offsetWidth;
+        b1.classList.add('wig');
+      }
+      bsnd('no');
+      return;
+    }
+    popGroup(cells, x, y);
+  }
+
+  function popGroup(cells, x, y) {
+    st.busy = true;
+    var n = cells.length;
+    var pts = n * (n - 1);
+    st.score += pts;
+    setScore(pts);
+    for (var k = 0; k < cells.length; k++) {
+      var c = cells[k][0], i = cells[k][1];
+      var b = st.cols[c][i];
+      b.gone = true;
+      var node = nodeOf(b.id);
+      if (node) {
+        var ball = node.firstChild;
+        ball.classList.add('pop');
+        (function (nd) { T(function () { if (nd.parentNode) nd.parentNode.removeChild(nd); }, 320); })(node);
+      }
+    }
+    floatText('+' + pts, x, y);
+    if (n >= 6) comboText('كومبو ×' + n);
+    bsnd(n >= 6 ? 'big' : 'pop');
+    vib(n >= 6 ? [12, 30, 14] : 8);
+    compact();
+    T(function () {
+      if (!st || dead) return;
+      if (hasGroups()) { st.busy = false; return; }
+      noMoves();
+    }, 330);
+  }
+
+  function noMoves() {
+    if (!st || dead || st.over) return;
+    st.busy = true;
+    gameOver();
+  }
+
+  function floatText(txt, x, y) {
+    if (!el.jar) return;
+    var r = el.jar.getBoundingClientRect();
+    var d = document.createElement('div');
+    d.className = 'sfloat go';
+    d.textContent = txt;
+    d.style.left = (x - r.left) + 'px';
+    d.style.top = (y - r.top - 14) + 'px';
+    el.jar.appendChild(d);
+    T(function () { if (d.parentNode) d.parentNode.removeChild(d); }, 820);
+  }
+  function comboText(txt) {
+    if (!el.jar) return;
+    var d = document.createElement('div');
+    d.className = 'scb go';
+    d.textContent = txt;
+    el.jar.appendChild(d);
+    T(function () { if (d.parentNode) d.parentNode.removeChild(d); }, 940);
+  }
+  function setScore(pts) {
+    if (el.score) {
+      el.score.textContent = String(st.score);
+      el.score.classList.add('bump');
+      T(function () { if (el.score) el.score.classList.remove('bump'); }, 130);
+    }
+    if (el.plus) {
+      el.plus.textContent = '+' + pts;
+      el.plus.classList.remove('go');
+      void el.plus.offsetWidth;
+      el.plus.classList.add('go');
+    }
+  }
+
+  function gameOver() {
+    if (!st) return;
+    st.over = true;
+    st.busy = true;
+    if (st.score > st.best) { st.best = st.score; saveBest(st.best); }
+    if (el.best) el.best.innerHTML = bestHTML(st.best);
+    bsnd('over');
+    vib([20, 60, 30]);
+    overHTML();
+  }
+  function overHTML() {
+    if (!el.over) return;
+    el.over.hidden = false;
+    el.over.innerHTML = '<div class="lwcard"><h3>خلصت الحركات</h3>' +
+      '<p>مفيش كور جنب بعض تتفرقع.<br>نتيجتك <b style="font-size:24px;color:#b0121f">' + st.score + '</b><br>' +
+      'أفضل نتيجة: ' + st.best + '</p>' +
+      '<div class="lwbtns"><button class="btn big" data-act="sand-new">العب تاني</button>' +
+      '<button class="btn ghost" data-act="sand-exit">رجوع</button></div></div>';
+  }
+
+  /* ---------- الشاشة ---------- */
+  function vPlay() {
+    return '<section class="screen sand">' +
+      '<div class="btop">' +
+        '<div class="lbar"><button class="lback" data-act="sand-exit">رجوع</button><h2>ساند كراش</h2><span class="sp"></span></div>' +
+        '<div class="bscore"><span class="bbest" id="sbest">' + bestHTML(0) + '</span>' +
+        '<span class="bnum" id="sscore">0</span><span class="bplus" id="splus">+0</span></div>' +
+      '</div>' +
+      '<div class="swrap" id="swrap"><div class="sjar" id="sjar">' +
+        '<div class="sboard" id="sboard"></div></div></div>' +
+      '<p class="bhint">اضغط على مجموعة كور بنفس اللون تفرقع</p>' +
+      '<div class="lwin" id="sover" hidden></div>' +
+      '</section>';
+  }
+
+  function mount() {
+    dead = false;
+    window.removeEventListener('resize', onResize);
+    window.removeEventListener('orientationchange', onResize);
+    el.wrap = document.getElementById('swrap');
+    el.jar = document.getElementById('sjar');
+    el.board = document.getElementById('sboard');
+    el.score = document.getElementById('sscore');
+    el.best = document.getElementById('sbest');
+    el.plus = document.getElementById('splus');
+    el.over = document.getElementById('sover');
+    if (!st) newState();
+    sizeAll();
+    paintBoard();
+    if (el.best) el.best.innerHTML = bestHTML(st.best);
+    if (el.score) el.score.textContent = String(st.score);
+    if (st.over) overHTML();
+    if (el.board) el.board.addEventListener('pointerdown', onDown, { passive: false });
+    window.addEventListener('resize', onResize);
+    window.addEventListener('orientationchange', onResize);
+  }
+  function onDown(e) {
+    if (!st || st.over || st.busy) return;
+    e.preventDefault();
+    ensureAudio();
+    tapAt(e.clientX, e.clientY);
+  }
+  function onResize() { if (dead) return; sizeAll(); }
+
+  function stop() {
+    dead = true;
+    killTimers();
+    window.removeEventListener('resize', onResize);
+    window.removeEventListener('orientationchange', onResize);
+    if (el.board) el.board.removeEventListener('pointerdown', onDown);
+    el = {};
+  }
+  function start() {
+    if (!st || st.over) { st = null; newState(); }
+    S.screen = 'sand';
+    render();
+  }
+  function restart() {
+    stop();
+    st = null;
+    newState();
+    S.screen = 'sand';
+    render();
+  }
+
+  return {
+    vPlay: vPlay, mount: mount, start: start, stop: stop, restart: restart,
+    state: function () { return st; },
+    moves: function () { return !!st && hasGroups(); },
+    pop: function (c, i) {
+      if (!st || st.over || st.busy) return 0;
+      var g = group(c, i);
+      if (g.length < 2) return 0;
+      var off = (geo.cell - geo.d) / 2;
+      popGroup(g, geo.left + c * geo.cell + off + geo.d / 2, geo.top + (ROWS - 1 - i) * geo.cell + off + geo.d / 2);
+      return g.length;
+    },
+    test: function (cols) {
+      if (!st) newState();
+      if (cols) {
+        st.cols = [];
+        for (var c = 0; c < COLS; c++) {
+          var arr = [];
+          var src = cols[c] || [];
+          for (var i = 0; i < src.length; i++) arr.push({ id: ++seq, color: src[i] });
+          st.cols.push(arr);
+        }
+        paintBoard();
+      }
+      return st;
+    }
+  };
+})();
+
+/* ================= ترتيب الألوان (ووتر سورت) ================= */
+var Water = (function () {
+  var CAP = 4;
+  var COLORS = ['#ef4b6b', '#3f8cff', '#2fbf71', '#f5c33b', '#a06cf0', '#fb8b3c', '#25c2c2'];
+  var LVL_KEY = 'anaMeenWaterLevel';
+
+  var el = {}, st = null, dead = false, timers = [];
+
+  function T(fn, ms) { var id = setTimeout(function () { if (!dead) fn(); }, ms); timers.push(id); return id; }
+  function killTimers() { for (var i = 0; i < timers.length; i++) clearTimeout(timers[i]); timers = []; }
+  function loadLevel() { try { return Math.max(1, (+localStorage.getItem(LVL_KEY)) || 1); } catch (e) { return 1; } }
+  function saveLevel(v) { try { localStorage.setItem(LVL_KEY, String(v)); } catch (e) {} }
+
+  function bsnd(kind) {
+    try {
+      ensureAudio();
+      if (kind === 'pick') tone(520, .06, 'sine', .08);
+      else if (kind === 'pour') { tone(360, .1, 'sine', .09); tone(520, .08, 'sine', .06, .05); }
+      else if (kind === 'bad') tone(150, .09, 'sawtooth', .07);
+      else if (kind === 'done') { tone(660, .09, 'sine', .12); tone(880, .09, 'sine', .11, .07); tone(1180, .14, 'sine', .1, .14); }
+      else if (kind === 'win') { tone(700, .1, 'sine', .12); tone(950, .1, 'sine', .11, .08); tone(1300, .18, 'sine', .1, .16); }
+    } catch (e) {}
+  }
+
+  /* ---------- توليد المراحل ---------- */
+  function shuffle(a) {
+    for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
+    return a;
+  }
+  function coloursFor(level) { return Math.min(7, 4 + Math.floor((level - 1) / 2)); }
+  function isUniform(t) {
+    if (!t.length) return true;
+    for (var i = 1; i < t.length; i++) if (t[i] !== t[0]) return false;
+    return true;
+  }
+  function solved(tubes) {
+    for (var i = 0; i < tubes.length; i++) {
+      var t = tubes[i];
+      if (!t.length) continue;
+      if (t.length !== CAP || !isUniform(t)) return false;
+    }
+    return true;
+  }
+  function clone(tubes) {
+    var out = [];
+    for (var i = 0; i < tubes.length; i++) out.push(tubes[i].slice());
+    return out;
+  }
+  function canPour(tubes, i, j) {
+    if (i === j) return false;
+    var a = tubes[i], b = tubes[j];
+    if (!a || !b || !a.length) return false;
+    if (b.length >= CAP) return false;
+    if (b.length && b[b.length - 1] !== a[a.length - 1]) return false;
+    if (!b.length && isUniform(a)) return false;
+    return true;
+  }
+  function topRun(t) {
+    var col = t[t.length - 1], n = 0;
+    for (var k = t.length - 1; k >= 0 && t[k] === col; k--) n++;
+    return n;
+  }
+  function applyPour(tubes, i, j) {
+    var a = tubes[i], b = tubes[j];
+    var col = a[a.length - 1];
+    var n = Math.min(topRun(a), CAP - b.length);
+    for (var q = 0; q < n; q++) { a.pop(); b.push(col); }
+    return n;
+  }
+  // بحث محدود: هل الحل ممكن؟
+  function solvable(tubes, budget) {
+    var seen = {}, nodes = 0, n = tubes.length;
+    function key(t) {
+      var parts = [];
+      for (var i = 0; i < t.length; i++) parts.push(t[i].join(''));
+      parts.sort();
+      return parts.join('|');
+    }
+    function dfs(t) {
+      if (++nodes > budget) return false;
+      if (solved(t)) return true;
+      var k = key(t);
+      if (seen[k]) return false;
+      seen[k] = 1;
+      for (var i = 0; i < n; i++) {
+        for (var j = 0; j < n; j++) {
+          if (!canPour(t, i, j)) continue;
+          var nt = clone(t);
+          applyPour(nt, i, j);
+          if (dfs(nt)) return true;
+        }
+      }
+      return false;
+    }
+    return dfs(clone(tubes));
+  }
+  function deal(level) {
+    var colours = coloursFor(level), units = [], i;
+    for (var c = 0; c < colours; c++) for (i = 0; i < CAP; i++) units.push(c);
+    var tubes = null;
+    for (var attempt = 0; attempt < 40; attempt++) {
+      shuffle(units);
+      tubes = [];
+      for (i = 0; i < colours; i++) tubes.push(units.slice(i * CAP, (i + 1) * CAP));
+      tubes.push([], []);
+      if (solved(tubes)) continue;
+      if (solvable(tubes, 40000)) return tubes;
+    }
+    return tubes;
+  }
+
+  /* ---------- الحالة ---------- */
+  function newState(level) {
+    var lv = level || loadLevel();
+    st = { level: lv, tubes: deal(lv), sel: -1, undo: [], over: false, busy: false, win: false };
+    return st;
+  }
+
+  /* ---------- الرسم ---------- */
+  function sizeAll() {
+    if (!el.wrap || !el.grid) return;
+    var n = st.tubes.length;
+    var perRow = n <= 6 ? 3 : (n <= 8 ? 4 : 5);
+    var rows = Math.ceil(n / perRow);
+    var gap = 10, vgap = 12;
+    var w = el.wrap.clientWidth, h = el.wrap.clientHeight;
+    var tw = Math.floor((w - (perRow - 1) * gap) / perRow);
+    if (tw > 56) tw = 56;
+    var th = Math.floor((h - (rows - 1) * vgap - rows * 10) / rows);
+    if (th > 190) th = 190;
+    if (th < 90) th = 90;
+    el.grid.style.width = (perRow * tw + (perRow - 1) * gap) + 'px';
+    el.tubeW = tw;
+    el.tubeH = th;
+  }
+  function paint(newSeg) {
+    if (!el.grid) return;
+    var html = '';
+    for (var i = 0; i < st.tubes.length; i++) {
+      var t = st.tubes[i];
+      var cls = 'wtube' + (st.sel === i ? ' sel' : '') + (t.length === CAP && isUniform(t) ? ' done' : '');
+      html += '<button class="' + cls + '" data-ti="' + i + '"><span class="wglass" style="width:' +
+        el.tubeW + 'px;height:' + el.tubeH + 'px">';
+      for (var k = 0; k < t.length; k++) {
+        var anim = (newSeg && newSeg.i === i && newSeg.k === k) ? ' in' : '';
+        html += '<i class="wseg' + anim + '" style="--c:' + COLORS[t[k]] + '"></i>';
+      }
+      html += '</span></button>';
+    }
+    el.grid.innerHTML = html;
+  }
+
+  /* ---------- اللعب ---------- */
+  function tap(i) {
+    if (!st || st.over || st.busy) return;
+    if (st.sel === -1) {
+      if (!st.tubes[i].length) { bsnd('bad'); return; }
+      st.sel = i;
+      bsnd('pick');
+      paint();
+      return;
+    }
+    if (st.sel === i) { st.sel = -1; bsnd('pick'); paint(); return; }
+    if (!canPour(st.tubes, st.sel, i)) {
+      // لو الأنبوبة اللي ضغطت عليها فيها لون، نختارها بدل القديمة
+      if (st.tubes[i].length) { st.sel = i; bsnd('pick'); paint(); }
+      else { bsnd('bad'); vib(6); }
+      return;
+    }
+    var from = st.sel, moved = applyPour(st.tubes, from, i);
+    st.undo.push({ from: from, to: i, n: moved, colour: st.tubes[i][st.tubes[i].length - 1] });
+    st.sel = -1;
+    bsnd('pour');
+    vib(8);
+    paint({ i: i, k: st.tubes[i].length - 1 });
+    T(check, 60);
+  }
+
+  function check() {
+    if (!st || dead) return;
+    if (solved(st.tubes)) {
+      st.win = true;
+      st.over = true;
+      saveLevel(st.level + 1);
+      bsnd('win');
+      vib([14, 40, 20]);
+      winHTML();
+    }
+  }
+
+  function winHTML() {
+    if (!el.over) return;
+    el.over.hidden = false;
+    el.over.innerHTML = '<div class="lwcard"><h3>حلّيتها!</h3>' +
+      '<p>المستوى ' + st.level + ' خلص.<br>جاهز للي بعده؟</p>' +
+      '<div class="lwbtns"><button class="btn big" data-act="water-next">اللي بعده</button>' +
+      '<button class="btn ghost" data-act="water-exit">رجوع</button></div></div>';
+  }
+
+  function undo() {
+    if (!st || st.busy || st.over || !st.undo.length) return;
+    var u = st.undo.pop();
+    for (var k = 0; k < u.n; k++) {
+      st.tubes[u.to].pop();
+      st.tubes[u.from].push(u.colour);
+    }
+    st.sel = -1;
+    paint();
+    bsnd('pick');
+  }
+
+  /* ---------- الشاشة ---------- */
+  function vPlay() {
+    return '<section class="screen water">' +
+      '<div class="btop">' +
+        '<div class="lbar"><button class="lback" data-act="water-exit">رجوع</button><h2>ترتيب الألوان</h2><span class="sp"></span></div>' +
+        '<span class="wlevel" id="wlevel">المستوى 1</span>' +
+      '</div>' +
+      '<div class="wwrap" id="wwrap"><div class="wgrid" id="wgrid"></div></div>' +
+      '<div class="wacts">' +
+        '<button class="btn cream" id="wundo" data-act="water-undo">تراجع</button>' +
+        '<button class="btn cream" id="wnew" data-act="water-restart">من جديد</button>' +
+      '</div>' +
+      '<p class="bhint">اضغط على أنبوبة تنقل لونها على أنبوبة تانية</p>' +
+      '<div class="lwin" id="wover" hidden></div>' +
+      '</section>';
+  }
+
+  function mount() {
+    dead = false;
+    window.removeEventListener('resize', onResize);
+    window.removeEventListener('orientationchange', onResize);
+    el.wrap = document.getElementById('wwrap');
+    el.grid = document.getElementById('wgrid');
+    el.level = document.getElementById('wlevel');
+    el.over = document.getElementById('wover');
+    el.undo = document.getElementById('wundo');
+    if (!st) newState();
+    sizeAll();
+    paint();
+    if (el.level) el.level.textContent = 'المستوى ' + st.level;
+    if (st.over) winHTML();
+    if (el.grid) el.grid.addEventListener('click', onTap);
+    window.addEventListener('resize', onResize);
+    window.addEventListener('orientationchange', onResize);
+  }
+  function onTap(e) {
+    var b = e.target && e.target.closest ? e.target.closest('.wtube') : null;
+    if (!b) return;
+    ensureAudio();
+    tap(+b.getAttribute('data-ti'));
+  }
+  function onResize() { if (dead) return; sizeAll(); paint(); }
+
+  function stop() {
+    dead = true;
+    killTimers();
+    window.removeEventListener('resize', onResize);
+    window.removeEventListener('orientationchange', onResize);
+    if (el.grid) el.grid.removeEventListener('click', onTap);
+    el = {};
+  }
+  function start() {
+    if (!st || st.over) { st = null; newState(); }
+    S.screen = 'water';
+    render();
+  }
+  function restart() {
+    stop();
+    st = null;
+    newState();
+    S.screen = 'water';
+    render();
+  }
+  function nextLevel() {
+    stop();
+    var lv = (st ? st.level : loadLevel()) + 1;
+    st = null;
+    newState(lv);
+    saveLevel(lv);
+    S.screen = 'water';
+    render();
+  }
+
+  return {
+    vPlay: vPlay, mount: mount, start: start, stop: stop, restart: restart, next: nextLevel,
+    undo: undo,
+    state: function () { return st; },
+    tap: function (i) { tap(i); },
+    test: function (tubes) {
+      if (!st) newState();
+      if (tubes) { st.tubes = tubes.map(function (t) { return t.slice(); }); paint(); }
+      return st;
+    }
+  };
+})();
+/* ================= خط واحد ================= */
+var OneLine = (function () {
+  var LVL_KEY = 'anaMeenLineLevel';
+  var el = {}, st = null, dead = false, timers = [], geo = { cell: 60, pad: 12 };
+
+  function T(fn, ms) { var id = setTimeout(function () { if (!dead) fn(); }, ms); timers.push(id); return id; }
+  function killTimers() { for (var i = 0; i < timers.length; i++) clearTimeout(timers[i]); timers = []; }
+  function loadLevel() { try { return Math.max(1, (+localStorage.getItem(LVL_KEY)) || 1); } catch (e) { return 1; } }
+  function saveLevel(v) { try { localStorage.setItem(LVL_KEY, String(v)); } catch (e) {} }
+  function sizeFor(level) { return Math.min(7, 4 + level); }
+
+  function bsnd(kind) {
+    try {
+      ensureAudio();
+      if (kind === 'step') tone(620, .05, 'sine', .06);
+      else if (kind === 'back') tone(300, .06, 'sine', .06);
+      else if (kind === 'win') { tone(700, .09, 'sine', .12); tone(980, .1, 'sine', .11, .08); tone(1300, .16, 'sine', .1, .17); }
+    } catch (e) {}
+  }
+
+  function newState(level) {
+    var lv = level || loadLevel();
+    var n = sizeFor(lv);
+    st = { level: lv, n: n, path: [], over: false };
+    return st;
+  }
+  function idxOf(r, c) { return r * st.n + c; }
+  function cellOf(i) { return [Math.floor(i / st.n), i % st.n]; }
+  function adjacent(a, b) {
+    var A = cellOf(a), B = cellOf(b);
+    return Math.abs(A[0] - B[0]) + Math.abs(A[1] - B[1]) === 1;
+  }
+
+  function sizeAll() {
+    if (!el.wrap || !el.grid) return;
+    var w = el.wrap.clientWidth, h = el.wrap.clientHeight;
+    var size = Math.floor(Math.min(w, h));
+    if (size > 420) size = 420;
+    el.grid.style.width = size + 'px';
+    el.grid.style.height = size + 'px';
+    geo.pad = Math.round(size * 0.06);
+    geo.cell = (size - geo.pad * 2) / st.n;
+    var d = Math.max(10, geo.cell * 0.44);
+    var cells = el.grid.querySelectorAll('.ocell');
+    for (var k = 0; k < cells.length; k++) {
+      var p = cellOf(+cells[k].getAttribute('data-i'));
+      cells[k].style.width = d + 'px';
+      cells[k].style.height = d + 'px';
+      cells[k].style.left = (geo.pad + p[1] * geo.cell + (geo.cell - d) / 2) + 'px';
+      cells[k].style.top = (geo.pad + p[0] * geo.cell + (geo.cell - d) / 2) + 'px';
+    }
+    drawPath();
+  }
+
+  function paint() {
+    if (!el.grid) return;
+    var html = '<svg class="oline" id="osvg" viewBox="0 0 100 100" preserveAspectRatio="none"></svg>';
+    for (var r = 0; r < st.n; r++) for (var c = 0; c < st.n; c++) {
+      html += '<div class="ocell" data-i="' + idxOf(r, c) + '"></div>';
+    }
+    el.grid.innerHTML = html;
+    el.svg = document.getElementById('osvg');
+    sizeAll();
+    markCells();
+  }
+  function centerOf(i) {
+    var p = cellOf(i);
+    return [geo.pad + p[1] * geo.cell + geo.cell / 2, geo.pad + p[0] * geo.cell + geo.cell / 2];
+  }
+  function drawPath() {
+    if (!el.svg || !el.grid) return;
+    var size = el.grid.clientWidth || 1;
+    var pts = [];
+    for (var k = 0; k < st.path.length; k++) {
+      var c = centerOf(st.path[k]);
+      pts.push((c[0] / size * 100).toFixed(2) + ',' + (c[1] / size * 100).toFixed(2));
+    }
+    var w = (geo.cell * 0.3 / size * 100).toFixed(2);
+    el.svg.innerHTML = pts.length > 1
+      ? '<polyline points="' + pts.join(' ') + '" fill="none" stroke="rgba(255,212,0,.95)" stroke-width="' + w +
+        '" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" ' +
+        'style="stroke-width:' + Math.round(geo.cell * 0.3) + 'px"/>'
+      : '';
+  }
+  function markCells() {
+    if (!el.grid) return;
+    var cells = el.grid.querySelectorAll('.ocell');
+    var head = st.path.length ? st.path[st.path.length - 1] : -1;
+    for (var k = 0; k < cells.length; k++) {
+      var i = +cells[k].getAttribute('data-i');
+      cells[k].classList.toggle('on', st.path.indexOf(i) >= 0);
+      cells[k].classList.toggle('head', i === head);
+    }
+    if (el.count) el.count.textContent = st.path.length + '/' + (st.n * st.n);
+  }
+
+  function at(x, y) {
+    var r = el.grid.getBoundingClientRect();
+    var c = Math.floor((x - r.left - geo.pad) / geo.cell);
+    var row = Math.floor((y - r.top - geo.pad) / geo.cell);
+    if (c < 0 || c >= st.n || row < 0 || row >= st.n) return -1;
+    return idxOf(row, c);
+  }
+  function push(i) {
+    var last = st.path[st.path.length - 1];
+    if (i === last) return;
+    if (st.path.indexOf(i) >= 0) {
+      // الرجوع خطوة لورا لو رجعت على الخانة اللي قبل الأخيرة
+      if (st.path.length > 1 && i === st.path[st.path.length - 2]) {
+        st.path.pop();
+        bsnd('back');
+        drawPath(); markCells();
+      }
+      return;
+    }
+    if (last !== undefined && !adjacent(last, i)) return;
+    st.path.push(i);
+    bsnd('step');
+    drawPath(); markCells();
+    if (st.path.length === st.n * st.n) win();
+  }
+  function win() {
+    st.over = true;
+    saveLevel(st.level + 1);
+    bsnd('win');
+    vib([14, 40, 20]);
+    if (!el.over) return;
+    el.over.hidden = false;
+    el.over.innerHTML = '<div class="lwcard"><h3>خط واحد كامل!</h3>' +
+      '<p>غطيت الـ' + (st.n * st.n) + ' خانة من غير ما ترفع إيدك.</p>' +
+      '<div class="lwbtns"><button class="btn big" data-act="line-next">اللي بعده</button>' +
+      '<button class="btn ghost" data-act="line-exit">رجوع</button></div></div>';
+  }
+
+  function vPlay() {
+    return '<section class="screen oneline">' +
+      '<div class="btop">' +
+        '<div class="lbar"><button class="lback" data-act="line-exit">رجوع</button><h2>خط واحد</h2><span class="sp"></span></div>' +
+        '<span class="wlevel" id="olvl">المستوى 1 · <b class="ocount" id="ocount">0/0</b></span>' +
+      '</div>' +
+      '<div class="owrap" id="owrap"><div class="ogrid" id="ogrid"></div></div>' +
+      '<div class="wacts">' +
+        '<button class="btn cream" data-act="line-undo">تراجع</button>' +
+        '<button class="btn cream" data-act="line-restart">من جديد</button>' +
+      '</div>' +
+      '<p class="bhint">مرّر صباعك على الخانات · خط واحد يغطي الكل من غير ما ترفع إيدك</p>' +
+      '<div class="lwin" id="oover" hidden></div>' +
+      '</section>';
+  }
+
+  function mount() {
+    dead = false;
+    window.removeEventListener('resize', onResize);
+    window.removeEventListener('orientationchange', onResize);
+    el.wrap = document.getElementById('owrap');
+    el.grid = document.getElementById('ogrid');
+    el.count = document.getElementById('ocount');
+    el.lvl = document.getElementById('olvl');
+    el.over = document.getElementById('oover');
+    if (!st) newState();
+    if (el.lvl) el.lvl.innerHTML = 'المستوى ' + st.level + ' · <b class="ocount" id="ocount">0/0</b>';
+    el.count = document.getElementById('ocount');
+    paint();
+    if (st.over) { el.over.hidden = false; win(); }
+    if (el.grid) el.grid.addEventListener('pointerdown', onDown, { passive: false });
+    window.addEventListener('resize', onResize);
+    window.addEventListener('orientationchange', onResize);
+  }
+  function onDown(e) {
+    if (!st || st.over) return;
+    e.preventDefault();
+    ensureAudio();
+    var i = at(e.clientX, e.clientY);
+    if (i < 0) return;
+    var head = st.path.length ? st.path[st.path.length - 1] : -1;
+    if (st.path.length && i !== head) {
+      // لو بدأ من مكان جديد، نبدأ من الأول
+      if (st.path.indexOf(i) >= 0) return;
+      st.path = [];
+      markCells();
+    }
+    if (!st.path.length) { st.path.push(i); bsnd('step'); drawPath(); markCells(); }
+    el.grid.setPointerCapture && el.grid.setPointerCapture(e.pointerId);
+    el.dragging = true;
+    el.grid.addEventListener('pointermove', onMove, { passive: false });
+    window.addEventListener('pointerup', onUp);
+  }
+  function onMove(e) {
+    if (!el.dragging || !st || st.over) return;
+    e.preventDefault();
+    var i = at(e.clientX, e.clientY);
+    if (i >= 0) push(i);
+  }
+  function onUp() {
+    el.dragging = false;
+    if (el.grid) el.grid.removeEventListener('pointermove', onMove);
+    window.removeEventListener('pointerup', onUp);
+  }
+  function onResize() { if (dead) return; sizeAll(); markCells(); }
+
+  function stop() {
+    dead = true;
+    killTimers();
+    window.removeEventListener('resize', onResize);
+    window.removeEventListener('orientationchange', onResize);
+    if (el.grid) el.grid.removeEventListener('pointerdown', onDown);
+    el = {};
+  }
+  function start() {
+    if (!st || st.over) { st = null; newState(); }
+    S.screen = 'oneline';
+    render();
+  }
+  function restart() {
+    stop();
+    var lv = st ? st.level : loadLevel();
+    st = null;
+    newState(lv);
+    S.screen = 'oneline';
+    render();
+  }
+  function nextLevel() {
+    stop();
+    var lv = (st ? st.level : loadLevel()) + 1;
+    st = null;
+    newState(lv);
+    saveLevel(lv);
+    S.screen = 'oneline';
+    render();
+  }
+  function undo() {
+    if (!st || !st.path.length) return;
+    st.path.pop();
+    bsnd('back');
+    drawPath(); markCells();
+  }
+
+  return {
+    vPlay: vPlay, mount: mount, start: start, stop: stop, restart: restart, next: nextLevel,
+    undo: undo, state: function () { return st; },
+    tap: function (i) { push(i); },
+    test: function (level) { st = null; newState(level); return st; }
+  };
+})();
+
+/* ================= إكس أو ================= */
+var TicTac = (function () {
+  var el = {}, st = null, dead = false, timers = [];
+  var WINS = [[0, 1, 2], [3, 4, 5], [6, 7, 8], [0, 3, 6], [1, 4, 7], [2, 5, 8], [0, 4, 8], [2, 4, 6]];
+
+  function T(fn, ms) { var id = setTimeout(function () { if (!dead) fn(); }, ms); timers.push(id); return id; }
+  function killTimers() { for (var i = 0; i < timers.length; i++) clearTimeout(timers[i]); timers = []; }
+  function bsnd(kind) {
+    try {
+      ensureAudio();
+      if (kind === 'x') tone(560, .07, 'square', .08);
+      else if (kind === 'o') tone(400, .08, 'sine', .09);
+      else if (kind === 'win') { tone(700, .1, 'sine', .12); tone(980, .1, 'sine', .11, .08); tone(1300, .16, 'sine', .1, .17); }
+      else if (kind === 'lose') { tone(300, .16, 'square', .1); tone(200, .22, 'square', .1, .16); }
+      else if (kind === 'draw') { tone(420, .12, 'sine', .08); tone(360, .16, 'sine', .08, .12); }
+    } catch (e) {}
+  }
+  function loadStats() {
+    try {
+      var v = JSON.parse(localStorage.getItem('anaMeenXoStats') || '{}');
+      return { w: v.w || 0, l: v.l || 0, d: v.d || 0 };
+    } catch (e) { return { w: 0, l: 0, d: 0 }; }
+  }
+  function saveStats(v) { try { localStorage.setItem('anaMeenXoStats', JSON.stringify(v)); } catch (e) {} }
+
+  function newState() {
+    st = { board: ['', '', '', '', '', '', '', '', ''], turn: 'x', over: false, busy: false, winner: '', line: null, stats: loadStats() };
+    return st;
+  }
+  function winnerOf(b) {
+    for (var i = 0; i < WINS.length; i++) {
+      var w = WINS[i];
+      if (b[w[0]] && b[w[0]] === b[w[1]] && b[w[0]] === b[w[2]]) return { who: b[w[0]], line: w };
+    }
+    for (var k = 0; k < 9; k++) if (!b[k]) return null;
+    return { who: 'draw', line: null };
+  }
+  // مينيمكس كامل: الكمبيوتر مش بيغلط
+  function minimax(b, player) {
+    var res = winnerOf(b);
+    if (res) {
+      if (res.who === 'draw') return { score: 0 };
+      return { score: res.who === 'o' ? 10 : -10 };
+    }
+    var best = null;
+    for (var i = 0; i < 9; i++) {
+      if (b[i]) continue;
+      b[i] = player;
+      var s = minimax(b, player === 'o' ? 'x' : 'o').score;
+      b[i] = '';
+      var score = player === 'o' ? s - 1 : s + 1;
+      if (!best || (player === 'o' ? score > best.score : score < best.score)) best = { score: score, move: i };
+    }
+    return best;
+  }
+  function paint() {
+    if (!el.board) return;
+    var html = '';
+    for (var i = 0; i < 9; i++) {
+      var v = st.board[i];
+      var cls = 'xcell' + (v ? ' ' + v : '') + (st.line && st.line.indexOf(i) >= 0 ? ' win' : '');
+      html += '<button class="' + cls + '" data-xi="' + i + '">' + (v === 'x' ? '✕' : v === 'o' ? '◯' : '') + '</button>';
+    }
+    el.board.innerHTML = html;
+    if (el.stats) el.stats.innerHTML = 'كسبت <b>' + st.stats.w + '</b> · خسرت <b>' + st.stats.l + '</b> · تعادل <b>' + st.stats.d + '</b>';
+    if (el.turn) {
+      el.turn.textContent = st.over ? (st.winner === 'x' ? 'كسبت!' : st.winner === 'o' ? 'الكمبيوتر كسب' : 'تعادل')
+        : (st.turn === 'x' ? 'دورك — إنت ✕' : 'الكمبيوتر بيفكر…');
+    }
+  }
+  function finish(res) {
+    st.over = true;
+    st.winner = res.who;
+    st.line = res.line;
+    if (res.who === 'x') { st.stats.w++; bsnd('win'); vib([14, 40, 20]); }
+    else if (res.who === 'o') { st.stats.l++; bsnd('lose'); vib(30); }
+    else { st.stats.d++; bsnd('draw'); }
+    saveStats(st.stats);
+    paint();
+    T(function () {
+      if (!el.over) return;
+      el.over.hidden = false;
+      var t = res.who === 'x' ? 'كسبت! 🎉' : res.who === 'o' ? 'الكمبيوتر كسب' : 'تعادل';
+      el.over.innerHTML = '<div class="lwcard"><h3>' + t + '</h3>' +
+        '<p>كسبت ' + st.stats.w + ' · خسرت ' + st.stats.l + ' · تعادل ' + st.stats.d + '</p>' +
+        '<div class="lwbtns"><button class="btn big" data-act="xo-new">العب تاني</button>' +
+        '<button class="btn ghost" data-act="xo-exit">رجوع</button></div></div>';
+    }, 620);
+  }
+  function move(i) {
+    if (!st || st.over || st.busy || st.board[i] || st.turn !== 'x') return;
+    st.board[i] = 'x';
+    bsnd('x');
+    vib(8);
+    paint();
+    var res = winnerOf(st.board);
+    if (res) { finish(res); return; }
+    st.turn = 'o';
+    st.busy = true;
+    paint();
+    T(function () {
+      if (!st || st.over) return;
+      var best = minimax(st.board.slice(), 'o');
+      var m = best && best.move;
+      if (m === undefined || m === null) { st.busy = false; return; }
+      st.board[m] = 'o';
+      bsnd('o');
+      st.turn = 'x';
+      st.busy = false;
+      paint();
+      var r2 = winnerOf(st.board);
+      if (r2) finish(r2);
+    }, 380);
+  }
+
+  function vPlay() {
+    var cells = '';
+    for (var i = 0; i < 9; i++) cells += '<button class="xcell" data-xi="' + i + '"></button>';
+    return '<section class="screen xo">' +
+      '<div class="btop">' +
+        '<div class="lbar"><button class="lback" data-act="xo-exit">رجوع</button><h2>إكس أو</h2><span class="sp"></span></div>' +
+        '<div class="xturn"><span id="xturn">دورك — إنت ✕</span></div>' +
+      '</div>' +
+      '<div class="xwrap"><div class="xboard" id="xboard">' + cells + '</div></div>' +
+      '<div class="xstats" id="xstats"></div>' +
+      '<div class="wacts"><button class="btn cream" data-act="xo-new">من جديد</button></div>' +
+      '<p class="bhint">إنت ✕ والكمبيوتر ◯ · أول واحد يجمع ٣ في صف يكسب</p>' +
+      '<div class="lwin" id="xover" hidden></div>' +
+      '</section>';
+  }
+  function mount() {
+    dead = false;
+    el.board = document.getElementById('xboard');
+    el.turn = document.getElementById('xturn');
+    el.stats = document.getElementById('xstats');
+    el.over = document.getElementById('xover');
+    if (!st) newState();
+    paint();
+    var w = el.board.parentNode.clientWidth;
+    var size = Math.min(w, el.board.parentNode.clientHeight || w);
+    el.board.style.width = size + 'px';
+    el.board.style.height = size + 'px';
+    if (el.board) el.board.addEventListener('click', onTap);
+  }
+  function onTap(e) {
+    var b = e.target && e.target.closest ? e.target.closest('.xcell') : null;
+    if (!b) return;
+    ensureAudio();
+    move(+b.getAttribute('data-xi'));
+  }
+  function stop() {
+    dead = true;
+    killTimers();
+    if (el.board) el.board.removeEventListener('click', onTap);
+    el = {};
+  }
+  function start() {
+    if (!st || st.over) { st = null; newState(); }
+    S.screen = 'xo';
+    render();
+  }
+  function restart() {
+    stop();
+    st = null;
+    newState();
+    S.screen = 'xo';
+    render();
+  }
+
+  return {
+    vPlay: vPlay, mount: mount, start: start, stop: stop, restart: restart,
+    state: function () { return st; },
+    move: function (i) { move(i); }
+  };
+})();
   /* ---------------- boot ---------------- */
   render();
   window.__game = S;
   window.__blast = Blast;
+  window.__sand = Sand;
+  window.__water = Water;
+  window.__line = OneLine;
+  window.__xo = TicTac;
 
   /* ---------------- keep the app on the newest build ---------------- */
   if ('serviceWorker' in navigator) {
