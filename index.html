@@ -656,6 +656,12 @@ body.updb{padding-bottom:58px}
 @keyframes xpop{from{transform:scale(.6);opacity:.4;}to{transform:scale(1);opacity:1;}}
 .xstats{display:flex;justify-content:center;gap:14px;margin-top:8px;font-size:12px;font-weight:900;color:rgba(255,248,232,.75);}
 .xstats b{color:var(--cream);}
+.xlevel{display:flex;justify-content:center;gap:8px;margin-top:8px;}
+.xlevel button{
+  font-family:inherit;font-weight:900;font-size:13px;padding:7px 18px;border-radius:999px;cursor:pointer;
+  background:rgba(0,0,0,.28);border:2px solid rgba(255,248,232,.24);color:rgba(255,248,232,.8);
+}
+.xlevel button.on{background:var(--yellow);border-color:var(--ink);color:var(--ink);}
 button.gcard{width:100%;font-family:inherit;font-weight:900;text-align:right;cursor:pointer;appearance:none;}
 </style>
 </head>
@@ -672,7 +678,7 @@ window.GAME_CATS=[{"key":"food","name":"أكلات","emoji":"🍽️","mode":"wo
   var CATS = window.GAME_CATS || [];
   var DUR = 120;
   var AR = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
-  var APP_VER = 'r14';
+  var APP_VER = 'r15';
 
   function ar(n) { return String(n); }
   function clock(s) { return ar(Math.floor(s / 60)) + ':' + ar(('0' + (s % 60)).slice(-2)); }
@@ -1191,6 +1197,7 @@ window.GAME_CATS=[{"key":"food","name":"أكلات","emoji":"🍽️","mode":"wo
     else if (act === 'xo') TicTac.start();
     else if (act === 'xo-exit') { TicTac.stop(); S.screen = 'cover'; render(); }
     else if (act === 'xo-new') TicTac.restart();
+    else if (act === 'xo-level') TicTac.setLevel(b.getAttribute('data-lv'));
     else if (act === 'ludo-plus') Ludo.setCount(1);
     else if (act === 'ludo-minus') Ludo.setCount(-1);
     else if (act === 'ludo-toggle') Ludo.toggleBot(+b.getAttribute('data-lsi'));
@@ -3178,9 +3185,13 @@ var TicTac = (function () {
     } catch (e) { return { w: 0, l: 0, d: 0 }; }
   }
   function saveStats(v) { try { localStorage.setItem('anaMeenXoStats', JSON.stringify(v)); } catch (e) {} }
+  function loadLvl() {
+    try { return localStorage.getItem('anaMeenXoLevel') === 'hard' ? 'hard' : 'easy'; } catch (e) { return 'easy'; }
+  }
+  function saveLvl(v) { try { localStorage.setItem('anaMeenXoLevel', v); } catch (e) {} }
 
   function newState() {
-    st = { board: ['', '', '', '', '', '', '', '', ''], turn: 'x', over: false, busy: false, winner: '', line: null, stats: loadStats() };
+    st = { board: ['', '', '', '', '', '', '', '', ''], turn: 'x', over: false, busy: false, winner: '', line: null, stats: loadStats(), level: loadLvl() };
     return st;
   }
   function winnerOf(b) {
@@ -3243,6 +3254,51 @@ var TicTac = (function () {
         '<button class="btn ghost" data-act="xo-exit">رجوع</button></div></div>';
     }, 620);
   }
+  // ---- المستوى السهل: بيلعب بفهم بس بيغلط ساعات (مش بياخد الفوز أو مش بيسد كل مرة) ----
+  function findWin(b, who) {
+    for (var i = 0; i < 9; i++) {
+      if (b[i]) continue;
+      b[i] = who;
+      var r = winnerOf(b);
+      b[i] = '';
+      if (r && r.who === who) return i;
+    }
+    return -1;
+  }
+  function easyMove(b) {
+    var win = findWin(b.slice(), 'o');
+    if (win >= 0 && Math.random() < 0.72) return win;
+    var block = findWin(b.slice(), 'x');
+    if (block >= 0 && Math.random() < 0.62) return block;
+    var buckets = [[4], [0, 2, 6, 8], [1, 3, 5, 7]], pool = [];
+    for (var k = 0; k < buckets.length; k++) {
+      for (var j = 0; j < buckets[k].length; j++) {
+        if (b[buckets[k][j]]) continue;
+        var w = k === 0 ? 3 : (k === 1 ? 2 : 1);
+        for (var q = 0; q < w; q++) pool.push(buckets[k][j]);
+      }
+    }
+    if (!pool.length) {
+      for (var i = 0; i < 9; i++) if (!b[i]) return i;
+      return -1;
+    }
+    return pool[Math.floor(Math.random() * pool.length)];
+  }
+  function setLevel(lv) {
+    if (!st || (lv !== 'easy' && lv !== 'hard') || st.level === lv) return;
+    st.level = lv;
+    saveLvl(lv);
+    paintLevel();
+    bsnd('draw');
+  }
+  function paintLevel() {
+    if (!el.levels || !st) return;
+    var bs = el.levels.querySelectorAll('button');
+    for (var i = 0; i < bs.length; i++) {
+      bs[i].classList.toggle('on', bs[i].getAttribute('data-lv') === st.level);
+    }
+  }
+
   function move(i) {
     if (!st || st.over || st.busy || st.board[i] || st.turn !== 'x') return;
     st.board[i] = 'x';
@@ -3256,8 +3312,9 @@ var TicTac = (function () {
     paint();
     T(function () {
       if (!st || st.over) return;
-      var best = minimax(st.board.slice(), 'o');
-      var m = best && best.move;
+      var m;
+      if (st.level === 'easy') m = easyMove(st.board.slice());
+      else { var best = minimax(st.board.slice(), 'o'); m = best && best.move; }
       if (m === undefined || m === null) { st.busy = false; return; }
       st.board[m] = 'o';
       bsnd('o');
@@ -3276,6 +3333,10 @@ var TicTac = (function () {
       '<div class="btop">' +
         '<div class="lbar"><button class="lback" data-act="xo-exit">رجوع</button><h2>إكس أو</h2><span class="sp"></span></div>' +
         '<div class="xturn"><span id="xturn">دورك — إنت ✕</span></div>' +
+        '<div class="xlevel" id="xlevel">' +
+          '<button data-act="xo-level" data-lv="easy">سهل</button>' +
+          '<button data-act="xo-level" data-lv="hard">صعب</button>' +
+        '</div>' +
       '</div>' +
       '<div class="xwrap"><div class="xboard" id="xboard">' + cells + '</div></div>' +
       '<div class="xstats" id="xstats"></div>' +
@@ -3290,8 +3351,10 @@ var TicTac = (function () {
     el.turn = document.getElementById('xturn');
     el.stats = document.getElementById('xstats');
     el.over = document.getElementById('xover');
+    el.levels = document.getElementById('xlevel');
     if (!st) newState();
     paint();
+    paintLevel();
     sizeBoard();
     if (el.board) el.board.addEventListener('click', onTap);
     window.removeEventListener('resize', onResize);
@@ -3338,7 +3401,8 @@ var TicTac = (function () {
   return {
     vPlay: vPlay, mount: mount, start: start, stop: stop, restart: restart,
     state: function () { return st; },
-    move: function (i) { move(i); }
+    move: function (i) { move(i); },
+    setLevel: function (lv) { setLevel(lv); }
   };
 })();
   /* ---------------- boot ---------------- */
