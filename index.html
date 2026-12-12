@@ -430,6 +430,8 @@ body.updb{padding-bottom:58px}
 .bcell{position:relative;border-radius:5px;background:rgba(255,255,255,.075);}
 .bcell.ghost{background:rgba(255,255,255,.22);box-shadow:0 0 0 3px rgba(255,255,255,.6),inset 0 0 0 2px rgba(255,255,255,.5);}
 .bcell.bad{background:rgba(255,74,74,.3);box-shadow:inset 0 0 0 2px rgba(255,96,96,.65);}
+.bcell.preview{background:rgba(255,225,77,.16);box-shadow:inset 0 0 0 2px rgba(255,225,77,.85);}
+.bslot.dead .bpiece{opacity:.3;filter:grayscale(.65);}
 .bblk{
   position:absolute;inset:0;border-radius:5px;
   background:linear-gradient(180deg,rgba(255,255,255,.42),rgba(255,255,255,0) 46%),var(--c);
@@ -674,7 +676,7 @@ window.GAME_CATS=[{"key":"food","name":"أكلات","emoji":"🍽️","mode":"wo
   var CATS = window.GAME_CATS || [];
   var DUR = 120;
   var AR = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
-  var APP_VER = 'r16';
+  var APP_VER = 'r17';
 
   function ar(n) { return String(n); }
   function clock(s) { return ar(Math.floor(s / 60)) + ':' + ar(('0' + (s % 60)).slice(-2)); }
@@ -1827,7 +1829,7 @@ var Blast = (function () {
     ['XX'], ['XXX'], ['XXXX'], ['XXXXX'],
     ['XX', 'XX'], ['XXX', 'XXX'], ['XXX', 'XXX', 'XXX'],
     ['X.', 'XX'], ['X..', 'X..', 'XXX'], ['XXX', '.X.'],
-    ['XX.', '.XX'], ['.XX', 'XX.'], ['X.', 'X.', 'XX']
+    ['XX.', '.XX'], ['.XX', 'XX.'], ['X.', 'X.', 'XX'], ['.X', '.X', 'XX']
   ];
   var SHAPES = (function () {
     var seen = {}, out = [];
@@ -1849,8 +1851,14 @@ var Blast = (function () {
       for (var k = 0; k < w; k++) POOL.push(SHAPES[i]);
     }
   })();
-  function pick() { return POOL[Math.floor(Math.random() * POOL.length)]; }
-  function newPiece() { return { shape: pick(), color: Math.floor(Math.random() * COLS.length) }; }
+  var TRAY_SET_RULE = false;
+  var rnd = Math.random;
+  function seedRng(n) {
+    var s = (n >>> 0) || 1;
+    rnd = function () { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; };
+  }
+  function pick() { return POOL[Math.floor(rnd() * POOL.length)]; }
+  function newPiece() { return { shape: pick(), color: Math.floor(rnd() * COLS.length) }; }
 
   function fits(board, s, r, c) {
     if (r < 0 || c < 0 || r + s.h > N || c + s.w > N) return false;
@@ -1882,12 +1890,37 @@ var Blast = (function () {
   function newState() {
     var b = [];
     for (var i = 0; i < N * N; i++) b.push(-1);
-    st = { board: b, tray: [null, null, null], score: 0, best: loadBest(), streak: 0, over: false, busy: false };
+    st = { board: b, tray: [null, null, null], score: 0, best: loadBest(), streak: 0, miss: 0,
+           lines: 0, bestCombo: 0, placed: 0, blockPts: 0, pend: 0, over: false, busy: false };
     fillTray();
     return st;
   }
+  function countFits(cand) {
+    var n = 0;
+    for (var i = 0; i < cand.length; i++) if (anyFit(st.board, cand[i].shape)) n++;
+    return n;
+  }
+  function fairSet(count) {
+    var best = null, bestFit = -1;
+    for (var t = 0; t < 40; t++) {
+      var cand = [], cols = [0, 1, 2, 3], q, j, tmp;
+      for (q = cols.length - 1; q > 0; q--) {
+        j = Math.floor(rnd() * (q + 1)); tmp = cols[q]; cols[q] = cols[j]; cols[j] = tmp;
+      }
+      for (var k = 0; k < count; k++) cand.push({ shape: pick(), color: cols[k % cols.length] });
+      var fit = countFits(cand);
+      if (fit > bestFit) { bestFit = fit; best = cand; }
+      if (fit === count) break;
+    }
+    return best;
+  }
   function fillTray() {
-    for (var i = 0; i < 3; i++) if (!st.tray[i]) st.tray[i] = newPiece();
+    var need = [], i;
+    for (i = 0; i < 3; i++) if (!st.tray[i]) need.push(i);
+    if (!need.length) return;
+    if (TRAY_SET_RULE && need.length < 3) return;
+    var set = fairSet(need.length);
+    for (i = 0; i < need.length; i++) st.tray[need[i]] = set[i];
   }
 
   /* ---------- الرسم ---------- */
@@ -1929,6 +1962,7 @@ var Blast = (function () {
       slot.innerHTML = '';
       if (!p) { slot.classList.add('off'); continue; }
       slot.classList.remove('off');
+      slot.classList.toggle('dead', !anyFit(st.board, p.shape));
       var full = geo.cell + 2;
       var sc = Math.min(1, boxW / (p.shape.w * full), boxH / (p.shape.h * full));
       var cs = Math.max(9, Math.round(geo.cell * sc));
@@ -1969,9 +2003,35 @@ var Blast = (function () {
     for (var i = 0; i < N * N; i++) {
       var c = el.cells[i];
       if (!c) continue;
-      c.classList.remove('ghost', 'bad');
+      c.classList.remove('ghost', 'bad', 'preview');
       c.style.background = '';
       c.style.boxShadow = '';
+    }
+  }
+  function paintPreview(shape, spot) {
+    if (!spot) return;
+    var tmp = st.board.slice(), k, r, c;
+    for (k = 0; k < shape.cells.length; k++) {
+      tmp[(spot.r + shape.cells[k][0]) * N + (spot.c + shape.cells[k][1])] = 0;
+    }
+    var rows = [], cols = [];
+    for (r = 0; r < N; r++) {
+      var full = true;
+      for (c = 0; c < N; c++) if (tmp[r * N + c] < 0) { full = false; break; }
+      if (full) rows.push(r);
+    }
+    for (c = 0; c < N; c++) {
+      var fullc = true;
+      for (r = 0; r < N; r++) if (tmp[r * N + c] < 0) { fullc = false; break; }
+      if (fullc) cols.push(c);
+    }
+    for (k = 0; k < rows.length; k++) for (c = 0; c < N; c++) {
+      var cell = el.cells[rows[k] * N + c];
+      if (cell) cell.classList.add('preview');
+    }
+    for (k = 0; k < cols.length; k++) for (r = 0; r < N; r++) {
+      var cell2 = el.cells[r * N + cols[k]];
+      if (cell2) cell2.classList.add('preview');
     }
   }
   function rgbOf(hex) {
@@ -2014,6 +2074,7 @@ var Blast = (function () {
     drag.spot = spot;
     var p = st.tray[drag.si];
     paintGhost(drag.shape, spot, p ? p.color : 0);
+    paintPreview(drag.shape, spot);
   }
   function onDown(e) {
     if (!st || st.over || st.busy || dead || drag) return;
@@ -2066,6 +2127,10 @@ var Blast = (function () {
       added.push(i);
     }
     st.tray[si] = null;
+    st.placed++;
+    st.blockPts = (st.blockPts || 0) + added.length;
+    st.score += added.length;
+    st.pend = added.length;
     for (var a = 0; a < added.length; a++) {
       (function (idx, delay) {
         T(function () { if (st) setBlock(idx, st.board[idx], true); }, delay);
@@ -2093,18 +2158,28 @@ var Blast = (function () {
     var n = rows.length + cols.length;
     if (n) {
       st.streak++;
-      var mult = Math.min(st.streak, 5);
+      st.miss = 0;
+      var mult = Math.min(st.streak, 8);
       var pts = 10 * n * n * mult;
-      st.score += pts;
-      setScore(pts);
-      flash(rows, cols);
       popCells(rows, cols);
-      comboLabel(n, st.streak);
+      var left = 0, q;
+      for (q = 0; q < N * N; q++) if (st.board[q] >= 0) { left = 1; break; }
+      var bonus = 0;
+      if (!left) { bonus = 300; pts += bonus; }
+      st.score += pts;
+      st.lines += n;
+      if (st.streak > st.bestCombo) st.bestCombo = st.streak;
+      setScore(pts + st.pend);
+      st.pend = 0;
+      flash(rows, cols);
+      comboLabel(n, st.streak, bonus > 0);
       bsnd('clear');
       vib([14, 40, 20]);
       T(afterClear, 340);
     } else {
-      st.streak = 0;
+      st.miss++;
+      if (st.miss >= 3) { st.streak = 0; st.miss = 0; }
+      if (st.pend) { setScore(st.pend); st.pend = 0; }
       afterClear();
     }
   }
@@ -2161,8 +2236,11 @@ var Blast = (function () {
     for (k = 0; k < rows.length; k++) add(geo.pad, geo.pad + rows[k] * geo.pitch, span, geo.cell);
     for (k = 0; k < cols.length; k++) add(geo.pad + cols[k] * geo.pitch, geo.pad, geo.cell, span);
   }
-  function comboLabel(n, streak) {
-    var label = streak >= 2 ? ('كومبو ×' + streak) : (n >= 2 ? ('مسح ×' + n) : '');
+  function comboLabel(n, streak, boardClear) {
+    var praise = n >= 5 ? 'مذهل' : n === 4 ? 'ممتاز' : n === 3 ? 'عظيم' : n === 2 ? 'تمام' : '';
+    var label = streak >= 2 ? ('كومبو ×' + Math.min(streak, 8)) : (n >= 2 ? ('مسح ×' + n) : '');
+    if (boardClear) label = (label ? label + ' · ' : '') + 'الشبكة فاضية +300';
+    if (praise) label = label ? label + ' · ' + praise : praise;
     if (!label) return;
     if (streak >= 2) bsnd('combo');
     var d = document.createElement('div');
@@ -2203,8 +2281,11 @@ var Blast = (function () {
     vib([20, 60, 30]);
     if (!el.over) return;
     el.over.hidden = false;
-    el.over.innerHTML = '<div class="lwcard"><h3>انتهت اللعبة</h3>' +
-      '<p>نتيجتك <b style="font-size:24px;color:#b0121f">' + st.score + '</b><br>أفضل نتيجة: ' + st.best + '</p>' +
+    el.over.innerHTML = '<div class="lwcard"><h3>مفيش مكان</h3>' +
+      '<p>نتيجتك <b style="font-size:24px;color:#b0121f">' + st.score + '</b><br>' +
+      'أفضل نتيجة: ' + st.best + '<br>' +
+      'خطوط اتمسحت: ' + st.lines + ' · أطول كومبو: ' + Math.max(1, st.bestCombo) + '<br>' +
+      'قطع نزلت: ' + st.placed + '</p>' +
       '<div class="lwbtns"><button class="btn big" data-act="blast-new">العب تاني</button>' +
       '<button class="btn ghost" data-act="blast-exit">رجوع</button></div></div>';
   }
@@ -2284,6 +2365,13 @@ var Blast = (function () {
   return {
     vPlay: vPlay, mount: mount, start: start, stop: stop, restart: restart,
     state: function () { return st; },
+    /* أدوات اختبار */
+    setRule: function (v) { TRAY_SET_RULE = !!v; },
+    getRule: function () { return TRAY_SET_RULE; },
+    seed: function (n) { seedRng(n); },
+    newGame: function () { st = null; newState(); paintBoard(); paintTray(); return st; },
+    play: function (si, r, c) { place(si, r, c); },
+    hasMove: function () { return hasMove(); },
     /* أدوات اختبار: تثبيت الشبكة أو القطع، ولعب نقلة برمجياً */
     test: function (cells, shapes) {
       if (!st) newState();
