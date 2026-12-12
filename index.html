@@ -303,39 +303,38 @@ ul,ol{list-style:none;}
 .lseats{display:flex;align-items:flex-end;justify-content:space-between;gap:6px;direction:ltr;margin-top:8px;}
 .lvoid{width:0;flex:0 0 0;}
 .gap{flex:1 1 auto;}
-.lseat{display:flex;align-items:center;gap:6px;padding:6px 7px;border-radius:17px;max-width:196px;direction:rtl;
+.lseat{display:flex;align-items:center;gap:6px;padding:6px 7px;border-radius:17px;direction:rtl;
+  flex:0 1 auto;min-width:0;max-width:calc(56% - 3px);
   background:rgba(0,0,0,.34);border:2px solid rgba(255,248,232,.22);box-shadow:0 3px 10px rgba(0,0,0,.35);
   transition:background .25s ease,border-color .25s ease,box-shadow .25s ease;}
 .lseat.rev{flex-direction:row-reverse;}
-.lseat .lav{width:50px;height:50px;flex:0 0 50px;border-radius:50%;background:#f6e7c8;display:grid;place-items:center;
+.lseat .lav{width:46px;height:46px;flex:0 0 46px;border-radius:50%;background:#f6e7c8;display:grid;place-items:center;
   border:2px solid #3d2410;box-shadow:inset 0 -2px 0 rgba(0,0,0,.12);overflow:hidden;}
 .lseat .lav svg{display:block;}
 .lseat .lmeta{display:flex;flex-direction:column;min-width:0;line-height:1.2;flex:1 1 auto;}
-.lseat .lmeta b{font-size:13px;color:var(--cream);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:92px;}
+.lseat .lmeta b{font-size:13px;color:var(--cream);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .lseat .lmeta i{font-size:9.5px;font-style:normal;font-weight:700;color:rgba(255,248,232,.62);white-space:nowrap;
-  overflow:hidden;text-overflow:ellipsis;max-width:104px;}
+  overflow:hidden;text-overflow:ellipsis;}
 .lseat.on{background:rgba(255,248,232,.96);border-color:var(--yellow);
   box-shadow:0 0 0 3px rgba(255,212,0,.35),0 6px 16px rgba(0,0,0,.45);}
 .lseat.on .lmeta b{color:#3d2410;}
 .lseat.on .lmeta i{color:#8a2a10;}
 .lseat.bot{border-style:dashed;}
-.ldwrap{display:flex;align-items:center;flex:0 0 auto;}
-.ldie{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:2px;padding:4px;
-  width:52px;height:52px;flex:0 0 52px;box-sizing:border-box;border-radius:13px;background:#fff8e8;border:3px solid #3d2410;
-  box-shadow:0 3px 0 #3d2410,0 0 0 3px rgba(255,212,0,.55),0 0 16px rgba(255,212,0,.55);
-  animation:ldpop .2s ease-out;}
+.ldwrap{display:flex;align-items:center;flex:0 0 auto;padding:2px;}
+.ldie{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:2px;padding:3px;
+  width:46px;height:46px;flex:0 0 46px;box-sizing:border-box;border-radius:11px;background:#fff8e8;border:2.5px solid #3d2410;
+  box-shadow:0 2px 0 #3d2410;}
 .ldie i{width:100%;height:100%;border-radius:50%;display:block;}
 .ldie.c0 i.on{background:#e10600;}
 .ldie.c1 i.on{background:#1d4ed8;}
 .ldie.c2 i.on{background:#00a63e;}
 .ldie.c3 i.on{background:#c99000;}
-.ldie.rolling{animation:ldshake .18s linear infinite;}
+.ldie.rolling{animation:ldshake .2s linear infinite;}
 .ldie.settled{animation:ldbump .3s ease-out;}
-.ldie.gone{animation:ldout .22s ease-in forwards;}
-@keyframes ldpop{from{transform:scale(.35);opacity:0;}to{transform:scale(1);opacity:1;}}
-@keyframes ldshake{0%{transform:rotate(-7deg) scale(1.02);}50%{transform:rotate(6deg) scale(1.06);}100%{transform:rotate(-7deg) scale(1.02);}}
-@keyframes ldbump{0%{transform:scale(1.14);}55%{transform:scale(.96);}100%{transform:scale(1);}}
-@keyframes ldout{to{transform:scale(.3);opacity:0;}}
+.ldie.gone{animation:ldout .2s ease-in forwards;}
+@keyframes ldshake{0%{transform:rotate(-4deg);}50%{transform:rotate(4deg);}100%{transform:rotate(-4deg);}}
+@keyframes ldbump{0%{transform:scale(1.07);}55%{transform:scale(.97);}100%{transform:scale(1);}}
+@keyframes ldout{to{transform:scale(.4);opacity:0;}}
 .lboardwrap{width:100%;flex:0 0 auto;border-top:6px solid #3d2410;border-bottom:6px solid #3d2410;
   background:#5a3a20;box-shadow:inset 0 0 0 2px rgba(255,248,232,.12),0 10px 26px rgba(0,0,0,.5);}
 .lboard{display:block;width:100%;height:auto;}
@@ -1018,7 +1017,7 @@ var Ludo = (function () {
     return {
       seats: seats.map(function (s, i) { return { name: s.name, bot: !!s.bot, b: bmap[i] }; }),
       g: { n: n, pieces: pieces, turn: 0, dice: 0, sixes: 0, winner: -1, last: null },
-      phase: 'roll', busy: false, movable: [], over: false
+      phase: 'roll', busy: false, movable: [], over: false, dieUp: false, dieFace: 1
     };
   }
 
@@ -1028,12 +1027,13 @@ var Ludo = (function () {
     return '<svg width="42" height="42" viewBox="-0.5 -0.5 1 1" aria-hidden="true">' +
       LUDO_AVATARS[b] + '</svg>';
   }
-  function dieHTML(b) {
-    var cells = '';
-    for (var i = 0; i < 9; i++) cells += '<i></i>';
+  function dieHTML(b, face) {
+    var on = PIPS[face] || [], cells = '';
+    for (var i = 0; i < 9; i++) cells += '<i class="' + (on.indexOf(i) >= 0 ? 'on' : '') + '"></i>';
     return '<span class="ldie c' + b + '" id="ldie">' + cells + '</span>';
   }
   function setFace(v) {
+    st.dieFace = v;
     if (!el.die) return;
     var on = PIPS[v] || [], cs = el.die.children;
     for (var i = 0; i < 9; i++) cs[i].className = on.indexOf(i) >= 0 ? 'on' : '';
@@ -1061,7 +1061,7 @@ var Ludo = (function () {
     return '<div class="' + cls + '" data-act="ludo-roll" data-si="' + i + '">' +
       '<span class="lav">' + avSVG(s.b) + '</span>' +
       '<span class="lmeta"><b>' + esc(s.name) + '</b><i>' + subText(i) + '</i></span>' +
-      '<span class="ldwrap"' + (on ? ' id="ldwrap"' : '') + '></span></div>';
+      '<span class="ldwrap">' + ((on && st.dieUp) ? dieHTML(s.b, st.dieFace) : '') + '</span></div>';
   }
   function renderSeats() {
     if (!el.top || !el.bot) return;
@@ -1162,21 +1162,13 @@ var Ludo = (function () {
     }
     step();
   }
-  function showDie(si) {
-    var w = document.getElementById('ldwrap');
-    if (!w) return;
-    w.innerHTML = dieHTML(st.seats[si].b);
-    el.die = document.getElementById('ldie');
-    setFace(1 + Math.floor(Math.random() * 6));
-  }
   function hideDie(cb) {
     var d = el.die;
-    if (!d) { if (cb) cb(); return; }
+    if (!d) { st.dieUp = false; renderSeats(); if (cb) cb(); return; }
     d.classList.add('gone');
     later(function () {
       el.die = null;
-      var w = document.getElementById('ldwrap');
-      if (w) w.innerHTML = '';
+      st.dieUp = false;
       renderSeats(); setTexts();
       if (cb) cb();
     }, 230);
@@ -1187,16 +1179,13 @@ var Ludo = (function () {
     if (dead || st.over) return;
     st.busy = false;
     st.phase = 'roll'; st.movable = []; st.g.dice = 0;
+    st.dieUp = true; st.dieFace = 1 + Math.floor(Math.random() * 6);
     renderSeats(); setTexts(); layout();
     var i = st.g.turn, s = st.seats[i];
-    later(function () {
-      showDie(i);
-      if (s.bot) later(function () { rollDice(); }, 620);
-    }, 160);
+    if (s.bot) later(function () { rollDice(); }, 700);
   }
   function rollDice() {
     if (dead || st.busy || st.over || st.phase !== 'roll') return;
-    if (!el.die) showDie(st.g.turn);
     if (!el.die) return;
     st.busy = true;
     var val = 1 + Math.floor(Math.random() * 6);
