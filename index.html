@@ -501,6 +501,8 @@ body.updb{padding-bottom:58px}
   position:fixed;z-index:45;pointer-events:none;display:grid;gap:3px;direction:ltr;
   filter:drop-shadow(0 8px 12px rgba(0,0,0,.4));
 }
+.bfloat.no{opacity:.66;}
+.bfloat.no .pblk{box-shadow:inset 0 0 0 2px rgba(255,92,92,.95),inset 0 -3px 0 rgba(0,0,0,.24);}
 .bfloat .pblk{
   border-radius:5px;
   background:linear-gradient(180deg,rgba(255,255,255,.42),rgba(255,255,255,0) 46%),var(--c);
@@ -648,7 +650,7 @@ window.GAME_CATS=[{"key":"food","name":"أكلات","emoji":"🍽️","mode":"wo
   var CATS = window.GAME_CATS || [];
   var DUR = 120;
   var AR = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
-  var APP_VER = 'r21';
+  var APP_VER = 'r22';
 
   function ar(n) { return String(n); }
   function clock(s) { return ar(Math.floor(s / 60)) + ':' + ar(('0' + (s % 60)).slice(-2)); }
@@ -1979,12 +1981,29 @@ var Blast = (function () {
   function onResize() { if (dead) return; sizeAll(); paintTray(true); }
 
   /* ---------- السحب ---------- */
-  function spotFor(shape, row, col) {
-    if (row < -1 || row > N || col < -1 || col > N) return null;
-    var r = Math.max(0, Math.min(N - shape.h, row));
-    var c = Math.max(0, Math.min(N - shape.w, col));
-    /* مكان الصباع بالظبط، ولو مش فاضي القطعة تترفض - مش تتنقل لمكان فاضي جنبه */
-    return fits(st.board, shape, r, c) ? { r: r, c: c } : null;
+  /* النزول بيتحسب من مكان القطعة المرسومة فوق الشبكة (أعلى-يسار القطعة)، مش من الصباع.
+     المعاينة والنزول بيستخدموا نفس الدالة، فاللي بيتشاف هو اللي بينزل. */
+  function pieceSpot(shape, left, top, w, h, rawLeft, rawTop) {
+    var bx = geo.left + geo.pad, by = geo.top + geo.pad;
+    var bw = N * geo.pitch - GAP, bh = N * geo.pitch - GAP;
+    var tol = geo.pitch * 1.1;                       /* تسامح السناب حوالين الشبكة */
+    /* التسامح بيتقاس على مكان القطعة قبل ما تتثبت على الشاشة، فالسحب بعيد عن الشبكة بيلغي النزول */
+    var cx = rawLeft + w / 2, cy = rawTop + h / 2;
+    var dx = cx < bx ? bx - cx : (cx > bx + bw ? cx - (bx + bw) : 0);
+    var dy = cy < by ? by - cy : (cy > by + bh ? cy - (by + bh) : 0);
+    if (dx > tol || dy > tol) return null;           /* بعيدة عن الشبكة: مفيش نزول */
+    var col = Math.round((left - bx) / geo.pitch);
+    var row = Math.round((top - by) / geo.pitch);
+    col = Math.max(0, Math.min(N - shape.w, col));   /* السناب بيدخل القطعة جوه الشبكة */
+    row = Math.max(0, Math.min(N - shape.h, row));
+    return { r: row, c: col, ok: fits(st.board, shape, row, col) };
+  }
+  /* الخانات اللي واقفة في طريق القطعة بتتحدد بأحمر عشان يبان إن المكان مش فاضي */
+  function paintBad(shape, r, c) {
+    for (var k = 0; k < shape.cells.length; k++) {
+      var i = (r + shape.cells[k][0]) * N + (c + shape.cells[k][1]);
+      if (st.board[i] >= 0 && el.cells[i]) el.cells[i].classList.add('bad');
+    }
   }
   function clearGhost() {
     for (var i = 0; i < N * N; i++) {
@@ -2044,30 +2063,32 @@ var Blast = (function () {
   function moveFloat() {
     if (!drag) return;
     var n = drag.node, w = n.offsetWidth, h = n.offsetHeight;
-    /* القطعة تترفع فوق الصباع بمسافة واضحة، والخانة اللي هتنزل فيها بتتحسب من مكان الصباع نفسه */
-    var gap = Math.max(74, geo.cell * 1.75);
+    /* القطعة مرفوعة فوق الصباع شوية عشان تبان، والنزول بيتحسب من مكانها المرسوم على الشاشة */
+    var gap = Math.max(46, geo.cell * 1.15);
     var left = drag.x - w / 2;
     var top = drag.y - h - gap;
     var maxL = (window.innerWidth || 360) - w - 4;
     var maxT = (window.innerHeight || 640) - h - 4;
     var headB = 4;
-    if (el.top && el.top.getBoundingClientRect) headB = Math.round(el.top.getBoundingClientRect().bottom) + 4;
+    if (el.top && el.top.getBoundingClientRect) headB = Math.round(el.top.getBoundingClientRect().bottom) + 2;
+    var minTop = Math.min(headB, geo.top + geo.pad);  /* الصفوف اللي فوق لازم تفضل متاحة */
+    var rawL = Math.round(left), rawT = Math.round(top);
     if (left < 4) left = 4;
     if (left > maxL) left = maxL;
-    if (top < headB) top = headB;
+    if (top < minTop) top = minTop;
     if (top > maxT) top = maxT;
-    if (top < headB) top = headB;
-    n.style.left = Math.round(left) + 'px';
-    n.style.top = Math.round(top) + 'px';
-    var fcol = (drag.x - geo.left - geo.pad) / geo.pitch;
-    var frow = (drag.y - geo.top - geo.pad) / geo.pitch;
-    var col = Math.round(fcol - (drag.shape.w - 1) / 2);
-    var row = Math.round(frow - (drag.shape.h - 1) / 2);
-    var spot = spotFor(drag.shape, row, col);
+    drag.left = Math.round(left);
+    drag.top = Math.round(top);
+    n.style.left = drag.left + 'px';
+    n.style.top = drag.top + 'px';
+    var hit = pieceSpot(drag.shape, drag.left, drag.top, w, h, rawL, rawT);
+    var spot = hit && hit.ok ? { r: hit.r, c: hit.c } : null;
     drag.spot = spot;
     var p = st.tray[drag.si];
     paintGhost(drag.shape, spot, p ? p.color : 0);
     paintPreview(drag.shape, spot);
+    if (hit && !hit.ok) paintBad(drag.shape, hit.r, hit.c);
+    n.classList.toggle('no', !spot);   /* القطعة باهتة لما المكان يبقى مش متاح */
   }
   function onDown(e) {
     if (!st || st.over || st.busy || dead || drag) return;
@@ -2076,37 +2097,47 @@ var Blast = (function () {
     var si = +slot.getAttribute('data-si');
     var p = st.tray[si];
     if (!p) return;
+    if (e.button !== undefined && e.button > 0) return;
     e.preventDefault();
     ensureAudio();
     var node = pieceNode(p, Math.round(geo.cell), 'bfloat');
     document.body.appendChild(node);
-    drag = { si: si, shape: p.shape, node: node, x: e.clientX, y: e.clientY, spot: null };
+    drag = { si: si, shape: p.shape, node: node, x: e.clientX, y: e.clientY,
+             x0: e.clientX, y0: e.clientY, left: 0, top: 0, spot: null, moved: false };
     slot.classList.add('off');
     moveFloat();
     window.addEventListener('pointermove', onMove, { passive: false });
     window.addEventListener('pointerup', onUp);
-    window.addEventListener('pointercancel', onUp);
+    window.addEventListener('pointercancel', onCancel);
   }
   function onMove(e) {
     if (!drag) return;
     e.preventDefault();
     drag.x = e.clientX;
     drag.y = e.clientY;
+    var dx = drag.x - drag.x0, dy = drag.y - drag.y0;
+    if (!drag.moved) {
+      if (dx * dx + dy * dy < 49) return;   /* لمسة من غير سحب: مفيش نزول */
+      drag.moved = true;
+    }
     moveFloat();
   }
   function onUp() { endDrag(true); }
+  function onCancel() { endDrag(false); }   /* لمسة اتلغت: مفيش نزول */
+
   function endDrag(drop) {
     if (!drag) return;
     var d = drag;
     drag = null;
     window.removeEventListener('pointermove', onMove);
     window.removeEventListener('pointerup', onUp);
-    window.removeEventListener('pointercancel', onUp);
+    window.removeEventListener('pointercancel', onCancel);
     clearGhost();
     if (d.node && d.node.parentNode) d.node.parentNode.removeChild(d.node);
     if (el.slots && el.slots[d.si]) el.slots[d.si].classList.remove('off');
-    if (drop && d.spot) place(d.si, d.spot.r, d.spot.c);
+    if (drop && d.moved && d.spot) place(d.si, d.spot.r, d.spot.c);
   }
+
 
   /* ---------- اللعب ---------- */
   function place(si, r, c) {
